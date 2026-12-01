@@ -31,6 +31,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,7 @@ fun DashboardScreen(
     ui: AppUiState,
     onStartWorkout: () -> Unit,
     onOpenHistory: () -> Unit,
+    onEditPlan: (Long) -> Unit,
     onRefresh: () -> Unit
 ) {
     val scroll = rememberScrollState()
@@ -76,7 +78,11 @@ fun DashboardScreen(
                 color = MaterialTheme.colorScheme.primary
             )
             Spacer(Modifier.height(10.dp))
-            TodayWorkoutCard(day = day, onStartWorkout = onStartWorkout)
+            TodayWorkoutCard(
+                day = day,
+                onStartWorkout = onStartWorkout,
+                onEditPlan = { onEditPlan(day.id) }
+            )
         } else {
             EmptyPlanCard(onRefresh = onRefresh)
         }
@@ -226,7 +232,11 @@ private fun WeekCard(ui: AppUiState) {
 }
 
 @Composable
-private fun TodayWorkoutCard(day: DaySummary, onStartWorkout: () -> Unit) {
+private fun TodayWorkoutCard(
+    day: DaySummary,
+    onStartWorkout: () -> Unit,
+    onEditPlan: () -> Unit
+) {
     Card(
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -344,6 +354,13 @@ private fun TodayWorkoutCard(day: DaySummary, onStartWorkout: () -> Unit) {
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(
+                onClick = onEditPlan,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Editar exercícios do treino")
             }
         }
     }

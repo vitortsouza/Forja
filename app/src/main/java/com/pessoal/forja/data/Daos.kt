@@ -65,6 +65,24 @@ interface PlanDao {
     @Query("SELECT * FROM plan_days WHERE cycle = :cycle ORDER BY dayIndex ASC")
     suspend fun getDays(cycle: Int): List<PlanDayEntity>
 
+    @Query("SELECT * FROM plan_days WHERE id = :id LIMIT 1")
+    suspend fun getDay(id: Long): PlanDayEntity?
+
+    @Query("SELECT * FROM plan_exercises WHERE id = :id LIMIT 1")
+    suspend fun getPlanExercise(id: Long): PlanExerciseEntity?
+
+    @Insert
+    suspend fun insertExercise(item: PlanExerciseEntity): Long
+
+    @Update
+    suspend fun updateExercise(item: PlanExerciseEntity)
+
+    @Query("DELETE FROM plan_exercises WHERE id = :id")
+    suspend fun deleteExerciseById(id: Long)
+
+    @Query("SELECT COALESCE(MAX(position), -1) FROM plan_exercises WHERE planDayId = :dayId")
+    suspend fun maxPosition(dayId: Long): Int
+
     @Query("SELECT * FROM plan_days ORDER BY cycle, dayIndex")
     suspend fun getAllDays(): List<PlanDayEntity>
 
@@ -164,6 +182,9 @@ interface SessionDao {
 
     @Query("SELECT * FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber LIMIT 1")
     suspend fun getSet(sessionId: Long, exerciseId: Long, setNumber: Int): SetRecordEntity?
+
+    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt ASC")
+    suspend fun setsForExercise(exerciseId: Long): List<SetRecordEntity>
 
     @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt DESC LIMIT 1")
     suspend fun lastSetForExercise(exerciseId: Long): SetRecordEntity?

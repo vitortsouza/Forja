@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +45,8 @@ fun ExerciseDetailScreen(
     similar: List<ExerciseEntity>,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onAddToPlan: () -> Unit,
+    onOpenStats: () -> Unit,
     onOpenSimilar: (ExerciseEntity) -> Unit
 ) {
     val instructions = exercise.instructions.split("\n").filter { it.isNotBlank() }
@@ -116,6 +119,23 @@ fun ExerciseDetailScreen(
             SmallPill(exercise.bodyPart)
             SmallPill(exercise.equipment)
             SmallPill(levelLabel(exercise.level))
+        }
+
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(
+            onClick = onAddToPlan,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text("Adicionar a um treino")
+        }
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onOpenStats,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text("Ver evolução e recordes")
         }
 
         if (instructions.isNotEmpty()) {

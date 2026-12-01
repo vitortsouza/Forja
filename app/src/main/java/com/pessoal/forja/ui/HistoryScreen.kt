@@ -216,7 +216,7 @@ private fun SetDetailRow(set: SetRecordEntity) {
                 style = MaterialTheme.typography.bodyMedium
             )
             if (set.setType != "normal") {
-                MetaPill(text = setTypeLabel(set.setType))
+                MetaPill(text = setTypeLabelHistory(set.setType))
             }
         }
     }
@@ -383,7 +383,7 @@ private fun statusLabel(status: String): String = when (status) {
     else -> "Concluído"
 }
 
-private fun setTypeLabel(type: String): String = when (type) {
+private fun setTypeLabelHistory(type: String): String = when (type) {
     "aquecimento" -> "Aquec."
     "drop" -> "Drop"
     "falha" -> "Falha"

@@ -54,13 +54,15 @@ fun ExerciseLibraryScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf("Todos") }
     val filters = listOf(
-        "Todos", "Peito", "Costas", "Pernas", "Ombros",
+        "Todos", "Favoritos", "Peito", "Costas", "Pernas", "Ombros",
         "Braços", "Abdômen", "Cardio", "Corpo inteiro"
     )
     val filtered = exercises.filter { exercise ->
-        val matchesFilter = filter == "Todos" ||
-            exercise.muscleGroup == filter ||
-            exercise.bodyPart == filter
+        val matchesFilter = when (filter) {
+            "Todos" -> true
+            "Favoritos" -> exercise.id in favorites
+            else -> exercise.muscleGroup == filter || exercise.bodyPart == filter
+        }
         val matchesQuery = query.isBlank() ||
             exercise.name.contains(query, ignoreCase = true) ||
             exercise.primaryMuscles.contains(query, ignoreCase = true) ||

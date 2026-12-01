@@ -196,6 +196,9 @@ class GymRepository(context: Context) {
     suspend fun lastSetForExercise(exerciseId: Long): SetRecordEntity? =
         sessionDao.lastSetForExercise(exerciseId)
 
+    suspend fun exerciseHistory(exerciseId: Long): List<SetRecordEntity> =
+        sessionDao.setsForExercise(exerciseId)
+
     suspend fun finishSession(
         sessionId: Long,
         day: DaySummary,
@@ -340,6 +343,66 @@ class GymRepository(context: Context) {
         val state = stateDao.get() ?: AppStateEntity()
         generatePlan(state.cycle)
         return planDao.countDays(state.cycle)
+    }
+
+    suspend fun planDay(dayId: Long): DaySummary? {
+        val day = planDao.getDay(dayId) ?: return null
+        return DaySummary(
+            id = day.id,
+            dayIndex = day.dayIndex,
+            letter = day.letter,
+            title = day.title,
+            tip = day.tip,
+            totalSets = planDao.totalSets(day.id),
+            exercises = planDao.getPlanExercises(day.id)
+        )
+    }
+
+    suspend fun updatePlanExercise(planExerciseId: Long, sets: Int, reps: String, restSeconds: Int) {
+        val item = planDao.getPlanExercise(planExerciseId) ?: return
+        planDao.updateExercise(
+            item.copy(
+                sets = sets.coerceIn(1, 12),
+                reps = reps.ifBlank { item.reps },
+                restSeconds = restSeconds.coerceIn(5, 600)
+            )
+        )
+    }
+
+    suspend fun removePlanExercise(planExerciseId: Long) {
+        planDao.deleteExerciseById(planExerciseId)
+    }
+
+    suspend fun addPlanExercise(
+        dayId: Long,
+        exerciseId: Long,
+        sets: Int = 3,
+        reps: String = "10-12",
+        restSeconds: Int = 60
+    ) {
+        val exercise = exerciseDao.getById(exerciseId) ?: return
+        planDao.insertExercise(
+            PlanExerciseEntity(
+                planDayId = dayId,
+                exerciseId = exerciseId,
+                position = planDao.maxPosition(dayId) + 1,
+                sets = sets.coerceIn(1, 12),
+                reps = reps.ifBlank { exercise.defaultReps },
+                restSeconds = restSeconds.coerceIn(5, 600)
+            )
+        )
+    }
+
+    suspend fun replacePlanExercise(planExerciseId: Long, exerciseId: Long) {
+        val item = planDao.getPlanExercise(planExerciseId) ?: return
+        val exercise = exerciseDao.getById(exerciseId) ?: return
+        planDao.updateExercise(
+            item.copy(
+                exerciseId = exercise.id,
+                reps = if (item.reps.isBlank()) exercise.defaultReps else item.reps,
+                sets = item.sets.coerceAtLeast(1)
+            )
+        )
     }
 
     private suspend fun generatePlan(cycle: Int) {

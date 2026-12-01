@@ -2,7 +2,9 @@ package com.pessoal.forja.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
@@ -10,6 +12,7 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +24,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pessoal.forja.MainViewModel
@@ -46,7 +51,9 @@ private enum class AppScreen {
     SETTINGS,
     WORKOUT,
     DETAIL,
-    ONBOARDING
+    ONBOARDING,
+    PLAN_EDITOR,
+    STATS
 }
 
 @Composable
@@ -56,6 +63,7 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
     var editingProfile by rememberSaveable { mutableStateOf(false) }
     var selectedExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
+    var addToPlanExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(ui.message) {
@@ -72,6 +80,16 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
 
     BackHandler(enabled = screen == AppScreen.DETAIL) {
         screen = AppScreen.LIBRARY
+    }
+
+    BackHandler(enabled = screen == AppScreen.PLAN_EDITOR) {
+        vm.closePlanEditor()
+        screen = AppScreen.HOME
+    }
+
+    BackHandler(enabled = screen == AppScreen.STATS) {
+        vm.closeExerciseStats()
+        screen = AppScreen.DETAIL
     }
 
     if (ui.loading && ui.days.isEmpty()) {
@@ -110,7 +128,9 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL) {
+            if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL &&
+                screen != AppScreen.PLAN_EDITOR && screen != AppScreen.STATS
+            ) {
                 AppBottomBar(
                     current = screen,
                     onSelect = { screen = it }
@@ -126,6 +146,45 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
             when (screen) {
                 AppScreen.ONBOARDING -> Unit
 
+                AppScreen.STATS -> {
+                    val exercise = selectedExercise
+                    if (exercise != null) {
+                        ExerciseStatsScreen(
+                            exercise = exercise,
+                            history = ui.exerciseHistory,
+                            onBack = {
+                                vm.closeExerciseStats()
+                                screen = AppScreen.DETAIL
+                            }
+                        )
+                    }
+                }
+
+                AppScreen.PLAN_EDITOR -> {
+                    val day = ui.planEditor
+                    if (day == null) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                        }
+                    } else {
+                        PlanEditorScreen(
+                            day = day,
+                            library = ui.library,
+                            onBack = {
+                                vm.closePlanEditor()
+                                screen = AppScreen.HOME
+                            },
+                            onUpdate = vm::updatePlanExercise,
+                            onRemove = vm::removePlanExercise,
+                            onReplace = vm::replacePlanExercise,
+                            onAdd = { exerciseId -> vm.addExerciseToDay(day.id, exerciseId) }
+                        )
+                    }
+                }
+
                 AppScreen.HOME -> DashboardScreen(
                     ui = ui,
                     onStartWorkout = {
@@ -133,6 +192,10 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                         screen = AppScreen.WORKOUT
                     },
                     onOpenHistory = { screen = AppScreen.HISTORY },
+                    onEditPlan = { dayId ->
+                        vm.openPlanEditor(dayId)
+                        screen = AppScreen.PLAN_EDITOR
+                    },
                     onRefresh = vm::refresh
                 )
 
@@ -220,6 +283,11 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                             similar = similar,
                             onBack = { screen = AppScreen.LIBRARY },
                             onToggleFavorite = { vm.toggleFavorite(exercise.id) },
+                            onAddToPlan = { addToPlanExercise = exercise },
+                            onOpenStats = {
+                                vm.openExerciseStats(exercise.id)
+                                screen = AppScreen.STATS
+                            },
                             onOpenSimilar = { item ->
                                 selectedExercise = item
                             }
@@ -228,6 +296,39 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                 }
             }
         }
+    }
+
+    val target = addToPlanExercise
+    if (target != null) {
+        AlertDialog(
+            onDismissRequest = { addToPlanExercise = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Adicionar a um treino") },
+            text = {
+                Column {
+                    ui.days.forEach { day ->
+                        TextButton(
+                            onClick = {
+                                vm.addExerciseToDay(day.id, target.id)
+                                addToPlanExercise = null
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = "${day.letter} • ${day.title}",
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Start
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { addToPlanExercise = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 

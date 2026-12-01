@@ -9,6 +9,7 @@ import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.GymRepository
 import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.SessionDetail
+import com.pessoal.forja.data.SetRecordEntity
 import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.data.WorkoutSessionEntity
@@ -90,7 +91,10 @@ data class AppUiState(
     val sessionDetail: SessionDetail? = null,
     val mediaDownload: MediaDownloadProgress = MediaDownloadProgress(),
     val profile: UserProfileEntity = UserProfileEntity(),
-    val onboardingDone: Boolean = true
+    val onboardingDone: Boolean = true,
+    val planEditor: DaySummary? = null,
+    val exerciseHistory: List<SetRecordEntity> = emptyList(),
+    val statsOpen: Boolean = false
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -329,6 +333,74 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    fun openPlanEditor(dayId: Long) {
+        viewModelScope.launch {
+            val day = repository.planDay(dayId)
+            _uiState.update { it.copy(planEditor = day) }
+        }
+    }
+
+    fun closePlanEditor() {
+        _uiState.update { it.copy(planEditor = null) }
+    }
+
+    fun updatePlanExercise(planExerciseId: Long, sets: Int, reps: String, restSeconds: Int) {
+        val dayId = _uiState.value.planEditor?.id ?: return
+        viewModelScope.launch {
+            repository.updatePlanExercise(planExerciseId, sets, reps, restSeconds)
+            refreshPlanEditor(dayId)
+        }
+    }
+
+    fun removePlanExercise(planExerciseId: Long) {
+        val dayId = _uiState.value.planEditor?.id ?: return
+        viewModelScope.launch {
+            repository.removePlanExercise(planExerciseId)
+            refreshPlanEditor(dayId)
+        }
+    }
+
+    fun addExerciseToDay(dayId: Long, exerciseId: Long) {
+        viewModelScope.launch {
+            repository.addPlanExercise(dayId, exerciseId)
+            refreshPlanEditor(dayId)
+            _uiState.update { it.copy(message = "Exercício adicionado ao treino.") }
+        }
+    }
+
+    fun replacePlanExercise(planExerciseId: Long, exerciseId: Long) {
+        val dayId = _uiState.value.planEditor?.id ?: return
+        viewModelScope.launch {
+            repository.replacePlanExercise(planExerciseId, exerciseId)
+            refreshPlanEditor(dayId)
+        }
+    }
+
+    private suspend fun refreshPlanEditor(dayId: Long) {
+        val editor = repository.planDay(dayId)
+        val data = repository.loadDashboard()
+        _uiState.update {
+            it.copy(
+                planEditor = editor,
+                days = data.days,
+                completedDays = data.completedDays,
+                week = data.week,
+                cycle = data.cycle
+            )
+        }
+    }
+
+    fun openExerciseStats(exerciseId: Long) {
+        viewModelScope.launch {
+            val history = repository.exerciseHistory(exerciseId)
+            _uiState.update { it.copy(exerciseHistory = history, statsOpen = true) }
+        }
+    }
+
+    fun closeExerciseStats() {
+        _uiState.update { it.copy(statsOpen = false) }
     }
 
     fun openSession(sessionId: Long) {

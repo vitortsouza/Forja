@@ -519,7 +519,7 @@ private fun SetRow(
     }
 }
 
-private fun setTypeLabel(type: String): String = when (type) {
+fun setTypeLabel(type: String): String = when (type) {
     "aquecimento" -> "Aquec."
     "drop" -> "Drop"
     "falha" -> "Falha"

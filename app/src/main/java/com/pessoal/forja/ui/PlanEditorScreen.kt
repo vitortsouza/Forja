@@ -1,0 +1,341 @@
+package com.pessoal.forja.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.pessoal.forja.data.DaySummary
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.data.PlanExerciseRow
+
+@Composable
+fun PlanEditorScreen(
+    day: DaySummary,
+    library: List<ExerciseEntity>,
+    onBack: () -> Unit,
+    onUpdate: (Long, Int, String, Int) -> Unit,
+    onRemove: (Long) -> Unit,
+    onReplace: (Long, Long) -> Unit,
+    onAdd: (Long) -> Unit
+) {
+    var replaceId by remember { mutableStateOf<Long?>(null) }
+    var addMode by remember { mutableStateOf(false) }
+
+    BackHandler { onBack() }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 8.dp, end = 20.dp, top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.Filled.ArrowBack, contentDescription = "Voltar")
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "EDITAR TREINO ${day.letter}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = day.title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Text(
+                text = "${day.exerciseCount} exercícios",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(day.exercises, key = { it.planExerciseId }) { row ->
+                PlanExerciseEditorCard(
+                    row = row,
+                    onUpdate = onUpdate,
+                    onRemove = { onRemove(row.planExerciseId) },
+                    onSwap = { replaceId = row.planExerciseId }
+                )
+            }
+
+            item {
+                Spacer(Modifier.height(4.dp))
+                OutlinedButton(
+                    onClick = { addMode = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Adicionar exercício")
+                }
+            }
+
+            item {
+                Text(
+                    text = "As alterações são salvas automaticamente e valem para as próximas sessões.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+
+    if (replaceId != null) {
+        ExercisePickerDialog(
+            title = "Trocar exercício",
+            exercises = library,
+            onDismiss = { replaceId = null },
+            onPick = { exercise ->
+                val id = replaceId
+                replaceId = null
+                if (id != null) onReplace(id, exercise.id)
+            }
+        )
+    }
+
+    if (addMode) {
+        ExercisePickerDialog(
+            title = "Adicionar ao treino ${day.letter}",
+            exercises = library,
+            onDismiss = { addMode = false },
+            onPick = { exercise ->
+                addMode = false
+                onAdd(exercise.id)
+            }
+        )
+    }
+}
+
+@Composable
+private fun PlanExerciseEditorCard(
+    row: PlanExerciseRow,
+    onUpdate: (Long, Int, String, Int) -> Unit,
+    onRemove: () -> Unit,
+    onSwap: () -> Unit
+) {
+    var reps by remember(row.planExerciseId) { mutableStateOf(row.reps) }
+
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ExerciseThumb(name = row.exerciseName, modifier = Modifier.size(44.dp))
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = row.exerciseName,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = "${row.muscleGroup} • ${row.equipment}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(onClick = onSwap) {
+                    Icon(
+                        Icons.Filled.SwapHoriz,
+                        contentDescription = "Trocar exercício",
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+                IconButton(onClick = onRemove) {
+                    Icon(
+                        Icons.Filled.Delete,
+                        contentDescription = "Remover exercício",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Séries", style = MaterialTheme.typography.bodySmall)
+                IconButton(
+                    onClick = { onUpdate(row.planExerciseId, (row.sets - 1).coerceAtLeast(1), reps, row.restSeconds) },
+                    modifier = Modifier.size(30.dp)
+                ) {
+                    Text("−", style = MaterialTheme.typography.titleMedium)
+                }
+                Text(
+                    text = "${row.sets}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                IconButton(
+                    onClick = { onUpdate(row.planExerciseId, (row.sets + 1).coerceAtMost(12), reps, row.restSeconds) },
+                    modifier = Modifier.size(30.dp)
+                ) {
+                    Text("+", style = MaterialTheme.typography.titleMedium)
+                }
+                Spacer(Modifier.width(6.dp))
+                OutlinedTextField(
+                    value = reps,
+                    onValueChange = { value ->
+                        reps = value.take(10)
+                        onUpdate(row.planExerciseId, row.sets, reps, row.restSeconds)
+                    },
+                    modifier = Modifier.width(96.dp),
+                    label = { Text("reps", style = MaterialTheme.typography.labelSmall) },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodySmall,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+                )
+            }
+
+            Spacer(Modifier.height(6.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text("Descanso", style = MaterialTheme.typography.bodySmall)
+                listOf(30, 60, 90, 120).forEach { seconds ->
+                    FilterChip(
+                        selected = row.restSeconds == seconds,
+                        onClick = { onUpdate(row.planExerciseId, row.sets, reps, seconds) },
+                        label = { Text("${seconds}s", style = MaterialTheme.typography.labelSmall) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ExercisePickerDialog(
+    title: String,
+    exercises: List<ExerciseEntity>,
+    onDismiss: () -> Unit,
+    onPick: (ExerciseEntity) -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+    val filtered = exercises
+        .filter {
+            query.isBlank() ||
+                it.name.contains(query, ignoreCase = true) ||
+                it.muscleGroup.contains(query, ignoreCase = true) ||
+                it.equipment.contains(query, ignoreCase = true)
+        }
+        .sortedBy { it.name.lowercase() }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        title = { Text(title) },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Buscar exercício") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp)
+                )
+                Spacer(Modifier.height(8.dp))
+                LazyColumn(
+                    modifier = Modifier.heightIn(max = 360.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    items(filtered.take(80), key = { it.id }) { exercise ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onPick(exercise) }
+                                .padding(vertical = 8.dp, horizontal = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ExerciseThumbFor(exercise, Modifier.size(38.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = exercise.name,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "${exercise.muscleGroup} • ${exercise.equipment}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Fechar") }
+        }
+    )
+}
