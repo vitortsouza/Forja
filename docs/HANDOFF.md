@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-P0 concluído e compilando (`./gradlew assembleDebug`). Nenhum teste instrumentado ou emulador foi executado; a validação foi apenas de compilação.
+P0 e P1 concluídos e compilando (`./gradlew assembleDebug`). Nenhum teste instrumentado ou emulador foi executado; a validação foi apenas de compilação.
 
 ## O que foi entregue
 
@@ -13,8 +13,11 @@ P0 concluído e compilando (`./gradlew assembleDebug`). Nenhum teste instrumenta
 5. Timer de descanso configurável em serviço de primeiro plano.
 6. Histórico detalhado e tela de progresso com PRs e volume semanal.
 7. Backup/restauração JSON.
-8. Download offline de mídia via WorkManager.
-9. Correção de conclusão indevida de treino sem séries.
+9. Download offline de mídia via WorkManager.
+10. Correção de conclusão indevida de treino sem séries.
+11. Onboarding com perfil (objetivo, nível, dias, equipamentos, lesões etc.); plano gerado por equipamento/nível/objetivo.
+12. Editor de plano: séries/reps/descanso por exercício, trocar, remover e adicionar exercícios.
+13. Evolução por exercício: melhor carga, 1RM estimado (Epley), volume, gráfico por sessão e séries recentes.
 
 ## Pontos de atenção
 
@@ -24,17 +27,9 @@ P0 concluído e compilando (`./gradlew assembleDebug`). Nenhum teste instrumenta
 - **Mídia:** o download depende dos servidores do BeFit. Se as URLs expirarem, o app continua funcional com ilustrações locais e placeholders.
 - **Notificações:** a permissão `POST_NOTIFICATIONS` é solicitada na primeira abertura (Android 13+). Se negada, o timer ainda funciona, mas sem notificação visível.
 - **Serviço em primeiro plano:** usa `specialUse`; a Play Store exigiria justificativa, mas o app é pessoal.
-- **Backup:** a importação substitui todos os dados. Não há confirmação destrutiva na UI ainda.
+- **Backup:** a importação substitui todos os dados; a UI pede confirmação antes.
 
-## Próximos passos sugeridos (P1)
-
-- Onboarding e perfil (objetivo, nível, dias, equipamentos, lesões).
-- Edição manual do plano (trocar exercício, ajustar séries/reps/descanso).
-- Filtro de favoritos na biblioteca e "adicionar ao treino".
-- Estatísticas por exercício (evolução de carga, 1RM estimado).
-- Confirmação antes de importar backup.
-
-## P2
+## Próximos passos sugeridos (P2)
 
 - Modo "tudo embarcado": incluir mídia no APK final.
 - Widget ou atalho para iniciar o próximo treino.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0] - 2026-12-01
+
+### Adicionado
+
+- Onboarding com perfil do usuário: objetivo, nível, dias por semana, duração, equipamentos, foco, lesões, altura e peso. Salvar regenera o plano do ciclo atual.
+- Geração de plano por equipamento e nível (3/4/5 dias), com séries/reps ajustadas ao objetivo.
+- Editor de plano: alterar séries, reps e descanso por exercício; trocar ou remover exercícios; adicionar exercício a um treino a partir da biblioteca ou da tela de detalhe.
+- Filtro "Favoritos" na biblioteca.
+- Tela de evolução por exercício: melhor carga, 1RM estimado (Epley), volume total, gráfico de 1RM por sessão e séries recentes.
+- Confirmação antes de importar backup (avisa que substitui todos os dados).
+
 ## [1.2.0] - 2026-12-01
 
 ### Alterado

@@ -23,7 +23,10 @@ UI (Compose) → MainViewModel → GymRepository → Room DAOs
 - `ExerciseDetailScreen.kt`: instruções, dicas, músculos, similares e vídeo.
 - `HistoryScreen.kt`: lista de sessões e detalhe por sessão.
 - `ProgressScreen.kt`: totais, volume semanal e PRs.
-- `SettingsScreen.kt`: descanso padrão, download offline, backup.
+- `SettingsScreen.kt`: descanso padrão, download offline, backup, edição de perfil.
+- `OnboardingScreen.kt`: wizard de perfil (objetivo, nível, dias, equipamentos, lesões).
+- `PlanEditorScreen.kt`: edição do treino (séries/reps/descanso, trocar, remover, adicionar) e seletor de exercícios.
+- `ExerciseStatsScreen.kt`: evolução por exercício, 1RM estimado (Epley), volume e séries recentes.
 - `Components.kt`: componentes compartilhados, `ExerciseThumbFor`, `ExerciseVideoPlayer`.
 
 ### `MainViewModel`
@@ -68,7 +71,7 @@ Responsabilidades:
 | `workout_sessions` | Sessões com status `in_progress`, `completed` ou `partial`. |
 | `set_records` | Séries com carga, reps, RPE, tipo e timestamp. |
 | `favorite_exercises` | IDs favoritados. |
-| `user_profile` | Perfil e preferências (reservado para P1). |
+| `user_profile` | Perfil e preferências (onboarding e geração de plano). |
 
 Migração 1 → 2 adiciona colunas com defaults, cria índices e as tabelas novas. O catálogo é carregado após a migração por `ExerciseCatalog.ensureLoaded`, que casa por `slug` e depois por nome normalizado.
 

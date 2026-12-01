@@ -7,12 +7,15 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Sub
 - Biblioteca com 295 exercícios (PT-BR), busca por nome, músculo ou equipamento, filtros por grupo e favoritos.
 - Detalhe do exercício com instruções passo a passo, dicas, músculos trabalhados, exercícios similares e vídeo local.
 - Plano automático de 6 semanas com divisão por grupo muscular e progressão de ciclo.
+- Onboarding com perfil: objetivo, nível, dias por semana, equipamentos, foco e lesões; o plano é gerado com base neles.
+- Editor de plano: alterar séries, reps e descanso, trocar, remover ou adicionar exercícios (da biblioteca ou do detalhe).
+- Evolução por exercício: melhor carga, 1RM estimado (Epley), volume total, gráfico por sessão e séries recentes.
 - Registro por série: carga (kg), repetições ou tempo, tipo de série (normal, aquecimento, drop, falha), RPE e observações.
 - Pré-preenchimento de carga e repetições com base na última série do mesmo exercício.
 - Timer de descanso configurável (30/60/90/120 s) com serviço em primeiro plano, notificação e alerta sonoro/vibração.
 - Histórico detalhado por sessão, com séries, volume e duração.
 - Progresso com total de treinos, séries, volume semanal e recordes pessoais (PRs).
-- Backup e restauração completos em JSON.
+- Backup e restauração completos em JSON (importação pede confirmação).
 - Download único de imagens e vídeos para uso offline.
 
 ## Requisitos
