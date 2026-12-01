@@ -48,8 +48,8 @@ fun ExerciseDetailScreen(
 ) {
     val instructions = exercise.instructions.split("\n").filter { it.isNotBlank() }
     val tips = exercise.tips.split("\n").filter { it.isNotBlank() }
-    val primary = exercise.primaryMuscles.split(", ").filter { it.isNotBlank() }
-    val secondary = exercise.secondaryMuscles.split(", ").filter { it.isNotBlank() }
+    val primary = exercise.primaryMuscles.split("\n", ",").map { it.trim() }.filter { it.isNotBlank() }
+    val secondary = exercise.secondaryMuscles.split("\n", ",").map { it.trim() }.filter { it.isNotBlank() }
 
     Column(
         modifier = Modifier

@@ -201,7 +201,7 @@ private fun similarExercises(
 ): List<ExerciseEntity> {
     val bySlug = library.associateBy { it.slug }
     val explicit = exercise.similarSlugs
-        .split(",")
+        .split("\n", ",")
         .map { it.trim() }
         .filter { it.isNotBlank() }
         .mapNotNull { bySlug[it] }
