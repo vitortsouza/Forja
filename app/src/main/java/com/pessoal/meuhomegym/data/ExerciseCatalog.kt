@@ -1,6 +1,8 @@
 package com.pessoal.meuhomegym.data
 
 import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.Normalizer
@@ -49,7 +51,7 @@ class ExerciseCatalog(private val context: Context) {
     }
 
     suspend fun ensureLoaded(exerciseDao: ExerciseDao, sessionDao: SessionDao) {
-        val catalog = load()
+        val catalog = withContext(Dispatchers.IO) { load() }
         val existing = exerciseDao.getAll()
         if (existing.isEmpty()) {
             exerciseDao.insertAll(catalog)
