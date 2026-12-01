@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -35,9 +35,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.pessoal.meuhomegym.data.SessionDetail
-import com.pessoal.meuhomegym.data.SetRecordEntity
-import com.pessoal.meuhomegym.data.WorkoutSessionEntity
+import com.pessoal.forja.data.SessionDetail
+import com.pessoal.forja.data.SetRecordEntity
+import com.pessoal.forja.data.WorkoutSessionEntity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

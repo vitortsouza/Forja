@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym
+package com.pessoal.forja
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -7,8 +7,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.content.ContextCompat
-import com.pessoal.meuhomegym.ui.MeuHomeGymApp
-import com.pessoal.meuhomegym.ui.theme.MeuHomeGymTheme
+import com.pessoal.forja.ui.ForjaApp
+import com.pessoal.forja.ui.theme.ForjaTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -34,8 +34,8 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            MeuHomeGymTheme {
-                MeuHomeGymApp()
+            ForjaTheme {
+                ForjaApp()
             }
         }
 

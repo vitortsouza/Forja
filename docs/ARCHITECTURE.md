@@ -16,7 +16,7 @@ UI (Compose) → MainViewModel → GymRepository → Room DAOs
 
 ### `ui/`
 
-- `MeuHomeGymApp.kt`: navegação por estado (`AppScreen`), barra inferior e roteamento.
+- `ForjaApp.kt`: navegação por estado (`AppScreen`), barra inferior e roteamento.
 - `DashboardScreen.kt`: semana atual, próximo treino, dias concluídos.
 - `WorkoutScreen.kt`: treino ativo com cartões por exercício e linhas por série; diálogos de saída/finalização; cartão flutuante do descanso.
 - `ExerciseLibraryScreen.kt`: busca, filtros e favoritos.

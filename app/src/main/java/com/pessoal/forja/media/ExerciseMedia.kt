@@ -1,9 +1,9 @@
-package com.pessoal.meuhomegym.media
+package com.pessoal.forja.media
 
 import android.content.Context
 import android.net.Uri
-import com.pessoal.meuhomegym.data.ExerciseEntity
-import com.pessoal.meuhomegym.ui.ExerciseImages
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.ui.ExerciseImages
 import java.io.File
 
 object ExerciseMedia {

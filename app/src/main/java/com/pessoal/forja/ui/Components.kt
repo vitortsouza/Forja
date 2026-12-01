@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import android.net.Uri
 import androidx.compose.foundation.Canvas
@@ -54,8 +54,8 @@ import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
-import com.pessoal.meuhomegym.data.ExerciseEntity
-import com.pessoal.meuhomegym.media.ExerciseMedia
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.media.ExerciseMedia
 
 @Composable
 fun DumbbellMark(
@@ -254,7 +254,7 @@ fun LoadingScreen() {
             strokeWidth = 2.dp
         )
         Text(
-            text = "MEUHOMEGYM",
+            text = "FORJA",
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .background(Color.Transparent)

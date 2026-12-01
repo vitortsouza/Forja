@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -55,13 +55,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pessoal.meuhomegym.ActiveExercise
-import com.pessoal.meuhomegym.AppUiState
-import com.pessoal.meuhomegym.RestUi
-import com.pessoal.meuhomegym.SetEntry
-import com.pessoal.meuhomegym.WorkoutUi
-import com.pessoal.meuhomegym.data.ExerciseEntity
-import com.pessoal.meuhomegym.ui.theme.Mint
+import com.pessoal.forja.ActiveExercise
+import com.pessoal.forja.AppUiState
+import com.pessoal.forja.RestUi
+import com.pessoal.forja.SetEntry
+import com.pessoal.forja.WorkoutUi
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.ui.theme.Mint
 
 @Composable
 fun WorkoutScreen(

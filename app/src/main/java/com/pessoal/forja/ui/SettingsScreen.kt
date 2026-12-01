@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,8 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.pessoal.meuhomegym.data.SettingsData
-import com.pessoal.meuhomegym.media.MediaDownloadProgress
+import com.pessoal.forja.data.SettingsData
+import com.pessoal.forja.media.MediaDownloadProgress
 
 @Composable
 fun SettingsScreen(
@@ -152,7 +152,7 @@ fun SettingsScreen(
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
-                    onClick = { exportLauncher.launch("meuhomegym-backup.json") },
+                    onClick = { exportLauncher.launch("forja-backup.json") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Exportar")
@@ -180,7 +180,7 @@ fun SettingsScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "MeuHomeGym 1.1 • Offline e gratuito • Uso pessoal",
+                text = "Forja 1.1 • Offline e gratuito • Uso pessoal",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

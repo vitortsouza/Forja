@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.service
+package com.pessoal.forja.service
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -19,8 +19,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import com.pessoal.meuhomegym.MainActivity
-import com.pessoal.meuhomegym.R
+import com.pessoal.forja.MainActivity
+import com.pessoal.forja.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -215,9 +215,9 @@ class RestTimerService : Service() {
     companion object {
         private const val CHANNEL_ID = "rest_timer"
         private const val NOTIFICATION_ID = 4101
-        private const val ACTION_START = "com.pessoal.meuhomegym.REST_START"
-        private const val ACTION_SKIP = "com.pessoal.meuhomegym.REST_SKIP"
-        private const val ACTION_DISMISS = "com.pessoal.meuhomegym.REST_DISMISS"
+        private const val ACTION_START = "com.pessoal.forja.REST_START"
+        private const val ACTION_SKIP = "com.pessoal.forja.REST_SKIP"
+        private const val ACTION_DISMISS = "com.pessoal.forja.REST_DISMISS"
         private const val EXTRA_SECONDS = "seconds"
 
         private val _state = MutableStateFlow(RestTimerState())

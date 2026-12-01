@@ -1,20 +1,20 @@
-package com.pessoal.meuhomegym
+package com.pessoal.forja
 
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.pessoal.meuhomegym.data.DaySummary
-import com.pessoal.meuhomegym.data.ExerciseEntity
-import com.pessoal.meuhomegym.data.GymRepository
-import com.pessoal.meuhomegym.data.ProgressData
-import com.pessoal.meuhomegym.data.SessionDetail
-import com.pessoal.meuhomegym.data.SettingsData
-import com.pessoal.meuhomegym.data.WorkoutSessionEntity
-import com.pessoal.meuhomegym.media.MediaDownloadProgress
-import com.pessoal.meuhomegym.media.MediaDownloadState
-import com.pessoal.meuhomegym.media.MediaDownloadWorker
-import com.pessoal.meuhomegym.service.RestTimerService
+import com.pessoal.forja.data.DaySummary
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.data.GymRepository
+import com.pessoal.forja.data.ProgressData
+import com.pessoal.forja.data.SessionDetail
+import com.pessoal.forja.data.SettingsData
+import com.pessoal.forja.data.WorkoutSessionEntity
+import com.pessoal.forja.media.MediaDownloadProgress
+import com.pessoal.forja.media.MediaDownloadState
+import com.pessoal.forja.media.MediaDownloadWorker
+import com.pessoal.forja.service.RestTimerService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -436,7 +436,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun defaultRepsFor(row: com.pessoal.meuhomegym.data.PlanExerciseRow): String {
+    private fun defaultRepsFor(row: com.pessoal.forja.data.PlanExerciseRow): String {
         if (row.measureMode == "time") return "30"
         return Regex("\\d+").find(row.reps)?.value ?: "10"
     }

@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.media
+package com.pessoal.forja.media
 
 import android.content.Context
 import androidx.work.Constraints
@@ -9,8 +9,8 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.pessoal.meuhomegym.data.AppDatabase
-import com.pessoal.meuhomegym.data.ExerciseEntity
+import com.pessoal.forja.data.AppDatabase
+import com.pessoal.forja.data.ExerciseEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -115,7 +115,7 @@ class MediaDownloadWorker(
             readTimeout = 60_000
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "MeuHomeGym/1.0")
+            setRequestProperty("User-Agent", "Forja/1.2")
         }
         try {
             val code = connection.responseCode

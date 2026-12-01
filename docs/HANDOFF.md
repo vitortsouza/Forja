@@ -18,6 +18,7 @@ P0 concluído e compilando (`./gradlew assembleDebug`). Nenhum teste instrumenta
 
 ## Pontos de atenção
 
+- **Renomeação (1.2.0):** o app passou a ser **Forja** com `applicationId` `com.pessoal.forja`. Instalar por cima do antigo não funciona; exporte o backup no app antigo, desinstale, instale o novo e importe.
 - **Migração:** validar em aparelho com banco v1 real. A migração assume o schema v1 do commit inicial. Testar: abrir app antigo, criar treino, atualizar APK, abrir.
 - **Índice único de slug:** o catálogo local pode ter nomes duplicados no banco antigo. A reconciliação evita conflito mantendo o slug `legacy-<id>`, mas o exercício duplicado continua visível na biblioteca.
 - **Mídia:** o download depende dos servidores do BeFit. Se as URLs expirarem, o app continua funcional com ilustrações locais e placeholders.

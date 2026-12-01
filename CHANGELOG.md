@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-12-01
+
+### Alterado
+
+- App renomeado para **Forja**; `applicationId` agora é `com.pessoal.forja` (requer reinstalar).
+- Banco local renomeado para `forja.db`; arquivo de backup padrão `forja-backup.json`.
+
 ## [1.1.0] - 2026-12-01
 
 ### Adicionado

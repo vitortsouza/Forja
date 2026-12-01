@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -34,9 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.pessoal.meuhomegym.MainViewModel
-import com.pessoal.meuhomegym.data.ExerciseEntity
-import com.pessoal.meuhomegym.media.ExerciseMedia
+import com.pessoal.forja.MainViewModel
+import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.media.ExerciseMedia
 
 private enum class AppScreen {
     HOME,
@@ -49,7 +49,7 @@ private enum class AppScreen {
 }
 
 @Composable
-fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
+fun ForjaApp(vm: MainViewModel = viewModel()) {
     val ui by vm.uiState.collectAsState()
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }

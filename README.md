@@ -1,4 +1,4 @@
-# MeuHomeGym
+# Forja
 
 Aplicativo Android offline para treino em casa com halteres, banco e cardio. Substitui o BeFit no uso pessoal, sem login, anúncios ou assinatura.
 
@@ -48,7 +48,7 @@ O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso
 ## Estrutura
 
 ```
-app/src/main/java/com/pessoal/meuhomegym/
+app/src/main/java/com/pessoal/forja/
   MainActivity.kt          entrada e permissão de notificação
   MainViewModel.kt         estado de UI, treino ativo, timer
   data/                    Room, catálogo, repositório, backup, gerador de plano

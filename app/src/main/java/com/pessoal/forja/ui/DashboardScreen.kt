@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -42,10 +42,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pessoal.meuhomegym.AppUiState
-import com.pessoal.meuhomegym.data.DaySummary
-import com.pessoal.meuhomegym.ui.theme.Orange
-import com.pessoal.meuhomegym.ui.theme.OrangeLight
+import com.pessoal.forja.AppUiState
+import com.pessoal.forja.data.DaySummary
+import com.pessoal.forja.ui.theme.Orange
+import com.pessoal.forja.ui.theme.OrangeLight
 
 @Composable
 fun DashboardScreen(
@@ -110,7 +110,7 @@ private fun Header(onOpenHistory: () -> Unit) {
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "MEUHOMEGYM",
+                text = "FORJA",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary
             )

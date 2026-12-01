@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.data
+package com.pessoal.forja.data
 
 import android.content.Context
 import androidx.room.Database
@@ -100,7 +100,7 @@ abstract class AppDatabase : RoomDatabase() {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "meuhomegym.db"
+                    "forja.db"
                 )
                     .addMigrations(MIGRATION_1_2)
                     .build()

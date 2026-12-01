@@ -1,6 +1,6 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
-import com.pessoal.meuhomegym.R
+import com.pessoal.forja.R
 
 object ExerciseImages {
 

@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui
+package com.pessoal.forja.ui
 
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -33,7 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.pessoal.meuhomegym.data.ExerciseEntity
+import com.pessoal.forja.data.ExerciseEntity
 
 @Composable
 fun ExerciseDetailScreen(

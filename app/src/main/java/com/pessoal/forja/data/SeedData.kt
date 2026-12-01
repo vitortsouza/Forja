@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.data
+package com.pessoal.forja.data
 
 object SeedData {
 

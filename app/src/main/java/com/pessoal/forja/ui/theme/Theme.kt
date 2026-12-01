@@ -1,4 +1,4 @@
-package com.pessoal.meuhomegym.ui.theme
+package com.pessoal.forja.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -121,7 +121,7 @@ private val AppShapes = Shapes(
 )
 
 @Composable
-fun MeuHomeGymTheme(content: @Composable () -> Unit) {
+fun ForjaTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = DarkColors,
         typography = AppTypography,
