@@ -17,7 +17,7 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Sub
 
 ## Requisitos
 
-- Android 12 (API 32) ou superior.
+- Android 7.0 (API 24) ou superior.
 - JDK 17.
 - Android SDK com `local.properties` apontando para `sdk.dir`.
 
