@@ -133,7 +133,7 @@ fun ProgressScreen(progress: ProgressData) {
                 }
             }
         } else {
-            items(progress.records.take(15), key = { it.exerciseId }) { record ->
+            items(progress.records.take(15), key = { "${it.exerciseId}:${it.exerciseName}" }) { record ->
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surface

@@ -144,6 +144,9 @@ interface SessionDao {
     @Query("SELECT DISTINCT dayIndex FROM workout_sessions WHERE cycle = :cycle AND week = :week AND status = 'completed'")
     suspend fun completedDayIndexes(cycle: Int, week: Int): List<Int>
 
+    @Query("SELECT * FROM workout_sessions WHERE status = 'in_progress'")
+    suspend fun getInProgress(): List<WorkoutSessionEntity>
+
     @Query("SELECT COUNT(*) FROM workout_sessions WHERE status = 'completed'")
     suspend fun completedCount(): Int
 

@@ -76,6 +76,7 @@ class GymRepository(context: Context) {
 
     suspend fun loadDashboard(): DashboardData {
         catalog.ensureLoaded(exerciseDao, sessionDao)
+        closeStaleSessions()
 
         var state = stateDao.get()
         if (state == null) {
@@ -109,6 +110,25 @@ class GymRepository(context: Context) {
             completedDays = sessionDao.completedDayIndexes(state.cycle, state.currentWeek).toSet(),
             history = sessionDao.getAll()
         )
+    }
+
+    private suspend fun closeStaleSessions() {
+        val now = System.currentTimeMillis()
+        sessionDao.getInProgress().forEach { session ->
+            val duration = if (session.startedAt > 0) {
+                ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
+            } else {
+                0
+            }
+            sessionDao.updateSession(
+                session.copy(
+                    status = "partial",
+                    completedAt = now,
+                    durationSeconds = duration,
+                    setsCompleted = sessionDao.countSets(session.id)
+                )
+            )
+        }
     }
 
     suspend fun startSession(day: DaySummary, week: Int, cycle: Int): Long {
