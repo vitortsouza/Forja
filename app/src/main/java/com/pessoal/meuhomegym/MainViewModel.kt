@@ -260,7 +260,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 notes = set.notes
             )
         }
-        startRest(exercise.restSeconds)
+        startRest(
+            if (exercise.restSeconds == 60) {
+                _uiState.value.settings.defaultRestSeconds
+            } else {
+                exercise.restSeconds
+            }
+        )
     }
 
     fun skipRest() {
