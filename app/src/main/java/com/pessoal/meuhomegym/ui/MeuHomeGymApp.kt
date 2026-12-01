@@ -1,11 +1,15 @@
 package com.pessoal.meuhomegym.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,20 +31,29 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pessoal.meuhomegym.MainViewModel
+import com.pessoal.meuhomegym.data.ExerciseEntity
+import com.pessoal.meuhomegym.media.ExerciseMedia
 
 private enum class AppScreen {
     HOME,
+    LIBRARY,
+    PROGRESS,
     HISTORY,
-    WORKOUT
+    SETTINGS,
+    WORKOUT,
+    DETAIL
 }
 
 @Composable
 fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
     val ui by vm.uiState.collectAsState()
+    val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
+    var selectedExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(ui.message) {
@@ -56,6 +69,10 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
         }
     }
 
+    BackHandler(enabled = screen == AppScreen.DETAIL) {
+        screen = AppScreen.LIBRARY
+    }
+
     if (ui.loading && ui.days.isEmpty()) {
         LoadingScreen()
         return
@@ -65,7 +82,7 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            if (screen != AppScreen.WORKOUT) {
+            if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL) {
                 AppBottomBar(
                     current = screen,
                     onSelect = { screen = it }
@@ -89,7 +106,36 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
                     onRefresh = vm::refresh
                 )
 
-                AppScreen.HISTORY -> HistoryScreen(history = ui.history)
+                AppScreen.LIBRARY -> ExerciseLibraryScreen(
+                    exercises = ui.library,
+                    favorites = ui.favorites,
+                    onOpenExercise = { exercise ->
+                        selectedExercise = exercise
+                        screen = AppScreen.DETAIL
+                    },
+                    onToggleFavorite = vm::toggleFavorite
+                )
+
+                AppScreen.PROGRESS -> ProgressScreen(progress = ui.progress)
+
+                AppScreen.HISTORY -> HistoryScreen(
+                    history = ui.history,
+                    sessionDetail = ui.sessionDetail,
+                    onOpenSession = vm::openSession,
+                    onCloseSession = vm::closeSession
+                )
+
+                AppScreen.SETTINGS -> SettingsScreen(
+                    settings = ui.settings,
+                    mediaDownload = ui.mediaDownload,
+                    exerciseCount = ui.library.size,
+                    sessionCount = ui.progress.totalWorkouts,
+                    onDefaultRest = vm::setDefaultRest,
+                    onDownloadMedia = vm::downloadMedia,
+                    onCancelDownload = vm::cancelMediaDownload,
+                    onExportBackup = vm::exportBackup,
+                    onImportBackup = vm::importBackup
+                )
 
                 AppScreen.WORKOUT -> {
                     val workout = ui.workout
@@ -98,8 +144,10 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
                             ui = ui,
                             workout = workout,
                             onToggleSet = vm::toggleSet,
+                            onUpdateSet = vm::updateSetInput,
+                            onSetType = vm::setSetType,
                             onSkipRest = vm::skipRest,
-                            onDismissRest = vm::skipRest,
+                            onDismissRest = vm::dismissRest,
                             onFinish = vm::finishWorkout,
                             onExit = {
                                 vm.cancelWorkout()
@@ -117,9 +165,52 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
                         }
                     }
                 }
+
+                AppScreen.DETAIL -> {
+                    val exercise = selectedExercise
+                    if (exercise == null) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                        }
+                    } else {
+                        val similar = similarExercises(exercise, ui.library)
+                        ExerciseDetailScreen(
+                            exercise = exercise,
+                            favorite = exercise.id in ui.favorites,
+                            videoUri = ExerciseMedia.videoUri(context, exercise),
+                            hasLocalVideo = ExerciseMedia.hasLocalVideo(context, exercise),
+                            similar = similar,
+                            onBack = { screen = AppScreen.LIBRARY },
+                            onToggleFavorite = { vm.toggleFavorite(exercise.id) },
+                            onOpenSimilar = { item ->
+                                selectedExercise = item
+                            }
+                        )
+                    }
+                }
             }
         }
     }
+}
+
+private fun similarExercises(
+    exercise: ExerciseEntity,
+    library: List<ExerciseEntity>
+): List<ExerciseEntity> {
+    val bySlug = library.associateBy { it.slug }
+    val explicit = exercise.similarSlugs
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotBlank() }
+        .mapNotNull { bySlug[it] }
+        .filter { it.id != exercise.id }
+    if (explicit.isNotEmpty()) return explicit
+    return library
+        .filter { it.id != exercise.id && it.bodyPart == exercise.bodyPart }
+        .take(6)
 }
 
 @Composable
@@ -131,25 +222,36 @@ private fun AppBottomBar(current: AppScreen, onSelect: (AppScreen) -> Unit) {
         NavigationBarItem(
             selected = current == AppScreen.HOME,
             onClick = { onSelect(AppScreen.HOME) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Home,
-                    contentDescription = null
-                )
-            },
+            icon = { Icon(Icons.Filled.Home, contentDescription = null) },
             label = { Text("Início") },
+            colors = navColors()
+        )
+        NavigationBarItem(
+            selected = current == AppScreen.LIBRARY,
+            onClick = { onSelect(AppScreen.LIBRARY) },
+            icon = { Icon(Icons.Filled.FitnessCenter, contentDescription = null) },
+            label = { Text("Exercícios") },
+            colors = navColors()
+        )
+        NavigationBarItem(
+            selected = current == AppScreen.PROGRESS,
+            onClick = { onSelect(AppScreen.PROGRESS) },
+            icon = { Icon(Icons.Filled.BarChart, contentDescription = null) },
+            label = { Text("Progresso") },
             colors = navColors()
         )
         NavigationBarItem(
             selected = current == AppScreen.HISTORY,
             onClick = { onSelect(AppScreen.HISTORY) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.DateRange,
-                    contentDescription = null
-                )
-            },
+            icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
             label = { Text("Histórico") },
+            colors = navColors()
+        )
+        NavigationBarItem(
+            selected = current == AppScreen.SETTINGS,
+            onClick = { onSelect(AppScreen.SETTINGS) },
+            icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+            label = { Text("Ajustes") },
             colors = navColors()
         )
     }

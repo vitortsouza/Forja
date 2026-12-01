@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -12,20 +14,86 @@ import androidx.room.RoomDatabase
         PlanExerciseEntity::class,
         AppStateEntity::class,
         WorkoutSessionEntity::class,
-        SetRecordEntity::class
+        SetRecordEntity::class,
+        FavoriteExerciseEntity::class,
+        UserProfileEntity::class
     ],
-    version = 1,
-    exportSchema = false
+    version = 2,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
+    abstract fun favoriteDao(): FavoriteDao
     abstract fun planDao(): PlanDao
     abstract fun stateDao(): AppStateDao
     abstract fun sessionDao(): SessionDao
+    abstract fun userProfileDao(): UserProfileDao
 
     companion object {
         @Volatile
         private var instance: AppDatabase? = null
+
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE exercises ADD COLUMN slug TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN bodyPart TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN category TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN level TEXT NOT NULL DEFAULT 'beginner'")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN measureMode TEXT NOT NULL DEFAULT 'reps_weight'")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN instructions TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN tips TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN primaryMuscles TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN secondaryMuscles TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN imageUrl TEXT")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN videoUrl TEXT")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN imageFile TEXT")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN videoFile TEXT")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN localImageName TEXT")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN isPlanEligible INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN defaultRestSeconds INTEGER NOT NULL DEFAULT 60")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN similarSlugs TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE exercises ADD COLUMN sourceDocumentId TEXT")
+                db.execSQL("UPDATE exercises SET slug = 'legacy-' || id WHERE slug = ''")
+                db.execSQL("UPDATE exercises SET localImageName = name WHERE localImageName IS NULL")
+                db.execSQL("UPDATE exercises SET isPlanEligible = 1")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_exercises_slug ON exercises(slug)")
+
+                db.execSQL("ALTER TABLE plan_days ADD COLUMN scheduledWeekday INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE plan_days ADD COLUMN isRest INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE plan_exercises ADD COLUMN restSeconds INTEGER NOT NULL DEFAULT 60")
+
+                db.execSQL("ALTER TABLE app_state ADD COLUMN defaultRestSeconds INTEGER NOT NULL DEFAULT 60")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN unit TEXT NOT NULL DEFAULT 'kg'")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN onboardingDone INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN daysPerWeek INTEGER NOT NULL DEFAULT 5")
+
+                db.execSQL("ALTER TABLE workout_sessions ADD COLUMN planDayId INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE workout_sessions ADD COLUMN status TEXT NOT NULL DEFAULT 'completed'")
+                db.execSQL("ALTER TABLE workout_sessions ADD COLUMN startedAt INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE workout_sessions ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE workout_sessions ADD COLUMN perceivedEffort INTEGER")
+
+                db.execSQL("ALTER TABLE set_records ADD COLUMN exerciseId INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN weightKg REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN reps INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN rpe REAL")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN setType TEXT NOT NULL DEFAULT 'normal'")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE set_records ADD COLUMN completedAt INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_set_records_sessionId ON set_records(sessionId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_set_records_exerciseId ON set_records(exerciseId)")
+
+                db.execSQL("CREATE TABLE IF NOT EXISTS favorite_exercises (exerciseId INTEGER NOT NULL, PRIMARY KEY(exerciseId))")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS user_profile (" +
+                        "id INTEGER NOT NULL, goal TEXT NOT NULL, level TEXT NOT NULL, " +
+                        "daysPerWeek INTEGER NOT NULL, durationMinutes INTEGER NOT NULL, " +
+                        "equipmentCsv TEXT NOT NULL, injuriesCsv TEXT NOT NULL, focusCsv TEXT NOT NULL, " +
+                        "heightCm INTEGER NOT NULL, weightKg REAL NOT NULL, unit TEXT NOT NULL, " +
+                        "PRIMARY KEY(id))"
+                )
+            }
+        }
 
         fun get(context: Context): AppDatabase {
             return instance ?: synchronized(this) {
@@ -33,7 +101,10 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "meuhomegym.db"
-                ).build().also { instance = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { instance = it }
             }
         }
     }

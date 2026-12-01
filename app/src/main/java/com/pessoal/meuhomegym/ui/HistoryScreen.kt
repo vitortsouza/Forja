@@ -1,6 +1,8 @@
 package com.pessoal.meuhomegym.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +17,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,13 +35,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pessoal.meuhomegym.data.SessionDetail
+import com.pessoal.meuhomegym.data.SetRecordEntity
 import com.pessoal.meuhomegym.data.WorkoutSessionEntity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 @Composable
-fun HistoryScreen(history: List<WorkoutSessionEntity>) {
+fun HistoryScreen(
+    history: List<WorkoutSessionEntity>,
+    sessionDetail: SessionDetail?,
+    onOpenSession: (Long) -> Unit,
+    onCloseSession: () -> Unit
+) {
+    if (sessionDetail != null) {
+        BackHandler { onCloseSession() }
+        SessionDetailScreen(detail = sessionDetail, onBack = onCloseSession)
+        return
+    }
+
     val totalSets = history.sumOf { it.setsCompleted }
 
     LazyColumn(
@@ -80,9 +101,134 @@ fun HistoryScreen(history: List<WorkoutSessionEntity>) {
             item { EmptyHistory() }
         } else {
             items(history, key = { it.id }) { session ->
-                HistoryCard(session)
+                HistoryCard(session = session, onClick = { onOpenSession(session.id) })
             }
         }
+    }
+}
+
+@Composable
+private fun SessionDetailScreen(detail: SessionDetail, onBack: () -> Unit) {
+    val session = detail.session
+    val groups = detail.sets.groupBy { it.exerciseName }
+    val volume = detail.sets.sumOf { it.weightKg * it.reps }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 12.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.Filled.ArrowBack, contentDescription = "Voltar")
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Treino ${session.letter} • ${session.title}",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = formatDate(session.completedAt),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatCard(
+                value = "${detail.sets.size}",
+                label = "séries",
+                modifier = Modifier.weight(1f)
+            )
+            StatCard(
+                value = formatVolume(volume),
+                label = "kg volume",
+                modifier = Modifier.weight(1f)
+            )
+            StatCard(
+                value = formatDuration(session.durationSeconds),
+                label = "duração",
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetaPill(text = "Sem ${session.week}")
+            MetaPill(text = "Ciclo ${session.cycle}")
+            MetaPill(text = statusLabel(session.status))
+        }
+
+        if (groups.isEmpty()) {
+            Spacer(Modifier.height(20.dp))
+            Text(
+                text = "Nenhuma série registrada nesta sessão.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        groups.forEach { (name, sets) ->
+            Spacer(Modifier.height(18.dp))
+            Text(
+                text = name.uppercase(),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(Modifier.height(6.dp))
+            sets.sortedBy { it.setNumber }.forEach { set ->
+                SetDetailRow(set)
+            }
+        }
+
+        Spacer(Modifier.height(28.dp))
+    }
+}
+
+@Composable
+private fun SetDetailRow(set: SetRecordEntity) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 3.dp),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "${set.setNumber}",
+                modifier = Modifier.width(24.dp),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = formatSet(set),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            if (set.setType != "normal") {
+                MetaPill(text = setTypeLabel(set.setType))
+            }
+        }
+    }
+}
+
+private fun formatSet(set: SetRecordEntity): String {
+    val weight = formatWeight(set.weightKg)
+    return when {
+        set.weightKg > 0.0 && set.reps > 0 -> "$weight kg × ${set.reps}"
+        set.weightKg > 0.0 -> "$weight kg"
+        set.reps > 0 -> "${set.reps} reps"
+        else -> "—"
     }
 }
 
@@ -98,7 +244,9 @@ private fun StatCard(value: String, label: String, modifier: Modifier = Modifier
                 text = value,
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.ExtraBold
+                fontWeight = FontWeight.ExtraBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = label,
@@ -110,8 +258,11 @@ private fun StatCard(value: String, label: String, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun HistoryCard(session: WorkoutSessionEntity) {
+private fun HistoryCard(session: WorkoutSessionEntity, onClick: () -> Unit) {
     Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surface
     ) {
@@ -151,7 +302,9 @@ private fun HistoryCard(session: WorkoutSessionEntity) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     MetaPill(text = "Sem ${session.week}")
-                    MetaPill(text = "Ciclo ${session.cycle}")
+                    if (session.status == "partial") {
+                        MetaPill(text = "Parcial")
+                    }
                     Text(
                         text = "${session.setsCompleted}/${session.setsTotal} séries",
                         style = MaterialTheme.typography.bodySmall,
@@ -213,9 +366,9 @@ private fun EmptyHistory() {
                 text = "Nenhum treino ainda",
                 style = MaterialTheme.typography.titleMedium
             )
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = "Quando você concluir seu primeiro treino, ele aparece aqui.",
+                text = "Seus treinos concluídos aparecerão aqui com todos os detalhes das séries.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -224,19 +377,36 @@ private fun EmptyHistory() {
     }
 }
 
-private val dateFormat = SimpleDateFormat("EEE, dd MMM", Locale.forLanguageTag("pt-BR"))
-private val timeFormat = SimpleDateFormat("HH:mm", Locale.forLanguageTag("pt-BR"))
+private fun statusLabel(status: String): String = when (status) {
+    "partial" -> "Parcial"
+    "in_progress" -> "Em andamento"
+    else -> "Concluído"
+}
 
-private fun formatDate(epochMillis: Long): String {
-    val date = Date(epochMillis)
-    val raw = dateFormat.format(date)
-    val capitalized = raw.replaceFirstChar { char ->
-        if (char.isLowerCase()) char.titlecase(Locale.forLanguageTag("pt-BR")) else char.toString()
-    }
-    return "$capitalized • ${timeFormat.format(date)}"
+private fun setTypeLabel(type: String): String = when (type) {
+    "aquecimento" -> "Aquec."
+    "drop" -> "Drop"
+    "falha" -> "Falha"
+    else -> "Normal"
+}
+
+private fun formatDate(timestamp: Long): String {
+    if (timestamp <= 0) return "Sem data"
+    val formatter = SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", Locale("pt", "BR"))
+    return formatter.format(Date(timestamp))
 }
 
 private fun formatDuration(seconds: Int): String {
     val minutes = seconds / 60
-    return if (minutes < 1) "<1 min" else "$minutes min"
+    return when {
+        minutes >= 60 -> "${minutes / 60}h${(minutes % 60).toString().padStart(2, '0')}"
+        minutes > 0 -> "${minutes}min"
+        else -> "${seconds}s"
+    }
 }
+
+private fun formatVolume(value: Double): String =
+    if (value >= 10000) "${(value / 1000).toInt()}k" else value.toInt().toString()
+
+private fun formatWeight(value: Double): String =
+    if (value % 1.0 == 0.0) value.toInt().toString() else String.format(Locale.US, "%.1f", value)

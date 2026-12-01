@@ -1,0 +1,214 @@
+package com.pessoal.meuhomegym.ui
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.pessoal.meuhomegym.data.SettingsData
+import com.pessoal.meuhomegym.media.MediaDownloadProgress
+
+@Composable
+fun SettingsScreen(
+    settings: SettingsData,
+    mediaDownload: MediaDownloadProgress,
+    exerciseCount: Int,
+    sessionCount: Int,
+    onDefaultRest: (Int) -> Unit,
+    onDownloadMedia: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onExportBackup: (Uri) -> Unit,
+    onImportBackup: (Uri) -> Unit
+) {
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri -> uri?.let(onExportBackup) }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri -> uri?.let(onImportBackup) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 22.dp)
+    ) {
+        Text(
+            text = "AJUSTES",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = "Configurações",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold
+        )
+        Spacer(Modifier.height(18.dp))
+
+        SettingsCard {
+            Text(
+                text = "DESCANSO PADRÃO",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(30, 60, 90, 120).forEach { seconds ->
+                    FilterChip(
+                        selected = settings.defaultRestSeconds == seconds,
+                        onClick = { onDefaultRest(seconds) },
+                        label = { Text("${seconds}s") }
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Text(
+                text = "BIBLIOTECA OFFLINE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Baixe imagens e vídeos uma vez para treinar sem internet.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            if (mediaDownload.running) {
+                val total = mediaDownload.total.coerceAtLeast(1)
+                val fraction = (mediaDownload.done.toFloat() / total).coerceIn(0f, 1f)
+                LinearProgressIndicator(
+                    progress = fraction,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(7.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "Baixando ${mediaDownload.done}/${mediaDownload.total}" +
+                        if (mediaDownload.failed > 0) " • ${mediaDownload.failed} falhas" else "",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = onCancelDownload) {
+                    Text("Cancelar download")
+                }
+            } else {
+                if (mediaDownload.message != null) {
+                    Text(
+                        text = mediaDownload.message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                Button(onClick = onDownloadMedia) {
+                    Text("Baixar biblioteca offline")
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Text(
+                text = "BACKUP",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Exporte ou importe treinos, séries, favoritos e configurações em JSON.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { exportLauncher.launch("meuhomegym-backup.json") },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Exportar")
+                }
+                OutlinedButton(
+                    onClick = { importLauncher.launch(arrayOf("application/json")) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Importar")
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Text(
+                text = "DADOS",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "$exerciseCount exercícios • $sessionCount treinos concluídos",
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "MeuHomeGym 1.1 • Offline e gratuito • Uso pessoal",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Catálogo baseado em metadados do BeFit. Imagens e vídeos são baixados apenas para uso pessoal.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { }) {
+                Text("Ilustrações locais: Everkinetic / Bryl Lim · CC BY-SA 4.0")
+            }
+        }
+
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun SettingsCard(content: @Composable () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            content()
+        }
+    }
+}

@@ -1,8 +1,12 @@
 package com.pessoal.meuhomegym
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.content.ContextCompat
 import com.pessoal.meuhomegym.ui.MeuHomeGymApp
 import com.pessoal.meuhomegym.ui.theme.MeuHomeGymTheme
 
@@ -33,6 +37,19 @@ class MainActivity : ComponentActivity() {
             MeuHomeGymTheme {
                 MeuHomeGymApp()
             }
+        }
+
+        requestNotificationPermission()
+    }
+
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val granted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4101)
         }
     }
 }

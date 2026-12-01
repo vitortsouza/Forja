@@ -4,17 +4,54 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 
 @Dao
 interface ExerciseDao {
     @Query("SELECT COUNT(*) FROM exercises")
     suspend fun count(): Int
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(items: List<ExerciseEntity>)
+
+    @Update
+    suspend fun updateAll(items: List<ExerciseEntity>)
 
     @Query("SELECT * FROM exercises")
     suspend fun getAll(): List<ExerciseEntity>
+
+    @Query("SELECT * FROM exercises WHERE isPlanEligible = 1")
+    suspend fun getPlanEligible(): List<ExerciseEntity>
+
+    @Query("SELECT * FROM exercises WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): ExerciseEntity?
+
+    @Query("SELECT * FROM exercises WHERE slug = :slug LIMIT 1")
+    suspend fun findBySlug(slug: String): ExerciseEntity?
+
+    @Query("SELECT * FROM exercises WHERE name = :name LIMIT 1")
+    suspend fun findByName(name: String): ExerciseEntity?
+
+    @Query("DELETE FROM exercises")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface FavoriteDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun add(item: FavoriteExerciseEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addAll(items: List<FavoriteExerciseEntity>)
+
+    @Query("DELETE FROM favorite_exercises WHERE exerciseId = :exerciseId")
+    suspend fun remove(exerciseId: Long)
+
+    @Query("SELECT exerciseId FROM favorite_exercises")
+    suspend fun getAllIds(): List<Long>
+
+    @Query("DELETE FROM favorite_exercises")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -28,6 +65,12 @@ interface PlanDao {
     @Query("SELECT * FROM plan_days WHERE cycle = :cycle ORDER BY dayIndex ASC")
     suspend fun getDays(cycle: Int): List<PlanDayEntity>
 
+    @Query("SELECT * FROM plan_days ORDER BY cycle, dayIndex")
+    suspend fun getAllDays(): List<PlanDayEntity>
+
+    @Query("SELECT * FROM plan_exercises")
+    suspend fun getAllPlanExercises(): List<PlanExerciseEntity>
+
     @Query("SELECT COUNT(*) FROM plan_days WHERE cycle = :cycle")
     suspend fun countDays(cycle: Int): Int
 
@@ -36,12 +79,15 @@ interface PlanDao {
         SELECT pe.id AS planExerciseId,
                e.id AS exerciseId,
                e.name AS exerciseName,
+               e.slug AS exerciseSlug,
                e.muscleGroup AS muscleGroup,
                e.equipment AS equipment,
                e.isCardio AS isCardio,
+               e.measureMode AS measureMode,
                pe.position AS position,
                pe.sets AS sets,
-               pe.reps AS reps
+               pe.reps AS reps,
+               pe.restSeconds AS restSeconds
         FROM plan_exercises pe
         INNER JOIN exercises e ON e.id = pe.exerciseId
         WHERE pe.planDayId = :dayId
@@ -58,6 +104,12 @@ interface PlanDao {
 
     @Query("DELETE FROM plan_days WHERE cycle = :cycle")
     suspend fun deleteDays(cycle: Int)
+
+    @Query("DELETE FROM plan_exercises")
+    suspend fun deleteAllExercises()
+
+    @Query("DELETE FROM plan_days")
+    suspend fun deleteAllDays()
 }
 
 @Dao
@@ -67,6 +119,9 @@ interface AppStateDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(state: AppStateEntity)
+
+    @Query("DELETE FROM app_state")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -74,12 +129,113 @@ interface SessionDao {
     @Insert
     suspend fun insertSession(session: WorkoutSessionEntity): Long
 
-    @Insert
-    suspend fun insertSetRecords(records: List<SetRecordEntity>)
+    @Update
+    suspend fun updateSession(session: WorkoutSessionEntity)
 
     @Query("SELECT * FROM workout_sessions ORDER BY completedAt DESC")
     suspend fun getAll(): List<WorkoutSessionEntity>
 
-    @Query("SELECT DISTINCT dayIndex FROM workout_sessions WHERE cycle = :cycle AND week = :week")
+    @Query("SELECT * FROM workout_sessions WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): WorkoutSessionEntity?
+
+    @Query("DELETE FROM workout_sessions WHERE id = :id")
+    suspend fun deleteSession(id: Long)
+
+    @Query("SELECT DISTINCT dayIndex FROM workout_sessions WHERE cycle = :cycle AND week = :week AND status = 'completed'")
     suspend fun completedDayIndexes(cycle: Int, week: Int): List<Int>
+
+    @Query("SELECT COUNT(*) FROM workout_sessions WHERE status = 'completed'")
+    suspend fun completedCount(): Int
+
+    @Insert
+    suspend fun insertSetRecords(records: List<SetRecordEntity>)
+
+    @Query("SELECT * FROM set_records WHERE sessionId = :sessionId ORDER BY exerciseName, setNumber")
+    suspend fun getSetsForSession(sessionId: Long): List<SetRecordEntity>
+
+    @Query("DELETE FROM set_records WHERE sessionId = :sessionId")
+    suspend fun deleteSetsForSession(sessionId: Long)
+
+    @Query("DELETE FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber")
+    suspend fun deleteSet(sessionId: Long, exerciseId: Long, setNumber: Int)
+
+    @Query("SELECT * FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber LIMIT 1")
+    suspend fun getSet(sessionId: Long, exerciseId: Long, setNumber: Int): SetRecordEntity?
+
+    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt DESC LIMIT 1")
+    suspend fun lastSetForExercise(exerciseId: Long): SetRecordEntity?
+
+    @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId")
+    suspend fun countSets(sessionId: Long): Int
+
+    @Query("SELECT COALESCE(SUM(weightKg * reps), 0.0) FROM set_records WHERE completedAt > 0")
+    suspend fun totalVolume(): Double
+
+    @Query("SELECT COUNT(*) FROM set_records WHERE completedAt > 0")
+    suspend fun totalSets(): Int
+
+    @Query(
+        """
+        SELECT exerciseId,
+               exerciseName,
+               MAX(weightKg) AS maxWeight,
+               MAX(reps) AS maxReps,
+               MAX(weightKg * reps) AS maxSetVolume,
+               MAX(completedAt) AS lastAt
+        FROM set_records
+        WHERE completedAt > 0
+        GROUP BY exerciseId, exerciseName
+        ORDER BY maxWeight DESC, maxSetVolume DESC
+        """
+    )
+    suspend fun personalRecords(): List<PersonalRecordRow>
+
+    @Query(
+        """
+        SELECT w.cycle AS cycle,
+               w.week AS week,
+               SUM(s.weightKg * s.reps) AS volume
+        FROM set_records s
+        INNER JOIN workout_sessions w ON w.id = s.sessionId
+        WHERE s.completedAt > 0 AND w.status = 'completed'
+        GROUP BY w.cycle, w.week
+        ORDER BY w.cycle, w.week
+        """
+    )
+    suspend fun volumeByWeek(): List<VolumeWeekRow>
+
+    @Query(
+        """
+        UPDATE set_records
+        SET exerciseId = (
+            SELECT id FROM exercises
+            WHERE exercises.name = set_records.exerciseName
+            LIMIT 1
+        )
+        WHERE exerciseId = 0
+          AND EXISTS (
+            SELECT 1 FROM exercises
+            WHERE exercises.name = set_records.exerciseName
+          )
+        """
+    )
+    suspend fun backfillExerciseIds()
+
+    @Query("DELETE FROM set_records")
+    suspend fun deleteAllSets()
+
+    @Query("DELETE FROM workout_sessions")
+    suspend fun deleteAllSessions()
+}
+
+@Dao
+interface UserProfileDao {
+    @Query("SELECT * FROM user_profile WHERE id = 1")
+    suspend fun get(): UserProfileEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(profile: UserProfileEntity)
+
+    @Query("DELETE FROM user_profile")
+    suspend fun deleteAll()
 }

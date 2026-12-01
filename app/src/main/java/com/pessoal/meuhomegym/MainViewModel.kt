@@ -1,24 +1,35 @@
 package com.pessoal.meuhomegym
 
 import android.app.Application
-import android.content.Context
-import android.media.AudioManager
-import android.media.ToneGenerator
-import android.os.Build
-import android.os.SystemClock
-import android.os.VibrationEffect
-import android.os.Vibrator
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pessoal.meuhomegym.data.DaySummary
+import com.pessoal.meuhomegym.data.ExerciseEntity
 import com.pessoal.meuhomegym.data.GymRepository
+import com.pessoal.meuhomegym.data.ProgressData
+import com.pessoal.meuhomegym.data.SessionDetail
+import com.pessoal.meuhomegym.data.SettingsData
 import com.pessoal.meuhomegym.data.WorkoutSessionEntity
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import com.pessoal.meuhomegym.media.MediaDownloadProgress
+import com.pessoal.meuhomegym.media.MediaDownloadState
+import com.pessoal.meuhomegym.media.MediaDownloadWorker
+import com.pessoal.meuhomegym.service.RestTimerService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
+
+data class SetEntry(
+    val number: Int,
+    val weight: String = "",
+    val reps: String = "",
+    val completed: Boolean = false,
+    val setType: String = "normal",
+    val rpe: String = "",
+    val notes: String = ""
+)
 
 data class ActiveExercise(
     val planExerciseId: Long,
@@ -29,12 +40,16 @@ data class ActiveExercise(
     val sets: Int,
     val reps: String,
     val isCardio: Boolean,
-    val completedSets: Set<Int> = emptySet()
+    val measureMode: String,
+    val restSeconds: Int,
+    val setsData: List<SetEntry> = emptyList()
 ) {
-    val isComplete: Boolean get() = completedSets.size >= sets
+    val isComplete: Boolean get() = setsData.isNotEmpty() && setsData.all { it.completed }
+    val completedSets: Set<Int> get() = setsData.filter { it.completed }.map { it.number }.toSet()
 }
 
 data class WorkoutUi(
+    val sessionId: Long,
     val dayId: Long,
     val letter: String,
     val title: String,
@@ -44,9 +59,9 @@ data class WorkoutUi(
     val startedAt: Long,
     val exercises: List<ActiveExercise>
 ) {
-    val totalSets: Int get() = exercises.sumOf { it.sets }
-    val doneSets: Int get() = exercises.sumOf { it.completedSets.size }
-    val isComplete: Boolean get() = doneSets >= totalSets
+    val totalSets: Int get() = exercises.sumOf { it.setsData.size }
+    val doneSets: Int get() = exercises.sumOf { it.setsData.count { set -> set.completed } }
+    val isComplete: Boolean get() = totalSets > 0 && doneSets >= totalSets
 }
 
 data class RestUi(
@@ -66,7 +81,13 @@ data class AppUiState(
     val workout: WorkoutUi? = null,
     val rest: RestUi = RestUi(),
     val saving: Boolean = false,
-    val message: String? = null
+    val message: String? = null,
+    val library: List<ExerciseEntity> = emptyList(),
+    val favorites: Set<Long> = emptySet(),
+    val progress: ProgressData = ProgressData(0, 0, 0.0, emptyList(), emptyList()),
+    val settings: SettingsData = SettingsData(60, "kg"),
+    val sessionDetail: SessionDetail? = null,
+    val mediaDownload: MediaDownloadProgress = MediaDownloadProgress()
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -78,17 +99,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState = _uiState.asStateFlow()
 
-    private var restJob: Job? = null
-    private var restTone: ToneGenerator? = null
-
     init {
         refresh()
+        observeRestTimer()
+        observeMediaDownload()
     }
 
     fun refresh() {
         viewModelScope.launch {
             _uiState.update { it.copy(loading = true) }
             val data = repository.loadDashboard()
+            val library = repository.loadLibrary()
+            val favorites = repository.favoriteIds()
+            val progress = repository.loadProgress()
+            val settings = repository.loadSettings()
             _uiState.update {
                 it.copy(
                     loading = false,
@@ -96,7 +120,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     cycle = data.cycle,
                     days = data.days,
                     completedDays = data.completedDays,
-                    history = data.history
+                    history = data.history,
+                    library = library,
+                    favorites = favorites,
+                    progress = progress,
+                    settings = settings
                 )
             }
         }
@@ -105,19 +133,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun startWorkout() {
         val state = _uiState.value
         val day = state.nextDay ?: return
-
-        restJob?.cancel()
-        restJob = null
-
-        val workout = WorkoutUi(
-            dayId = day.id,
-            letter = day.letter,
-            title = day.title,
-            tip = day.tip,
-            week = state.week,
-            cycle = state.cycle,
-            startedAt = System.currentTimeMillis(),
-            exercises = day.exercises.map { row ->
+        viewModelScope.launch {
+            val sessionId = repository.startSession(day, state.week, state.cycle)
+            val exercises = day.exercises.map { row ->
+                val last = repository.lastSetForExercise(row.exerciseId)
+                val defaultWeight = last?.weightKg?.takeIf { it > 0.0 }?.let(::formatWeight) ?: ""
+                val defaultReps = last?.reps?.takeIf { it > 0 }?.toString() ?: defaultRepsFor(row)
                 ActiveExercise(
                     planExerciseId = row.planExerciseId,
                     exerciseId = row.exerciseId,
@@ -126,116 +147,161 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     equipment = row.equipment,
                     sets = row.sets,
                     reps = row.reps,
-                    isCardio = row.isCardio
+                    isCardio = row.isCardio,
+                    measureMode = row.measureMode,
+                    restSeconds = row.restSeconds,
+                    setsData = (1..row.sets).map { number ->
+                        SetEntry(
+                            number = number,
+                            weight = defaultWeight,
+                            reps = defaultReps
+                        )
+                    }
                 )
             }
-        )
+            _uiState.update {
+                it.copy(
+                    workout = WorkoutUi(
+                        sessionId = sessionId,
+                        dayId = day.id,
+                        letter = day.letter,
+                        title = day.title,
+                        tip = day.tip,
+                        week = state.week,
+                        cycle = state.cycle,
+                        startedAt = System.currentTimeMillis(),
+                        exercises = exercises
+                    ),
+                    rest = RestUi(),
+                    message = null
+                )
+            }
+        }
+    }
 
-        _uiState.update { it.copy(workout = workout, rest = RestUi(), message = null) }
+    fun updateSetInput(planExerciseId: Long, setNumber: Int, weight: String, reps: String) {
+        updateWorkout { workout ->
+            workout.copy(
+                exercises = workout.exercises.map { exercise ->
+                    if (exercise.planExerciseId != planExerciseId) exercise
+                    else exercise.copy(
+                        setsData = exercise.setsData.map { set ->
+                            if (set.number == setNumber) set.copy(weight = weight, reps = reps) else set
+                        }
+                    )
+                }
+            )
+        }
+    }
+
+    fun setSetType(planExerciseId: Long, setNumber: Int, type: String) {
+        updateWorkout { workout ->
+            workout.copy(
+                exercises = workout.exercises.map { exercise ->
+                    if (exercise.planExerciseId != planExerciseId) exercise
+                    else exercise.copy(
+                        setsData = exercise.setsData.map { set ->
+                            if (set.number == setNumber) set.copy(setType = type) else set
+                        }
+                    )
+                }
+            )
+        }
     }
 
     fun toggleSet(planExerciseId: Long, setNumber: Int) {
         val workout = _uiState.value.workout ?: return
-        var checkedNow = false
+        val exercise = workout.exercises.firstOrNull { it.planExerciseId == planExerciseId } ?: return
+        val set = exercise.setsData.firstOrNull { it.number == setNumber } ?: return
 
-        val exercises = workout.exercises.map { exercise ->
-            if (exercise.planExerciseId != planExerciseId) {
-                exercise
-            } else {
-                if (setNumber in exercise.completedSets) {
-                    exercise.copy(completedSets = exercise.completedSets - setNumber)
-                } else {
-                    checkedNow = true
-                    exercise.copy(completedSets = exercise.completedSets + setNumber)
-                }
+        if (set.completed) {
+            updateWorkout { current ->
+                current.copy(
+                    exercises = current.exercises.map { item ->
+                        if (item.planExerciseId != planExerciseId) item
+                        else item.copy(
+                            setsData = item.setsData.map { entry ->
+                                if (entry.number == setNumber) entry.copy(completed = false) else entry
+                            }
+                        )
+                    }
+                )
             }
+            viewModelScope.launch {
+                repository.removeSet(workout.sessionId, exercise.exerciseId, setNumber)
+            }
+            return
         }
 
-        _uiState.update { it.copy(workout = workout.copy(exercises = exercises)) }
-
-        if (checkedNow) {
-            startRest()
+        val weight = if (exercise.measureMode == "time") 0.0 else parseWeight(set.weight)
+        val reps = parseReps(set.reps)
+        updateWorkout { current ->
+            current.copy(
+                exercises = current.exercises.map { item ->
+                    if (item.planExerciseId != planExerciseId) item
+                    else item.copy(
+                        setsData = item.setsData.map { entry ->
+                            if (entry.number == setNumber) entry.copy(completed = true) else entry
+                        }
+                    )
+                }
+            )
         }
+        viewModelScope.launch {
+            repository.saveSet(
+                sessionId = workout.sessionId,
+                exerciseId = exercise.exerciseId,
+                exerciseName = exercise.name,
+                setNumber = setNumber,
+                weightKg = weight,
+                reps = reps,
+                setType = set.setType,
+                rpe = set.rpe.toDoubleOrNull(),
+                notes = set.notes
+            )
+        }
+        startRest(exercise.restSeconds)
     }
 
     fun skipRest() {
-        restJob?.cancel()
-        restJob = null
-        _uiState.update { it.copy(rest = RestUi()) }
+        RestTimerService.skip(getApplication())
     }
 
-    private fun startRest() {
-        restJob?.cancel()
-        val totalSeconds = 60
+    fun dismissRest() {
+        RestTimerService.dismiss(getApplication())
+    }
 
-        _uiState.update {
-            it.copy(
-                rest = RestUi(
-                    visible = true,
-                    remainingSeconds = totalSeconds,
-                    totalSeconds = totalSeconds,
-                    finished = false
-                )
-            )
-        }
-
-        restJob = viewModelScope.launch {
-            val endTime = SystemClock.elapsedRealtime() + totalSeconds * 1000L
-            while (true) {
-                val remaining = (((endTime - SystemClock.elapsedRealtime()) + 999L) / 1000L)
-                    .toInt()
-                    .coerceAtLeast(0)
-
-                _uiState.update { state ->
-                    if (!state.rest.visible) {
-                        state
-                    } else {
-                        state.copy(rest = state.rest.copy(remainingSeconds = remaining))
-                    }
-                }
-
-                if (remaining <= 0) break
-                delay(200)
-            }
-
-            if (_uiState.value.rest.visible) {
-                notifyRestFinished()
-                _uiState.update {
-                    it.copy(rest = it.rest.copy(remainingSeconds = 0, finished = true))
-                }
-            }
-        }
+    private fun startRest(seconds: Int) {
+        RestTimerService.start(getApplication(), seconds.coerceIn(5, 600))
     }
 
     fun cancelWorkout() {
-        restJob?.cancel()
-        restJob = null
+        val workout = _uiState.value.workout
+        RestTimerService.dismiss(getApplication())
         _uiState.update { it.copy(workout = null, rest = RestUi(), saving = false) }
+        if (workout != null) {
+            viewModelScope.launch { repository.cancelSession(workout.sessionId) }
+        }
     }
 
     fun finishWorkout() {
         val state = _uiState.value
         val workout = state.workout ?: return
         if (state.saving) return
-
         val day = state.days.firstOrNull { it.id == workout.dayId } ?: return
-        restJob?.cancel()
-        restJob = null
+
+        RestTimerService.dismiss(getApplication())
         _uiState.update { it.copy(saving = true, rest = RestUi()) }
 
         viewModelScope.launch {
-            val completedMap = workout.exercises.associate {
-                it.planExerciseId to it.completedSets
-            }
-            val result = repository.completeWorkout(
+            val result = repository.finishSession(
+                sessionId = workout.sessionId,
                 day = day,
                 week = workout.week,
-                cycle = workout.cycle,
-                startedAt = workout.startedAt,
-                completedSets = completedMap
+                cycle = workout.cycle
             )
             val data = repository.loadDashboard()
-
+            val progress = repository.loadProgress()
             _uiState.update {
                 it.copy(
                     saving = false,
@@ -245,8 +311,85 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     days = data.days,
                     completedDays = data.completedDays,
                     history = data.history,
+                    progress = progress,
                     message = result.message
                 )
+            }
+        }
+    }
+
+    fun openSession(sessionId: Long) {
+        viewModelScope.launch {
+            val detail = repository.sessionDetail(sessionId)
+            _uiState.update { it.copy(sessionDetail = detail) }
+        }
+    }
+
+    fun closeSession() {
+        _uiState.update { it.copy(sessionDetail = null) }
+    }
+
+    fun toggleFavorite(exerciseId: Long) {
+        viewModelScope.launch {
+            repository.toggleFavorite(exerciseId)
+            val favorites = repository.favoriteIds()
+            _uiState.update { it.copy(favorites = favorites) }
+        }
+    }
+
+    fun setDefaultRest(seconds: Int) {
+        viewModelScope.launch {
+            repository.setDefaultRest(seconds)
+            val settings = repository.loadSettings()
+            _uiState.update { it.copy(settings = settings) }
+        }
+    }
+
+    fun downloadMedia() {
+        MediaDownloadWorker.enqueue(getApplication())
+    }
+
+    fun cancelMediaDownload() {
+        MediaDownloadWorker.cancel(getApplication())
+        MediaDownloadState.set(MediaDownloadProgress(message = "Download cancelado."))
+    }
+
+    fun exportBackup(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val count = repository.exportBackup(uri)
+                _uiState.update { it.copy(message = "Backup exportado ($count séries).") }
+            } catch (error: Throwable) {
+                _uiState.update { it.copy(message = "Falha ao exportar: ${error.message}") }
+            }
+        }
+    }
+
+    fun importBackup(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val count = repository.importBackup(uri)
+                val data = repository.loadDashboard()
+                val library = repository.loadLibrary()
+                val favorites = repository.favoriteIds()
+                val progress = repository.loadProgress()
+                val settings = repository.loadSettings()
+                _uiState.update {
+                    it.copy(
+                        week = data.week,
+                        cycle = data.cycle,
+                        days = data.days,
+                        completedDays = data.completedDays,
+                        history = data.history,
+                        library = library,
+                        favorites = favorites,
+                        progress = progress,
+                        settings = settings,
+                        message = "Backup importado ($count séries)."
+                    )
+                }
+            } catch (error: Throwable) {
+                _uiState.update { it.copy(message = "Falha ao importar: ${error.message}") }
             }
         }
     }
@@ -255,38 +398,57 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(message = null) }
     }
 
-    private fun notifyRestFinished() {
-        try {
-            val tone = ToneGenerator(AudioManager.STREAM_MUSIC, 90)
-            restTone = tone
-            tone.startTone(ToneGenerator.TONE_PROP_BEEP2, 700)
-            viewModelScope.launch {
-                delay(900)
-                tone.release()
-                if (restTone === tone) restTone = null
-            }
-        } catch (_: Throwable) {
-        }
-
-        try {
-            val vibrator = getApplication<Application>()
-                .getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-            if (vibrator != null && vibrator.hasVibrator()) {
-                val pattern = longArrayOf(0, 220, 120, 220)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
-                } else {
-                    @Suppress("DEPRECATION")
-                    vibrator.vibrate(pattern, -1)
+    private fun observeRestTimer() {
+        viewModelScope.launch {
+            RestTimerService.state.collect { timer ->
+                _uiState.update {
+                    it.copy(
+                        rest = RestUi(
+                            visible = timer.visible,
+                            remainingSeconds = timer.remainingSeconds,
+                            totalSeconds = timer.totalSeconds,
+                            finished = timer.finished
+                        )
+                    )
                 }
             }
-        } catch (_: Throwable) {
         }
     }
 
-    override fun onCleared() {
-        restJob?.cancel()
-        restTone?.release()
-        super.onCleared()
+    private fun observeMediaDownload() {
+        viewModelScope.launch {
+            MediaDownloadState.progress.collect { progress ->
+                _uiState.update { it.copy(mediaDownload = progress) }
+            }
+        }
+    }
+
+    private fun updateWorkout(transform: (WorkoutUi) -> WorkoutUi) {
+        _uiState.update { state ->
+            val workout = state.workout ?: return@update state
+            state.copy(workout = transform(workout))
+        }
+    }
+
+    private fun defaultRepsFor(row: com.pessoal.meuhomegym.data.PlanExerciseRow): String {
+        if (row.measureMode == "time") return "30"
+        return Regex("\\d+").find(row.reps)?.value ?: "10"
+    }
+
+    private fun parseWeight(value: String): Double {
+        val normalized = value.replace(",", ".").trim()
+        return normalized.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
+    }
+
+    private fun parseReps(value: String): Int {
+        return value.trim().toIntOrNull()?.coerceAtLeast(0) ?: 0
+    }
+
+    private fun formatWeight(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            String.format(Locale.US, "%.1f", value)
+        }
     }
 }
