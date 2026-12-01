@@ -1,0 +1,12 @@
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+*.hprof
+.DS_Store
+dist/*.apk
+captures/
+*.tar.gz
+app/src/main/assets/exercises/media/
