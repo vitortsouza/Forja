@@ -313,8 +313,38 @@ class GymRepository(context: Context) {
         return count
     }
 
+    suspend fun loadProfile(): UserProfileEntity {
+        profileDao.get()?.let { return it }
+        val created = UserProfileEntity()
+        profileDao.upsert(created)
+        return created
+    }
+
+    suspend fun isOnboardingDone(): Boolean = stateDao.get()?.onboardingDone ?: false
+
+    suspend fun saveProfile(profile: UserProfileEntity, regenerate: Boolean) {
+        profileDao.upsert(profile)
+        val state = stateDao.get() ?: AppStateEntity()
+        stateDao.upsert(
+            state.copy(
+                onboardingDone = true,
+                daysPerWeek = profile.daysPerWeek
+            )
+        )
+        if (regenerate) {
+            generatePlan(state.cycle)
+        }
+    }
+
+    suspend fun regeneratePlan(): Int {
+        val state = stateDao.get() ?: AppStateEntity()
+        generatePlan(state.cycle)
+        return planDao.countDays(state.cycle)
+    }
+
     private suspend fun generatePlan(cycle: Int) {
-        val generated = PlanGenerator.build(cycle, exerciseDao.getPlanEligible())
+        val profile = loadProfile()
+        val generated = PlanGenerator.build(cycle, exerciseDao.getPlanEligible(), profile)
         val defaultRest = stateDao.get()?.defaultRestSeconds ?: 60
 
         db.withTransaction {

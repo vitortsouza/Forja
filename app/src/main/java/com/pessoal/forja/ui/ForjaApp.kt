@@ -45,7 +45,8 @@ private enum class AppScreen {
     HISTORY,
     SETTINGS,
     WORKOUT,
-    DETAIL
+    DETAIL,
+    ONBOARDING
 }
 
 @Composable
@@ -53,6 +54,7 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
     val ui by vm.uiState.collectAsState()
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
+    var editingProfile by rememberSaveable { mutableStateOf(false) }
     var selectedExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -77,6 +79,33 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
         return
     }
 
+    if (!ui.onboardingDone) {
+        OnboardingScreen(
+            initial = ui.profile,
+            editing = false,
+            onCancel = null,
+            onSave = { profile, regenerate -> vm.saveProfile(profile, regenerate) }
+        )
+        return
+    }
+
+    if (screen == AppScreen.ONBOARDING) {
+        OnboardingScreen(
+            initial = ui.profile,
+            editing = editingProfile,
+            onCancel = {
+                screen = AppScreen.SETTINGS
+                editingProfile = false
+            },
+            onSave = { profile, regenerate ->
+                vm.saveProfile(profile, regenerate)
+                screen = AppScreen.SETTINGS
+                editingProfile = false
+            }
+        )
+        return
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -95,6 +124,8 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                 .padding(padding)
         ) {
             when (screen) {
+                AppScreen.ONBOARDING -> Unit
+
                 AppScreen.HOME -> DashboardScreen(
                     ui = ui,
                     onStartWorkout = {
@@ -129,7 +160,12 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                     mediaDownload = ui.mediaDownload,
                     exerciseCount = ui.library.size,
                     sessionCount = ui.progress.totalWorkouts,
+                    profile = ui.profile,
                     onDefaultRest = vm::setDefaultRest,
+                    onEditProfile = {
+                        editingProfile = true
+                        screen = AppScreen.ONBOARDING
+                    },
                     onDownloadMedia = vm::downloadMedia,
                     onCancelDownload = vm::cancelMediaDownload,
                     onExportBackup = vm::exportBackup,

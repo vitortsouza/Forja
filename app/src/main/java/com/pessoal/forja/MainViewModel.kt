@@ -10,6 +10,7 @@ import com.pessoal.forja.data.GymRepository
 import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.SessionDetail
 import com.pessoal.forja.data.SettingsData
+import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.data.WorkoutSessionEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 import com.pessoal.forja.media.MediaDownloadState
@@ -87,7 +88,9 @@ data class AppUiState(
     val progress: ProgressData = ProgressData(0, 0, 0.0, emptyList(), emptyList()),
     val settings: SettingsData = SettingsData(60, "kg"),
     val sessionDetail: SessionDetail? = null,
-    val mediaDownload: MediaDownloadProgress = MediaDownloadProgress()
+    val mediaDownload: MediaDownloadProgress = MediaDownloadProgress(),
+    val profile: UserProfileEntity = UserProfileEntity(),
+    val onboardingDone: Boolean = true
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -113,6 +116,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val favorites = repository.favoriteIds()
             val progress = repository.loadProgress()
             val settings = repository.loadSettings()
+            val profile = repository.loadProfile()
+            val onboardingDone = repository.isOnboardingDone()
             _uiState.update {
                 it.copy(
                     loading = false,
@@ -124,7 +129,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     library = library,
                     favorites = favorites,
                     progress = progress,
-                    settings = settings
+                    settings = settings,
+                    profile = profile,
+                    onboardingDone = onboardingDone
                 )
             }
         }
@@ -348,6 +355,50 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repository.setDefaultRest(seconds)
             val settings = repository.loadSettings()
             _uiState.update { it.copy(settings = settings) }
+        }
+    }
+
+    fun saveProfile(profile: UserProfileEntity, regeneratePlan: Boolean) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(saving = true) }
+            repository.saveProfile(profile, regeneratePlan)
+            val data = repository.loadDashboard()
+            _uiState.update {
+                it.copy(
+                    saving = false,
+                    profile = profile,
+                    onboardingDone = true,
+                    week = data.week,
+                    cycle = data.cycle,
+                    days = data.days,
+                    completedDays = data.completedDays,
+                    history = data.history,
+                    message = if (regeneratePlan) {
+                        "Perfil salvo. Plano atualizado com ${data.days.size} treinos."
+                    } else {
+                        "Perfil salvo."
+                    }
+                )
+            }
+        }
+    }
+
+    fun regeneratePlan() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(saving = true) }
+            val count = repository.regeneratePlan()
+            val data = repository.loadDashboard()
+            _uiState.update {
+                it.copy(
+                    saving = false,
+                    week = data.week,
+                    cycle = data.cycle,
+                    days = data.days,
+                    completedDays = data.completedDays,
+                    history = data.history,
+                    message = "Plano regenerado com $count treinos."
+                )
+            }
         }
     }
 

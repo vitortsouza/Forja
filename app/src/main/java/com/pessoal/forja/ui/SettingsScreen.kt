@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -23,10 +24,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pessoal.forja.data.SettingsData
+import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 
 @Composable
@@ -35,18 +41,21 @@ fun SettingsScreen(
     mediaDownload: MediaDownloadProgress,
     exerciseCount: Int,
     sessionCount: Int,
+    profile: UserProfileEntity,
     onDefaultRest: (Int) -> Unit,
+    onEditProfile: () -> Unit,
     onDownloadMedia: () -> Unit,
     onCancelDownload: () -> Unit,
     onExportBackup: (Uri) -> Unit,
     onImportBackup: (Uri) -> Unit
 ) {
+    var pendingImport by remember { mutableStateOf<Uri?>(null) }
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri -> uri?.let(onExportBackup) }
     val importLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
-    ) { uri -> uri?.let(onImportBackup) }
+    ) { uri -> pendingImport = uri }
 
     Column(
         modifier = Modifier
@@ -66,6 +75,38 @@ fun SettingsScreen(
             fontWeight = FontWeight.ExtraBold
         )
         Spacer(Modifier.height(18.dp))
+
+        SettingsCard {
+            Text(
+                text = "PERFIL",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "${goalLabel(profile.goal)} • ${levelLabel(profile.level)}",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "${profile.daysPerWeek} dias por semana • ${profile.durationMinutes} min",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "Equipamentos: ${profile.equipmentCsv.ifBlank { "nenhum" }}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = onEditProfile) {
+                Text("Editar perfil e regenerar plano")
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
 
         SettingsCard {
             Text(
@@ -197,6 +238,36 @@ fun SettingsScreen(
         }
 
         Spacer(Modifier.height(24.dp))
+    }
+
+    val importUri = pendingImport
+    if (importUri != null) {
+        AlertDialog(
+            onDismissRequest = { pendingImport = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Importar backup?") },
+            text = {
+                Text(
+                    "Isso substitui todos os treinos, séries, favoritos e configurações atuais. " +
+                        "Exporte um backup antes de continuar."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingImport = null
+                        onImportBackup(importUri)
+                    }
+                ) {
+                    Text("Substituir", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingImport = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 

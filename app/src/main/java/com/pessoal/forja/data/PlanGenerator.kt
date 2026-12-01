@@ -16,9 +16,22 @@ object PlanGenerator {
         val exercises: List<Pick>
     )
 
-    fun build(cycle: Int, exercises: List<ExerciseEntity>): List<GeneratedDay> {
-        val byGroup = exercises.sortedBy { it.id }.groupBy { it.muscleGroup }
-        fun group(name: String) = byGroup[name].orEmpty()
+    fun build(
+        cycle: Int,
+        exercises: List<ExerciseEntity>,
+        profile: UserProfileEntity = UserProfileEntity()
+    ): List<GeneratedDay> {
+        val allowed = exercises.filter { matchesEquipment(it, profile.equipmentCsv) }
+        val source = allowed.ifEmpty { exercises }
+        val byGroup = source.sortedBy { it.id }.groupBy { it.muscleGroup }
+        val fallbackByGroup = exercises.sortedBy { it.id }.groupBy { it.muscleGroup }
+        fun group(name: String): List<ExerciseEntity> {
+            val filtered = byGroup[name].orEmpty().filter { matchesLevel(it, profile.level) }
+            if (filtered.isNotEmpty()) return filtered
+            val relaxed = byGroup[name].orEmpty()
+            if (relaxed.isNotEmpty()) return relaxed
+            return fallbackByGroup[name].orEmpty()
+        }
 
         val shift = (cycle - 1) * 3
 
@@ -28,7 +41,20 @@ object PlanGenerator {
         fun pickFrom(list: List<ExerciseEntity>, count: Int, offset: Int): List<ExerciseEntity> =
             rotate(list, count, shift + offset)
 
-        fun p(exercise: ExerciseEntity) = Pick(exercise, exercise.defaultSets, exercise.defaultReps)
+        fun p(exercise: ExerciseEntity): Pick {
+            val sets = when (profile.goal) {
+                "forca" -> maxOf(exercise.defaultSets, 4)
+                "emagrecimento" -> minOf(exercise.defaultSets, 3)
+                else -> exercise.defaultSets
+            }
+            val reps = when (profile.goal) {
+                "forca" -> "4-6"
+                "emagrecimento" -> "12-15"
+                "hipertrofia" -> "8-12"
+                else -> exercise.defaultReps
+            }
+            return Pick(exercise, sets, reps)
+        }
 
         val cardio = group("Cardio")
         val machine = if (cycle % 2 == 0) {
@@ -38,7 +64,7 @@ object PlanGenerator {
         }
         val rope = cardio.filter { it.equipment == "Corda" }
 
-        return listOf(
+        val all = listOf(
             GeneratedDay(
                 dayIndex = 0,
                 letter = "A",
@@ -95,6 +121,49 @@ object PlanGenerator {
                     ).map(::p)
             )
         )
+
+        val count = profile.daysPerWeek.coerceIn(3, 5)
+        return all.take(count).mapIndexed { index, day ->
+            day.copy(dayIndex = index, letter = ('A' + index).toString())
+        }
+    }
+
+    private fun matchesLevel(exercise: ExerciseEntity, level: String): Boolean {
+        val maxRank = when (level) {
+            "advanced" -> 2
+            "intermediate" -> 2
+            else -> 1
+        }
+        return rank(exercise.level) <= maxRank
+    }
+
+    private fun rank(level: String): Int = when (level) {
+        "advanced" -> 2
+        "intermediate" -> 1
+        else -> 0
+    }
+
+    private fun matchesEquipment(exercise: ExerciseEntity, equipmentCsv: String): Boolean {
+        val selected = equipmentCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        if (selected.isEmpty()) return true
+        val equipment = exercise.equipment
+        fun has(option: String) = selected.any { it.equals(option, ignoreCase = true) }
+
+        if (equipment.contains("Halter", ignoreCase = true) && !has("Halteres")) return false
+        if (equipment.contains("Kettlebell", ignoreCase = true) && !has("Kettlebell")) return false
+        if (equipment.contains("Banco", ignoreCase = true) && !has("Banco")) return false
+        if (equipment.contains("Barra", ignoreCase = true) && !has("Barra")) return false
+        if (equipment.contains("Faixa elástica", ignoreCase = true) && !has("Elásticos")) return false
+        if (equipment.contains("Esteira", ignoreCase = true) && !has("Esteira")) return false
+        if (equipment.contains("Bicicleta", ignoreCase = true) && !has("Bicicleta")) return false
+        if (equipment.contains("Corda", ignoreCase = true) && !has("Corda")) return false
+        if (equipment == "Nenhum" || equipment == "Peso corporal") return true
+        val machine = listOf(
+            "Máquina", "Cadeira", "Pulley", "Crossover", "Smith", "Leg Press",
+            "Hack", "Peck", "Gráviton"
+        ).any { equipment.contains(it, ignoreCase = true) }
+        if (machine && !has("Máquinas")) return false
+        return true
     }
 
     private fun rotate(list: List<ExerciseEntity>, count: Int, offset: Int): List<ExerciseEntity> {

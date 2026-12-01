@@ -132,8 +132,9 @@ private fun Header(onOpenHistory: () -> Unit) {
 
 @Composable
 private fun WeekCard(ui: AppUiState) {
+    val totalDays = ui.days.size.coerceAtLeast(1)
     val completed = ui.completedCount
-    val progress = (completed.toFloat() / 5f).coerceIn(0f, 1f)
+    val progress = (completed.toFloat() / totalDays.toFloat()).coerceIn(0f, 1f)
     val dark = Color(0xFF1B0D05)
 
     Box(
@@ -165,7 +166,7 @@ private fun WeekCard(ui: AppUiState) {
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "$completed de 5 treinos",
+                text = "$completed de $totalDays treinos",
                 style = MaterialTheme.typography.headlineMedium,
                 color = dark
             )
@@ -173,7 +174,7 @@ private fun WeekCard(ui: AppUiState) {
             Text(
                 text = when {
                     completed == 0 -> "Bora começar a semana!"
-                    completed >= 5 -> "Semana completa. Excelente trabalho!"
+                    completed >= totalDays -> "Semana completa. Excelente trabalho!"
                     else -> "Continue firme, falta pouco."
                 },
                 style = MaterialTheme.typography.bodyMedium,
@@ -181,7 +182,7 @@ private fun WeekCard(ui: AppUiState) {
             )
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (index in 0 until 5) {
+                for (index in 0 until totalDays) {
                     val done = index in ui.completedDays
                     Box(
                         modifier = Modifier
