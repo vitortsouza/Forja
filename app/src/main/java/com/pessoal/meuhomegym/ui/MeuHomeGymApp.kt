@@ -58,7 +58,6 @@ fun MeuHomeGymApp(vm: MainViewModel = viewModel()) {
 
     LaunchedEffect(ui.message) {
         val message = ui.message ?: return@LaunchedEffect
-        screen = AppScreen.HOME
         vm.consumeMessage()
         snackbarHostState.showSnackbar(message, duration = SnackbarDuration.Long)
     }
