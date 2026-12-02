@@ -34,13 +34,9 @@ P0, P1 e P2 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.4.0 
 - **Alongamentos (Bend):** conteúdo proprietário extraído das strings do APK apenas para uso pessoal local. A composição das rotinas (quais exercícios entram em cada) e a área de cada exercício são **heurísticas por nome** (`tools/generate_stretches.py`), pois o Bend guarda esses metadados no Firestore e os assets de mídia são criptografados. Não redistribuir. O timer de alongamento roda no ViewModel (para se o processo morrer), diferente do timer de descanso que usa serviço.
 - **Widget:** não mostra o título do próximo treino (texto estático); atualização dinâmica ficaria para iteração futura.
 
-## Próximos passos sugeridos (P3)
+## Próximos passos sugeridos
 
-- Modo "tudo embarcado": incluir mídia no APK final (Opção B).
-- UI para criar/editar rotinas personalizadas de alongamento (repositório pronto).
-- Lembretes de alongamento e restauração de streak (como no Bend).
-- Widget dinâmico com título do próximo treino.
-- Timer de alongamento em serviço de primeiro plano (sobreviver a process death).
+Ver `docs/ROADMAP.md` (P3 correções/mídia, P4 funcionalidades, P5 polimento), definido em 2026-12-02 após análise do BeFit e feedback do usuário.
 
 ## Comandos úteis
 
