@@ -46,9 +46,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.StretchEntity
 import com.pessoal.forja.data.StretchRoutineEntity
 import com.pessoal.forja.data.StretchSessionEntity
+import com.pessoal.forja.media.StretchMedia
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -59,6 +61,7 @@ fun StretchHomeScreen(
     stretches: List<StretchEntity>,
     sessions: List<StretchSessionEntity>,
     streak: Int,
+    library: List<ExerciseEntity>,
     onStartRoutine: (StretchRoutineEntity) -> Unit
 ) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -253,7 +256,21 @@ fun StretchHomeScreen(
             containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(stretch.name) },
             text = {
+                val demo = StretchMedia.match(stretch, library)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (demo != null) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            ExerciseThumbFor(demo, Modifier.size(160.dp))
+                        }
+                        Text(
+                            text = "Toque na imagem para ver a demonstração em vídeo.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     Text(
                         text = "${stretch.area} • ${kindLabel(stretch.kind)}",
                         style = MaterialTheme.typography.bodySmall,

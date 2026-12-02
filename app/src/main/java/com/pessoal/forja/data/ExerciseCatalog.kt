@@ -62,10 +62,6 @@ class ExerciseCatalog(private val context: Context) {
         val bySlug = existing.associateBy { it.slug }
         val byName = existing.groupBy { normalize(it.name) }
         val catalogSlugs = catalog.map { it.slug }.toSet()
-        if (catalogSlugs.all { bySlug.containsKey(it) }) {
-            sessionDao.backfillExerciseIds()
-            return
-        }
         val matchedIds = HashSet<Long>()
         val inserts = ArrayList<ExerciseEntity>()
         val updates = ArrayList<ExerciseEntity>()
@@ -81,6 +77,10 @@ class ExerciseCatalog(private val context: Context) {
                         id = current.id,
                         slug = if (current.slug.startsWith("legacy-")) item.slug else current.slug,
                         isPlanEligible = current.isPlanEligible || item.isPlanEligible,
+                        imageUrl = current.imageUrl ?: item.imageUrl,
+                        videoUrl = current.videoUrl ?: item.videoUrl,
+                        imageFile = current.imageFile ?: item.imageFile,
+                        videoFile = current.videoFile ?: item.videoFile,
                         localImageName = current.localImageName ?: item.localImageName,
                         isCardio = current.isCardio || item.isCardio,
                         defaultSets = if (current.isPlanEligible) current.defaultSets else item.defaultSets,

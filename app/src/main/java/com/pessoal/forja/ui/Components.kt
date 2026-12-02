@@ -2,18 +2,21 @@ package com.pessoal.forja.ui
 
 import android.net.Uri
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,11 +37,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -101,92 +101,100 @@ fun DumbbellMark(
 }
 
 @Composable
-fun ExerciseThumb(
-    name: String,
-    modifier: Modifier = Modifier
-) {
-    val resId = ExerciseImages.drawableFor(name)
-    var zoomed by remember { mutableStateOf(false) }
-
-    if (resId != null) {
-        Image(
-            painter = painterResource(resId),
-            contentDescription = "Demonstração: $name",
-            contentScale = ContentScale.Crop,
-            modifier = modifier
-                .clip(RoundedCornerShape(14.dp))
-                .clickable(
-                    onClickLabel = "Ampliar imagem do exercício"
-                ) { zoomed = true }
-        )
-        if (zoomed) {
-            ExerciseImageDialog(
-                resId = resId,
-                name = name,
-                onDismiss = { zoomed = false }
-            )
-        }
-    } else {
-        Box(
-            modifier = modifier
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant),
-            contentAlignment = Alignment.Center
-        ) {
-            DumbbellMark(modifier = Modifier.size(22.dp))
-        }
+fun ExerciseThumbPlaceholder(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant),
+        contentAlignment = Alignment.Center
+    ) {
+        DumbbellMark(modifier = Modifier.size(22.dp))
     }
 }
 
 @Composable
-private fun ExerciseImageDialog(
-    resId: Int,
-    name: String,
+fun ExerciseMediaDialog(
+    exercise: ExerciseEntity,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
+    val videoUri = ExerciseMedia.videoUri(context, exercise)
+    val imageModel = ExerciseMedia.imageModel(context, exercise)
+
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        var scale by remember { mutableStateOf(1f) }
-        var offset by remember { mutableStateOf(Offset.Zero) }
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.95f))
+                .background(Color.Black.copy(alpha = 0.96f))
         ) {
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .pointerInput(Unit) {
-                        detectTransformGestures { _, pan, zoom, _ ->
-                            val nextScale = (scale * zoom).coerceIn(1f, 6f)
-                            scale = nextScale
-                            offset = if (nextScale <= 1.01f) {
-                                Offset.Zero
-                            } else {
-                                offset + pan
-                            }
-                        }
-                    },
-                contentAlignment = Alignment.Center
+                    .padding(horizontal = 20.dp)
             ) {
-                Image(
-                    painter = painterResource(resId),
-                    contentDescription = "Demonstração ampliada: $name",
-                    contentScale = ContentScale.Fit,
+                Spacer(Modifier.height(64.dp))
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth(0.92f)
+                        .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(24.dp))
-                        .graphicsLayer {
-                            scaleX = scale
-                            scaleY = scale
-                            translationX = offset.x
-                            translationY = offset.y
+                        .clip(RoundedCornerShape(24.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (videoUri != null) {
+                        ExerciseVideoPlayer(uri = videoUri, modifier = Modifier.fillMaxSize())
+                    } else if (imageModel != null) {
+                        SubcomposeAsyncImage(
+                            model = imageModel,
+                            contentDescription = "Demonstração: ${exercise.name}",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            SubcomposeAsyncImageContent()
                         }
-                )
+                    } else {
+                        DumbbellMark(modifier = Modifier.size(72.dp))
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    if (exercise.primaryMuscles.isNotBlank()) {
+                        Text(
+                            text = exercise.primaryMuscles.replace("\n", ", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    if (exercise.instructions.isNotBlank()) {
+                        exercise.instructions.split("\n").forEachIndexed { index, step ->
+                            Text(
+                                text = "${index + 1}. $step",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White
+                            )
+                            Spacer(Modifier.height(6.dp))
+                        }
+                    }
+                    if (exercise.tips.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        exercise.tips.split("\n").forEach { tip ->
+                            Text(
+                                text = "Dica: $tip",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.White.copy(alpha = 0.7f)
+                            )
+                            Spacer(Modifier.height(4.dp))
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
             }
 
             Row(
@@ -197,7 +205,7 @@ private fun ExerciseImageDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = name,
+                    text = exercise.name,
                     modifier = Modifier
                         .weight(1f)
                         .padding(start = 12.dp),
@@ -209,20 +217,11 @@ private fun ExerciseImageDialog(
                 IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Filled.Close,
-                        contentDescription = "Fechar imagem",
+                        contentDescription = "Fechar demonstração",
                         tint = Color.White
                     )
                 }
             }
-
-            Text(
-                text = "Use dois dedos para ampliar e arraste para mover",
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(horizontal = 24.dp, vertical = 28.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = 0.55f)
-            )
         }
     }
 }
@@ -273,22 +272,19 @@ fun ExerciseThumbFor(
 ) {
     val context = LocalContext.current
     val model = ExerciseMedia.imageModel(context, exercise)
+    var showDemo by remember(exercise.id) { mutableStateOf(false) }
+    val thumbModifier = modifier
+        .clip(RoundedCornerShape(14.dp))
+        .clickable(onClickLabel = "Ver demonstração de ${exercise.name}") { showDemo = true }
 
     if (model == null) {
-        Box(
-            modifier = modifier
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant),
-            contentAlignment = Alignment.Center
-        ) {
-            DumbbellMark(modifier = Modifier.size(22.dp))
-        }
+        ExerciseThumbPlaceholder(thumbModifier)
     } else {
         SubcomposeAsyncImage(
             model = model,
             contentDescription = "Demonstração: ${exercise.name}",
             contentScale = ContentScale.Crop,
-            modifier = modifier.clip(RoundedCornerShape(14.dp))
+            modifier = thumbModifier
         ) {
             when (painter.state) {
                 is AsyncImagePainter.State.Error,
@@ -316,6 +312,10 @@ fun ExerciseThumbFor(
                 else -> SubcomposeAsyncImageContent()
             }
         }
+    }
+
+    if (showDemo) {
+        ExerciseMediaDialog(exercise = exercise, onDismiss = { showDemo = false })
     }
 }
 

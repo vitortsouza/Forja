@@ -50,6 +50,12 @@ data class SettingsData(
     val unit: String
 )
 
+data class ActiveWorkoutData(
+    val session: WorkoutSessionEntity,
+    val day: DaySummary,
+    val sets: List<SetRecordEntity>
+)
+
 data class ProgressData(
     val totalWorkouts: Int,
     val totalSets: Int,
@@ -120,6 +126,7 @@ class GymRepository(context: Context) {
     private suspend fun closeStaleSessions() {
         val now = System.currentTimeMillis()
         sessionDao.getInProgress().forEach { session ->
+            if (now - session.startedAt < 24L * 60L * 60L * 1000L) return@forEach
             val duration = if (session.startedAt > 0) {
                 ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
             } else {
@@ -134,6 +141,21 @@ class GymRepository(context: Context) {
                 )
             )
         }
+    }
+
+    suspend fun activeWorkout(): ActiveWorkoutData? {
+        val session = sessionDao.getInProgress().maxByOrNull { it.startedAt } ?: return null
+        val day = planDao.getDay(session.planDayId) ?: return null
+        val summary = DaySummary(
+            id = day.id,
+            dayIndex = day.dayIndex,
+            letter = day.letter,
+            title = day.title,
+            tip = day.tip,
+            totalSets = planDao.totalSets(day.id),
+            exercises = planDao.getPlanExercises(day.id)
+        )
+        return ActiveWorkoutData(session, summary, sessionDao.getSetsForSession(session.id))
     }
 
     suspend fun startSession(day: DaySummary, week: Int, cycle: Int): Long {

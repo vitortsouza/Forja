@@ -2,7 +2,15 @@
 
 ## Estado atual
 
-P0, P1 e P2 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.4.0 (versionCode 5) instalada no aparelho via adb. Nenhum teste instrumentado ou emulador foi executado; a validação foi de compilação e instalação.
+P0, P1, P2 e P3 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.5.0 (versionCode 6) instalada no aparelho via adb. Nenhum teste instrumentado ou emulador foi executado; a validação foi de compilação e instalação.
+
+## P3 entregue (1.5.0)
+
+1. Notificação de descanso com cronômetro do sistema (zero updates/seg), auto-cancel ao concluir, remoção ao sair do treino; toque abre o app e cai no treino ativo.
+2. Retomada de treino: `GymRepository.activeWorkout()` + `MainViewModel.buildRestoredWorkout`; `closeStaleSessions` só fecha sessões com mais de 24 h; `ForjaApp` auto-navega HOME → WORKOUT quando há sessão restaurada.
+3. Mídia: `ExerciseMedia.imageModel` = arquivo baixado → URL; `ExerciseThumbFor` clicável abre `ExerciseMediaDialog` (vídeo em loop + instruções); `ExerciseImages.kt` e `drawable-nodpi/ex_*.png` removidos.
+4. 39 exercícios locais receberam mídia de equivalentes BeFit (`mediaAliasOf` no JSON); reconciliação do catálogo preenche mídia ausente em bancos já existentes. Rodar download de mídia de novo em Ajustes para baixar os novos arquivos.
+5. Alongamento: `StretchMedia.match` (regras EN → exercício do catálogo), demo na biblioteca e na sessão; bip por posição no ViewModel.
 
 ## O que foi entregue
 

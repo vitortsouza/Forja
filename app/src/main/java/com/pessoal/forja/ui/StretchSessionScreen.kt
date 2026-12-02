@@ -32,11 +32,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pessoal.forja.StretchSessionUi
+import com.pessoal.forja.data.ExerciseEntity
 import java.util.Locale
 
 @Composable
 fun StretchSessionScreen(
     session: StretchSessionUi,
+    demo: ExerciseEntity?,
     onSkip: () -> Unit,
     onPrevious: () -> Unit,
     onTogglePause: () -> Unit,
@@ -86,6 +88,21 @@ fun StretchSessionScreen(
 
         Spacer(Modifier.weight(1f))
         if (current != null) {
+            if (demo != null) {
+                ExerciseThumbFor(
+                    exercise = demo,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp)
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Toque na imagem para ver o vídeo",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+            }
             Text(
                 text = current.name,
                 style = MaterialTheme.typography.headlineSmall,

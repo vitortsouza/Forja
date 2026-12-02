@@ -1,6 +1,8 @@
 package com.pessoal.forja
 
 import android.app.Application
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -131,6 +133,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState = _uiState.asStateFlow()
     private var stretchJob: Job? = null
+    private var tone: ToneGenerator? = null
+
+    private fun playStretchBeep() {
+        try {
+            tone?.release()
+            val generator = ToneGenerator(AudioManager.STREAM_MUSIC, 70)
+            tone = generator
+            generator.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
+            viewModelScope.launch {
+                delay(300)
+                generator.release()
+                if (tone === generator) tone = null
+            }
+        } catch (_: Throwable) {
+        }
+    }
 
     init {
         refresh()
@@ -152,9 +170,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val routines = repository.loadStretchRoutines()
             val stretchSessions = repository.stretchSessions()
             val streak = repository.stretchStreak()
+            val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
+            val restored = active?.let(::buildRestoredWorkout)
             _uiState.update {
                 it.copy(
                     loading = false,
+                    workout = it.workout ?: restored,
                     week = data.week,
                     cycle = data.cycle,
                     days = data.days,
@@ -173,6 +194,46 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    private fun buildRestoredWorkout(data: com.pessoal.forja.data.ActiveWorkoutData): WorkoutUi {
+        val session = data.session
+        val exercises = data.day.exercises.map { row ->
+            val saved = data.sets.filter { it.exerciseId == row.exerciseId }
+            ActiveExercise(
+                planExerciseId = row.planExerciseId,
+                exerciseId = row.exerciseId,
+                name = row.exerciseName,
+                muscleGroup = row.muscleGroup,
+                equipment = row.equipment,
+                sets = row.sets,
+                reps = row.reps,
+                isCardio = row.isCardio,
+                measureMode = row.measureMode,
+                restSeconds = row.restSeconds,
+                setsData = (1..row.sets).map { number ->
+                    val savedSet = saved.firstOrNull { it.setNumber == number }
+                    SetEntry(
+                        number = number,
+                        weight = savedSet?.weightKg?.takeIf { it > 0.0 }?.let(::formatWeight) ?: "",
+                        reps = savedSet?.reps?.toString() ?: defaultRepsFor(row),
+                        setType = savedSet?.setType ?: "normal",
+                        completed = savedSet != null && savedSet.completedAt > 0
+                    )
+                }
+            )
+        }
+        return WorkoutUi(
+            sessionId = session.id,
+            dayId = data.day.id,
+            letter = data.day.letter,
+            title = data.day.title,
+            tip = data.day.tip,
+            week = session.week,
+            cycle = session.cycle,
+            startedAt = session.startedAt,
+            exercises = exercises
+        )
     }
 
     fun startWorkout() {
@@ -576,6 +637,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 )
             }
+            playStretchBeep()
             runStretchTimer()
         }
     }
@@ -610,6 +672,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     running = true
                 )
             }
+            playStretchBeep()
         }
     }
 

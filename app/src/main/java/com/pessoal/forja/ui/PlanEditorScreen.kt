@@ -104,6 +104,7 @@ fun PlanEditorScreen(
             items(day.exercises, key = { it.planExerciseId }) { row ->
                 PlanExerciseEditorCard(
                     row = row,
+                    libraryExercise = library.firstOrNull { it.id == row.exerciseId },
                     onUpdate = onUpdate,
                     onRemove = { onRemove(row.planExerciseId) },
                     onSwap = { replaceId = row.planExerciseId }
@@ -164,6 +165,7 @@ fun PlanEditorScreen(
 @Composable
 private fun PlanExerciseEditorCard(
     row: PlanExerciseRow,
+    libraryExercise: ExerciseEntity?,
     onUpdate: (Long, Int, String, Int) -> Unit,
     onRemove: () -> Unit,
     onSwap: () -> Unit
@@ -176,7 +178,11 @@ private fun PlanExerciseEditorCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ExerciseThumb(name = row.exerciseName, modifier = Modifier.size(44.dp))
+                if (libraryExercise != null) {
+                    ExerciseThumbFor(libraryExercise, Modifier.size(44.dp))
+                } else {
+                    ExerciseThumbPlaceholder(Modifier.size(44.dp))
+                }
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(

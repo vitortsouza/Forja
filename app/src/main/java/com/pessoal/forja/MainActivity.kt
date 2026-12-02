@@ -14,6 +14,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_START_WORKOUT = "forja_start_workout"
+        const val EXTRA_OPEN_WORKOUT = "forja_open_workout"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

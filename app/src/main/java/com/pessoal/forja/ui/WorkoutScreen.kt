@@ -349,10 +349,7 @@ private fun ExerciseCard(
                         modifier = Modifier.size(52.dp)
                     )
                 } else {
-                    ExerciseThumb(
-                        name = exercise.name,
-                        modifier = Modifier.size(52.dp)
-                    )
+                    ExerciseThumbPlaceholder(modifier = Modifier.size(52.dp))
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {

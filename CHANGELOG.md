@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.5.0] - 2026-12-02
+
+### Adicionado
+
+- Retomada de treino: sessão `in_progress` é restaurada ao reabrir o app (fecha automaticamente só após 24 h). Reabrir com treino ativo abre direto a tela de treino.
+- Toque na notificação de descanso volta ao treino em andamento.
+- Demonstração em vídeo/imagem ao tocar na miniatura do exercício em qualquer tela (Início, Treino, Biblioteca, Editor de plano), com instruções e dicas; fechar retorna à tela anterior sem perder o treino.
+- Alongamento: bip curto no início de cada posição; demonstração visual quando há exercício equivalente no catálogo (`StretchMedia`), na biblioteca e durante a sessão.
+
+### Alterado
+
+- Notificação de descanso usa cronômetro do sistema (`setUsesChronometer` + `setChronometerCountDown`), sem atualizações por segundo (menos bateria) e sem barra de progresso travada. Ao concluir, vira "Descanso concluído" com auto-cancel e o serviço remove a notificação.
+- Mídia unificada: arquivo baixado → URL; ilustrações estáticas antigas removidas do projeto e de todas as telas.
+- 39 exercícios locais sem mídia ganharam URLs de exercícios equivalentes do catálogo BeFit (mapeamento curado em `exercises.json`, campo `mediaAliasOf`). `ExerciseCatalog.ensureLoaded` agora reconcilia sempre e preenche campos de mídia ausentes no banco.
+- Catálogo: cardio local (esteira/bicicleta/spinning/corda, 8 itens) ficou sem imagem por não haver equivalente com mídia.
+
 ## [1.4.0] - 2026-12-02
 
 ### Adicionado

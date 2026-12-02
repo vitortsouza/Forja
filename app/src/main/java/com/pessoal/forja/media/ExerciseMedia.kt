@@ -3,7 +3,6 @@ package com.pessoal.forja.media
 import android.content.Context
 import android.net.Uri
 import com.pessoal.forja.data.ExerciseEntity
-import com.pessoal.forja.ui.ExerciseImages
 import java.io.File
 
 object ExerciseMedia {
@@ -15,8 +14,6 @@ object ExerciseMedia {
     }
 
     fun imageModel(context: Context, exercise: ExerciseEntity): Any? {
-        val localName = exercise.localImageName ?: exercise.name
-        ExerciseImages.drawableFor(localName)?.let { return it }
         val file = exercise.imageFile?.let { File(mediaDir(context), it) }
         if (file != null && file.exists() && file.length() > 0) return file
         return exercise.imageUrl

@@ -80,6 +80,7 @@ fun DashboardScreen(
             Spacer(Modifier.height(10.dp))
             TodayWorkoutCard(
                 day = day,
+                library = ui.library,
                 onStartWorkout = onStartWorkout,
                 onEditPlan = { onEditPlan(day.id) }
             )
@@ -234,6 +235,7 @@ private fun WeekCard(ui: AppUiState) {
 @Composable
 private fun TodayWorkoutCard(
     day: DaySummary,
+    library: List<com.pessoal.forja.data.ExerciseEntity>,
     onStartWorkout: () -> Unit,
     onEditPlan: () -> Unit
 ) {
@@ -302,10 +304,12 @@ private fun TodayWorkoutCard(
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    ExerciseThumb(
-                        name = exercise.exerciseName,
-                        modifier = Modifier.size(36.dp)
-                    )
+                    val libExercise = library.firstOrNull { it.id == exercise.exerciseId }
+                    if (libExercise != null) {
+                        ExerciseThumbFor(libExercise, Modifier.size(36.dp))
+                    } else {
+                        ExerciseThumbPlaceholder(Modifier.size(36.dp))
+                    }
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = exercise.exerciseName,

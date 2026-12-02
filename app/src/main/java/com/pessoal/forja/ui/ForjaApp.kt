@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pessoal.forja.MainViewModel
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.media.ExerciseMedia
+import com.pessoal.forja.media.StretchMedia
 
 private enum class AppScreen {
     HOME,
@@ -86,6 +87,16 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         if (autoStartWorkout && !autoStartConsumed && !ui.loading && ui.onboardingDone) {
             autoStartConsumed = true
             vm.startWorkout()
+            screen = AppScreen.WORKOUT
+        }
+    }
+
+    var autoNavConsumed by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(ui.workout?.sessionId, ui.loading, screen) {
+        if (ui.workout == null) {
+            autoNavConsumed = false
+        } else if (!ui.loading && screen == AppScreen.HOME && !autoNavConsumed) {
+            autoNavConsumed = true
             screen = AppScreen.WORKOUT
         }
     }
@@ -169,6 +180,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     stretches = ui.stretches,
                     sessions = ui.stretchSessions,
                     streak = ui.stretchStreak,
+                    library = ui.library,
                     onStartRoutine = { routine ->
                         vm.startStretchSession(routine)
                         screen = AppScreen.STRETCH_SESSION
@@ -180,6 +192,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     if (session != null) {
                         StretchSessionScreen(
                             session = session,
+                            demo = session.current?.let { StretchMedia.match(it, ui.library) },
                             onSkip = vm::skipStretch,
                             onPrevious = vm::previousStretch,
                             onTogglePause = vm::toggleStretchPause,

@@ -80,7 +80,6 @@ class RestTimerService : Service() {
                     totalSeconds = totalSeconds,
                     finished = false
                 )
-                updateNotification(remaining, totalSeconds, false)
                 if (remaining <= 0) break
                 delay(250)
             }
@@ -94,8 +93,8 @@ class RestTimerService : Service() {
                 )
                 updateNotification(0, totalSeconds, true)
                 notifyFinished()
-                delay(3000)
-                ServiceCompat.stopForeground(this@RestTimerService, ServiceCompat.STOP_FOREGROUND_DETACH)
+                delay(1500)
+                ServiceCompat.stopForeground(this@RestTimerService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
             }
         }
@@ -122,7 +121,9 @@ class RestTimerService : Service() {
         val openIntent = PendingIntent.getActivity(
             this,
             0,
-            Intent(this, MainActivity::class.java),
+            Intent(this, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_OPEN_WORKOUT, true)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val action = if (finished) ACTION_DISMISS else ACTION_SKIP
@@ -134,21 +135,33 @@ class RestTimerService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val title = if (finished) "Descanso concluído" else "Descanso"
-        val text = if (finished) "Hora da próxima série." else formatSeconds(remaining)
+        val text = if (finished) "Hora da próxima série." else "Próxima série ao final da contagem."
 
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher)
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(openIntent)
-            .setOngoing(!finished)
             .setOnlyAlertOnce(true)
-            .setShowWhen(false)
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setProgress(total, total - remaining, false)
             .addAction(0, actionLabel, actionIntent)
-            .build()
+
+        if (finished) {
+            builder
+                .setOngoing(false)
+                .setAutoCancel(true)
+                .setShowWhen(false)
+        } else {
+            builder
+                .setOngoing(true)
+                .setAutoCancel(false)
+                .setShowWhen(false)
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
+                .setWhen(SystemClock.elapsedRealtime() + remaining * 1000L)
+        }
+        return builder.build()
     }
 
     private fun updateNotification(remaining: Int, total: Int, finished: Boolean) {
