@@ -113,8 +113,7 @@ data class FavoriteExerciseEntity(
 )
 
 @Entity(tableName = "user_profile")
-data class UserProfileEntity(
-    @PrimaryKey val id: Int = 1,
+data class UserProfileEntity(    @PrimaryKey val id: Int = 1,
     val goal: String = "hipertrofia",
     val level: String = "beginner",
     val daysPerWeek: Int = 5,
@@ -155,4 +154,42 @@ data class VolumeWeekRow(
     val cycle: Int,
     val week: Int,
     val volume: Double
+)
+
+@Entity(tableName = "stretches")
+data class StretchEntity(
+    @PrimaryKey val id: Int,
+    val slug: String,
+    val name: String,
+    val nameEn: String,
+    val area: String,
+    val areaKey: String,
+    val kind: String = "static",
+    val tips: String = "",
+    val modifications: String = ""
+)
+
+@Entity(tableName = "stretch_routines")
+data class StretchRoutineEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val titleEn: String = "",
+    val description: String = "",
+    val area: String,
+    val areaKey: String,
+    val holdSeconds: Int = 30,
+    val stretchIds: String = "",
+    val isCustom: Boolean = false
+)
+
+@Entity(tableName = "stretch_sessions")
+data class StretchSessionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val routineId: String,
+    val title: String,
+    val status: String = "completed",
+    val startedAt: Long,
+    val completedAt: Long = 0,
+    val totalStretches: Int = 0,
+    val completedStretches: Int = 0
 )

@@ -11,15 +11,21 @@ import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.SessionDetail
 import com.pessoal.forja.data.SetRecordEntity
 import com.pessoal.forja.data.SettingsData
+import com.pessoal.forja.data.StretchEntity
+import com.pessoal.forja.data.StretchRoutineEntity
+import com.pessoal.forja.data.StretchSessionEntity
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.data.WorkoutSessionEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 import com.pessoal.forja.media.MediaDownloadState
 import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -73,6 +79,20 @@ data class RestUi(
     val finished: Boolean = false
 )
 
+data class StretchSessionUi(
+    val sessionId: Long,
+    val routineTitle: String,
+    val stretches: List<StretchEntity>,
+    val holdSeconds: Int,
+    val index: Int = 0,
+    val remainingSeconds: Int = 30,
+    val running: Boolean = true,
+    val completedCount: Int = 0
+) {
+    val current: StretchEntity? get() = stretches.getOrNull(index)
+    val isLast: Boolean get() = index >= stretches.lastIndex
+}
+
 data class AppUiState(
     val loading: Boolean = true,
     val week: Int = 1,
@@ -94,7 +114,12 @@ data class AppUiState(
     val onboardingDone: Boolean = true,
     val planEditor: DaySummary? = null,
     val exerciseHistory: List<SetRecordEntity> = emptyList(),
-    val statsOpen: Boolean = false
+    val statsOpen: Boolean = false,
+    val stretches: List<StretchEntity> = emptyList(),
+    val stretchRoutines: List<StretchRoutineEntity> = emptyList(),
+    val stretchSessions: List<StretchSessionEntity> = emptyList(),
+    val stretchStreak: Int = 0,
+    val stretchSession: StretchSessionUi? = null
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -105,6 +130,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = GymRepository(application.applicationContext)
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState = _uiState.asStateFlow()
+    private var stretchJob: Job? = null
 
     init {
         refresh()
@@ -122,6 +148,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val settings = repository.loadSettings()
             val profile = repository.loadProfile()
             val onboardingDone = repository.isOnboardingDone()
+            val stretches = repository.loadStretches()
+            val routines = repository.loadStretchRoutines()
+            val stretchSessions = repository.stretchSessions()
+            val streak = repository.stretchStreak()
             _uiState.update {
                 it.copy(
                     loading = false,
@@ -135,7 +165,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     progress = progress,
                     settings = settings,
                     profile = profile,
-                    onboardingDone = onboardingDone
+                    onboardingDone = onboardingDone,
+                    stretches = stretches,
+                    stretchRoutines = routines,
+                    stretchSessions = stretchSessions,
+                    stretchStreak = streak
                 )
             }
         }
@@ -519,6 +553,133 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             } catch (error: Throwable) {
                 _uiState.update { it.copy(message = "Falha ao importar: ${error.message}") }
+            }
+        }
+    }
+
+    fun startStretchSession(routine: StretchRoutineEntity) {
+        viewModelScope.launch {
+            val stretches = repository.routineStretches(routine)
+            if (stretches.isEmpty()) {
+                _uiState.update { it.copy(message = "Rotina sem exercícios.") }
+                return@launch
+            }
+            val sessionId = repository.startStretchSession(routine, stretches.size)
+            _uiState.update {
+                it.copy(
+                    stretchSession = StretchSessionUi(
+                        sessionId = sessionId,
+                        routineTitle = routine.title,
+                        stretches = stretches,
+                        holdSeconds = routine.holdSeconds,
+                        remainingSeconds = routine.holdSeconds
+                    )
+                )
+            }
+            runStretchTimer()
+        }
+    }
+
+    private fun runStretchTimer() {
+        stretchJob?.cancel()
+        stretchJob = viewModelScope.launch {
+            while (isActive) {
+                delay(1000)
+                val session = _uiState.value.stretchSession ?: break
+                if (!session.running) continue
+                if (session.remainingSeconds > 1) {
+                    updateStretchSession { it.copy(remainingSeconds = it.remainingSeconds - 1) }
+                } else {
+                    advanceStretch()
+                }
+            }
+        }
+    }
+
+    private fun advanceStretch() {
+        val session = _uiState.value.stretchSession ?: return
+        val completed = session.completedCount + 1
+        if (session.isLast) {
+            finishStretchSession(completed)
+        } else {
+            updateStretchSession {
+                it.copy(
+                    index = it.index + 1,
+                    remainingSeconds = it.holdSeconds,
+                    completedCount = completed,
+                    running = true
+                )
+            }
+        }
+    }
+
+    fun skipStretch() {
+        advanceStretch()
+    }
+
+    fun previousStretch() {
+        updateStretchSession {
+            it.copy(
+                index = (it.index - 1).coerceAtLeast(0),
+                remainingSeconds = it.holdSeconds
+            )
+        }
+    }
+
+    fun toggleStretchPause() {
+        updateStretchSession { it.copy(running = !it.running) }
+    }
+
+    fun finishStretchSession(completed: Int? = null) {
+        val session = _uiState.value.stretchSession ?: return
+        stretchJob?.cancel()
+        viewModelScope.launch {
+            repository.finishStretchSession(session.sessionId, completed ?: session.completedCount)
+            val sessions = repository.stretchSessions()
+            val streak = repository.stretchStreak()
+            _uiState.update {
+                it.copy(
+                    stretchSession = null,
+                    stretchSessions = sessions,
+                    stretchStreak = streak,
+                    message = "Alongamento salvo."
+                )
+            }
+        }
+    }
+
+    fun createCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
+        viewModelScope.launch {
+            repository.saveCustomRoutine(title, stretchIds, holdSeconds)
+            val routines = repository.loadStretchRoutines()
+            _uiState.update {
+                it.copy(stretchRoutines = routines, message = "Rotina personalizada criada.")
+            }
+        }
+    }
+
+    fun deleteStretchRoutine(id: String) {
+        viewModelScope.launch {
+            repository.deleteStretchRoutine(id)
+            val routines = repository.loadStretchRoutines()
+            _uiState.update { it.copy(stretchRoutines = routines) }
+        }
+    }
+
+    private fun updateStretchSession(transform: (StretchSessionUi) -> StretchSessionUi) {
+        _uiState.update { state ->
+            val session = state.stretchSession ?: return@update state
+            state.copy(stretchSession = transform(session))
+        }
+    }
+
+    fun exportCsv(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val count = repository.exportCsv(uri)
+                _uiState.update { it.copy(message = "CSV exportado ($count treinos).") }
+            } catch (error: Throwable) {
+                _uiState.update { it.copy(message = "Falha ao exportar CSV: ${error.message}") }
             }
         }
     }

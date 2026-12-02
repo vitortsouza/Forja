@@ -47,12 +47,16 @@ fun SettingsScreen(
     onDownloadMedia: () -> Unit,
     onCancelDownload: () -> Unit,
     onExportBackup: (Uri) -> Unit,
-    onImportBackup: (Uri) -> Unit
+    onImportBackup: (Uri) -> Unit,
+    onExportCsv: (Uri) -> Unit
 ) {
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri -> uri?.let(onExportBackup) }
+    val csvLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri -> uri?.let(onExportCsv) }
     val importLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri -> pendingImport = uri }
@@ -205,6 +209,19 @@ fun SettingsScreen(
                     Text("Importar")
                 }
             }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { csvLauncher.launch("forja-historico.csv") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Exportar histórico em CSV")
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "CSV inclui séries de treino e sessões de alongamento (separador ponto e vírgula).",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         Spacer(Modifier.height(12.dp))

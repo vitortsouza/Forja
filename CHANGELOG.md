@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0] - 2026-12-02
+
+### Adicionado
+
+- Módulo **Alongamento** (inspirado no Bend): 257 alongamentos e 100 rotinas em PT-BR em `assets/stretches/stretches.json`, gerados por `tools/generate_stretches.py` a partir das strings do APK do Bend (uso pessoal, sem redistribuição).
+- Aba "Alongar" na navegação: rotinas por área, biblioteca com busca, dicas/modificações por exercício, sessões recentes e sequência (streak) de dias.
+- Player de rotina de alongamento: contagem regressiva por posição (30s/60s), pausa, anterior, pular, progresso e conclusão parcial.
+- Rotinas personalizadas de alongamento no repositório (`saveCustomRoutine`).
+- Exportação do histórico em **CSV** (treinos com séries + sessões de alongamento) em Ajustes.
+- **Widget** de tela inicial "Forja: próximo treino" que abre o app e inicia o próximo treino automaticamente.
+- Room schema **v3** com migração 2 → 3 (`stretches`, `stretch_routines`, `stretch_sessions`).
+
+### Corrigido
+
+- Onboarding: linha de objetivos agora rola horizontalmente; "Saúde" não quebra mais na vertical.
+
 ## [1.3.0] - 2026-12-01
 
 ### Adicionado

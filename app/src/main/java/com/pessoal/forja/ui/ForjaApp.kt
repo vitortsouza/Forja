@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,11 +54,13 @@ private enum class AppScreen {
     DETAIL,
     ONBOARDING,
     PLAN_EDITOR,
-    STATS
+    STATS,
+    STRETCH,
+    STRETCH_SESSION
 }
 
 @Composable
-fun ForjaApp(vm: MainViewModel = viewModel()) {
+fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false) {
     val ui by vm.uiState.collectAsState()
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
@@ -78,6 +81,15 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
         }
     }
 
+    var autoStartConsumed by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(autoStartWorkout, ui.loading, ui.onboardingDone) {
+        if (autoStartWorkout && !autoStartConsumed && !ui.loading && ui.onboardingDone) {
+            autoStartConsumed = true
+            vm.startWorkout()
+            screen = AppScreen.WORKOUT
+        }
+    }
+
     BackHandler(enabled = screen == AppScreen.DETAIL) {
         screen = AppScreen.LIBRARY
     }
@@ -90,6 +102,11 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
     BackHandler(enabled = screen == AppScreen.STATS) {
         vm.closeExerciseStats()
         screen = AppScreen.DETAIL
+    }
+
+    BackHandler(enabled = screen == AppScreen.STRETCH_SESSION) {
+        vm.finishStretchSession()
+        screen = AppScreen.STRETCH
     }
 
     if (ui.loading && ui.days.isEmpty()) {
@@ -129,7 +146,8 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL &&
-                screen != AppScreen.PLAN_EDITOR && screen != AppScreen.STATS
+                screen != AppScreen.PLAN_EDITOR && screen != AppScreen.STATS &&
+                screen != AppScreen.STRETCH_SESSION
             ) {
                 AppBottomBar(
                     current = screen,
@@ -145,6 +163,33 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
         ) {
             when (screen) {
                 AppScreen.ONBOARDING -> Unit
+
+                AppScreen.STRETCH -> StretchHomeScreen(
+                    routines = ui.stretchRoutines,
+                    stretches = ui.stretches,
+                    sessions = ui.stretchSessions,
+                    streak = ui.stretchStreak,
+                    onStartRoutine = { routine ->
+                        vm.startStretchSession(routine)
+                        screen = AppScreen.STRETCH_SESSION
+                    }
+                )
+
+                AppScreen.STRETCH_SESSION -> {
+                    val session = ui.stretchSession
+                    if (session != null) {
+                        StretchSessionScreen(
+                            session = session,
+                            onSkip = vm::skipStretch,
+                            onPrevious = vm::previousStretch,
+                            onTogglePause = vm::toggleStretchPause,
+                            onFinish = {
+                                vm.finishStretchSession()
+                                screen = AppScreen.STRETCH
+                            }
+                        )
+                    }
+                }
 
                 AppScreen.STATS -> {
                     val exercise = selectedExercise
@@ -232,7 +277,8 @@ fun ForjaApp(vm: MainViewModel = viewModel()) {
                     onDownloadMedia = vm::downloadMedia,
                     onCancelDownload = vm::cancelMediaDownload,
                     onExportBackup = vm::exportBackup,
-                    onImportBackup = vm::importBackup
+                    onImportBackup = vm::importBackup,
+                    onExportCsv = vm::exportCsv
                 )
 
                 AppScreen.WORKOUT -> {
@@ -374,6 +420,13 @@ private fun AppBottomBar(current: AppScreen, onSelect: (AppScreen) -> Unit) {
             onClick = { onSelect(AppScreen.PROGRESS) },
             icon = { Icon(Icons.Filled.BarChart, contentDescription = null) },
             label = { Text("Progresso") },
+            colors = navColors()
+        )
+        NavigationBarItem(
+            selected = current == AppScreen.STRETCH,
+            onClick = { onSelect(AppScreen.STRETCH) },
+            icon = { Icon(Icons.Filled.SelfImprovement, contentDescription = null) },
+            label = { Text("Alongar") },
             colors = navColors()
         )
         NavigationBarItem(

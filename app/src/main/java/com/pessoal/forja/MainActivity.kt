@@ -12,6 +12,10 @@ import com.pessoal.forja.ui.theme.ForjaTheme
 
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        const val EXTRA_START_WORKOUT = "forja_start_workout"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -33,9 +37,11 @@ class MainActivity : ComponentActivity() {
         } catch (_: Throwable) {
         }
 
+        val autoStartWorkout = intent?.getBooleanExtra(EXTRA_START_WORKOUT, false) == true
+
         setContent {
             ForjaTheme {
-                ForjaApp()
+                ForjaApp(autoStartWorkout = autoStartWorkout)
             }
         }
 

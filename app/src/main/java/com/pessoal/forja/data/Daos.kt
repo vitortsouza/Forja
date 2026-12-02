@@ -253,6 +253,48 @@ interface SessionDao {
 }
 
 @Dao
+interface StretchDao {
+    @Query("SELECT COUNT(*) FROM stretches")
+    suspend fun count(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertStretches(items: List<StretchEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRoutines(items: List<StretchRoutineEntity>)
+
+    @Query("SELECT * FROM stretches ORDER BY name")
+    suspend fun getStretches(): List<StretchEntity>
+
+    @Query("SELECT * FROM stretches WHERE id IN (:ids)")
+    suspend fun getStretchesByIds(ids: List<Int>): List<StretchEntity>
+
+    @Query("SELECT * FROM stretch_routines ORDER BY isCustom DESC, title")
+    suspend fun getRoutines(): List<StretchRoutineEntity>
+
+    @Query("SELECT * FROM stretch_routines WHERE id = :id LIMIT 1")
+    suspend fun getRoutine(id: String): StretchRoutineEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertRoutine(routine: StretchRoutineEntity)
+
+    @Query("DELETE FROM stretch_routines WHERE id = :id")
+    suspend fun deleteRoutine(id: String)
+
+    @Insert
+    suspend fun insertSession(session: StretchSessionEntity): Long
+
+    @Query("UPDATE stretch_sessions SET status = :status, completedAt = :completedAt, completedStretches = :completedStretches WHERE id = :id")
+    suspend fun finishSession(id: Long, status: String, completedAt: Long, completedStretches: Int)
+
+    @Query("SELECT * FROM stretch_sessions ORDER BY completedAt DESC")
+    suspend fun getSessions(): List<StretchSessionEntity>
+
+    @Query("SELECT DISTINCT completedAt FROM stretch_sessions WHERE status = 'completed' AND completedAt > 0")
+    suspend fun completedTimestamps(): List<Long>
+}
+
+@Dao
 interface UserProfileDao {
     @Query("SELECT * FROM user_profile WHERE id = 1")
     suspend fun get(): UserProfileEntity?

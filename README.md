@@ -16,6 +16,9 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 - Histórico detalhado por sessão, com séries, volume e duração.
 - Progresso com total de treinos, séries, volume semanal e recordes pessoais (PRs).
 - Backup e restauração completos em JSON (importação pede confirmação).
+- Exportação do histórico em CSV (treinos por série + alongamentos).
+- Alongamento: 257 exercícios e 100 rotinas em PT-BR, filtros por área, busca, player com countdown por posição, sessões recentes e sequência de dias.
+- Widget de tela inicial para iniciar o próximo treino.
 - Download único de imagens e vídeos para uso offline.
 
 ## Requisitos

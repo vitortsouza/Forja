@@ -60,7 +60,11 @@ Responsabilidades:
 
 - `RestTimerService.kt`: serviço em primeiro plano com contagem baseada em `SystemClock.elapsedRealtime()`, notificação atualizada, ação de pular e alerta sonoro/vibração ao final. Estado exposto por `RestTimerService.state`.
 
-## Banco de dados (schema v2)
+### `widget/`
+
+- `ForjaWidgetProvider.kt`: widget `RemoteViews` com botão que abre `MainActivity` com `EXTRA_START_WORKOUT`; `ForjaApp(autoStartWorkout = true)` chama `vm.startWorkout()` após o carregamento inicial.
+
+## Banco de dados (schema v3)
 
 | Tabela | Função |
 | --- | --- |
@@ -72,8 +76,20 @@ Responsabilidades:
 | `set_records` | Séries com carga, reps, RPE, tipo e timestamp. |
 | `favorite_exercises` | IDs favoritados. |
 | `user_profile` | Perfil e preferências (onboarding e geração de plano). |
+| `stretches` | Catálogo de 257 alongamentos (área, tipo, dicas, modificações). |
+| `stretch_routines` | 100 rotinas do Bend + personalizadas (`isCustom`); `stretchIds` em CSV; `holdSeconds` por posição. |
+| `stretch_sessions` | Sessões de alongamento com status, timestamps e progresso. |
 
-Migração 1 → 2 adiciona colunas com defaults, cria índices e as tabelas novas. O catálogo é carregado após a migração por `ExerciseCatalog.ensureLoaded`, que casa por `slug` e depois por nome normalizado.
+Migração 1 → 2 adiciona colunas com defaults, cria índices e as tabelas novas. O catálogo é carregado após a migração por `ExerciseCatalog.ensureLoaded`, que casa por `slug` e depois por nome normalizado. Migração 2 → 3 cria as três tabelas de alongamento; `StretchCatalog.ensureLoaded` popula a partir de `assets/stretches/stretches.json` na primeira abertura.
+
+## Alongamento
+
+- `data/StretchCatalog.kt`: lê o JSON e popula `stretches`/`stretch_routines` se vazio.
+- `MainViewModel`: `StretchSessionUi` guarda sessão ativa; `stretchJob` faz countdown de 1s no ViewModel (sem serviço). `advanceStretch` avança posição ou conclui; `stretchStreak` conta dias consecutivos com sessão `completed`.
+- `ui/StretchHomeScreen.kt`: rotinas por área, biblioteca com busca, diálogo de detalhes, sessões recentes e streak.
+- `ui/StretchSessionScreen.kt`: player com anel de progresso, pausa, anterior, pular e concluir.
+- `GymRepository.exportCsv`: gera CSV (`;`) com séries de treino e sessões de alongamento via SAF.
+- Conteúdo: strings do APK do Bend (EN + pt-rBR) extraídas com `aapt2 dump resources`; `tools/generate_stretches.py` monta o JSON. Composição das rotinas e áreas são heurísticas por nome. Uso pessoal, sem redistribuição.
 
 ## Geração de plano
 

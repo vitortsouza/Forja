@@ -3,6 +3,8 @@ package com.pessoal.forja.data
 import android.content.Context
 import android.net.Uri
 import androidx.room.withTransaction
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class DaySummary(
     val id: Long,
@@ -72,10 +74,13 @@ class GymRepository(context: Context) {
     private val sessionDao = db.sessionDao()
     private val profileDao = db.userProfileDao()
     private val catalog = ExerciseCatalog(appContext)
+    private val stretchCatalog = StretchCatalog(appContext)
+    private val stretchDao = db.stretchDao()
     private val backupManager = BackupManager(appContext, db)
 
     suspend fun loadDashboard(): DashboardData {
         catalog.ensureLoaded(exerciseDao, sessionDao)
+        stretchCatalog.ensureLoaded(stretchDao)
         closeStaleSessions()
 
         var state = stateDao.get()
@@ -442,6 +447,138 @@ class GymRepository(context: Context) {
                 )
             }
         }
+    }
+
+    suspend fun loadStretches(): List<StretchEntity> = stretchDao.getStretches()
+
+    suspend fun loadStretchRoutines(): List<StretchRoutineEntity> = stretchDao.getRoutines()
+
+    suspend fun routineStretches(routine: StretchRoutineEntity): List<StretchEntity> {
+        val ids = routine.stretchIds.split(",").mapNotNull { it.trim().toIntOrNull() }
+        if (ids.isEmpty()) return emptyList()
+        val byId = stretchDao.getStretchesByIds(ids).associateBy { it.id }
+        return ids.mapNotNull { byId[it] }
+    }
+
+    suspend fun startStretchSession(routine: StretchRoutineEntity, total: Int): Long {
+        return stretchDao.insertSession(
+            StretchSessionEntity(
+                routineId = routine.id,
+                title = routine.title,
+                status = "in_progress",
+                startedAt = System.currentTimeMillis(),
+                totalStretches = total
+            )
+        )
+    }
+
+    suspend fun finishStretchSession(sessionId: Long, completed: Int) {
+        stretchDao.finishSession(
+            id = sessionId,
+            status = if (completed > 0) "completed" else "partial",
+            completedAt = System.currentTimeMillis(),
+            completedStretches = completed
+        )
+    }
+
+    suspend fun stretchSessions(): List<StretchSessionEntity> = stretchDao.getSessions()
+
+    suspend fun stretchStreak(): Int {
+        val days = stretchDao.completedTimestamps()
+            .map { dayKey(it) }
+            .distinct()
+            .sortedDescending()
+        if (days.isEmpty()) return 0
+        var streak = 0
+        var expected = dayKey(System.currentTimeMillis())
+        for (day in days) {
+            if (day == expected) {
+                streak++
+                expected = previousDay(expected)
+            } else if (streak == 0) {
+                expected = previousDay(expected)
+                if (day == expected) {
+                    streak++
+                    expected = previousDay(expected)
+                } else {
+                    break
+                }
+            } else {
+                break
+            }
+        }
+        return streak
+    }
+
+    suspend fun saveCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
+        val id = "custom-${System.currentTimeMillis()}"
+        stretchDao.upsertRoutine(
+            StretchRoutineEntity(
+                id = id,
+                title = title.ifBlank { "Minha rotina" },
+                description = "Rotina personalizada",
+                area = "Personalizada",
+                areaKey = "custom",
+                holdSeconds = holdSeconds.coerceIn(5, 300),
+                stretchIds = stretchIds.joinToString(","),
+                isCustom = true
+            )
+        )
+    }
+
+    suspend fun deleteStretchRoutine(id: String) {
+        stretchDao.deleteRoutine(id)
+    }
+
+    suspend fun exportCsv(uri: Uri): Int = withContext(Dispatchers.IO) {
+        val sessions = sessionDao.getAll()
+        val lines = ArrayList<String>()
+        lines.add("tipo;data;treino;status;exercicio;serie;carga_kg;reps;volume_kg;duracao_s")
+        sessions.forEach { session ->
+            val sets = sessionDao.getSetsForSession(session.id)
+            if (sets.isEmpty()) {
+                lines.add(
+                    "treino;${csvDate(session.completedAt)};${csv(session.title)};${session.status};;;;;;${session.durationSeconds}"
+                )
+            } else {
+                sets.forEach { set ->
+                    lines.add(
+                        "treino;${csvDate(set.completedAt)};${csv(session.title)};${session.status};" +
+                            "${csv(set.exerciseName)};${set.setNumber};${set.weightKg};${set.reps};" +
+                            "${set.weightKg * set.reps};${session.durationSeconds}"
+                    )
+                }
+            }
+        }
+        stretchDao.getSessions().forEach { session ->
+            lines.add(
+                "alongamento;${csvDate(session.completedAt)};${csv(session.title)};${session.status};" +
+                    ";;${session.completedStretches};;;${session.totalStretches}"
+            )
+        }
+        appContext.contentResolver.openOutputStream(uri)?.use { output ->
+            output.write(lines.joinToString("\n").toByteArray(Charsets.UTF_8))
+        } ?: error("Não foi possível abrir o arquivo de destino.")
+        sessions.size
+    }
+
+    private fun csv(value: String): String = value.replace(";", ",").replace("\n", " ")
+
+    private fun csvDate(timestamp: Long): String {
+        if (timestamp <= 0) return ""
+        return java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
+            .format(java.util.Date(timestamp))
+    }
+
+    private fun dayKey(timestamp: Long): String {
+        return java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+            .format(java.util.Date(timestamp))
+    }
+
+    private fun previousDay(day: String): String {
+        val format = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+        val date = format.parse(day) ?: return day
+        return format.format(java.util.Date(date.time - 24L * 60L * 60L * 1000L))
     }
 
     companion object {

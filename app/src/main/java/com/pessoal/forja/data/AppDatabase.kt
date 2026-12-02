@@ -16,9 +16,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WorkoutSessionEntity::class,
         SetRecordEntity::class,
         FavoriteExerciseEntity::class,
-        UserProfileEntity::class
+        UserProfileEntity::class,
+        StretchEntity::class,
+        StretchRoutineEntity::class,
+        StretchSessionEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -28,6 +31,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun stateDao(): AppStateDao
     abstract fun sessionDao(): SessionDao
     abstract fun userProfileDao(): UserProfileDao
+    abstract fun stretchDao(): StretchDao
 
     companion object {
         @Volatile
@@ -95,6 +99,32 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS stretches (" +
+                        "id INTEGER NOT NULL, slug TEXT NOT NULL, name TEXT NOT NULL, " +
+                        "nameEn TEXT NOT NULL, area TEXT NOT NULL, areaKey TEXT NOT NULL, " +
+                        "kind TEXT NOT NULL DEFAULT 'static', tips TEXT NOT NULL DEFAULT '', " +
+                        "modifications TEXT NOT NULL DEFAULT '', PRIMARY KEY(id))"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS stretch_routines (" +
+                        "id TEXT NOT NULL, title TEXT NOT NULL, titleEn TEXT NOT NULL DEFAULT '', " +
+                        "description TEXT NOT NULL DEFAULT '', area TEXT NOT NULL, areaKey TEXT NOT NULL, " +
+                        "holdSeconds INTEGER NOT NULL DEFAULT 30, stretchIds TEXT NOT NULL DEFAULT '', " +
+                        "isCustom INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(id))"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS stretch_sessions (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, routineId TEXT NOT NULL, " +
+                        "title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'completed', " +
+                        "startedAt INTEGER NOT NULL, completedAt INTEGER NOT NULL DEFAULT 0, " +
+                        "totalStretches INTEGER NOT NULL DEFAULT 0, completedStretches INTEGER NOT NULL DEFAULT 0)"
+                )
+            }
+        }
+
         fun get(context: Context): AppDatabase {
             return instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
@@ -102,7 +132,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "forja.db"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                     .also { instance = it }
             }
