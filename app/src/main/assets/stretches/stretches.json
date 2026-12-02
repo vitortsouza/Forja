@@ -1,0 +1,4541 @@
+{
+ "stretches": [
+  {
+   "id": 0,
+   "slug": "stretch-0-upward-salute",
+   "name": "Mãos para o alto",
+   "nameEn": "Upward Salute",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para menor intensidade, coloque as mãos atrás da cabeça ou nos quadris."
+  },
+  {
+   "id": 1,
+   "slug": "stretch-1-toe-touch",
+   "name": "Flexicionar tocando os dedos dos pés",
+   "nameEn": "Toe Touch",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar o chão, coloque as mãos sobre as canelas ou coxas."
+  },
+  {
+   "id": 2,
+   "slug": "stretch-2-lunge",
+   "name": "Estocada Frontal",
+   "nameEn": "Lunge",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 3,
+   "slug": "stretch-3-upward-dog",
+   "name": "Cachorro olhando para cima",
+   "nameEn": "Upward Dog",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha as coxas no chão."
+  },
+  {
+   "id": 4,
+   "slug": "stretch-4-downward-dog",
+   "name": "Cachorro olhando para abaixo",
+   "nameEn": "Downward Dog",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 5,
+   "slug": "stretch-5-overhead-reach",
+   "name": "Alongando por cima da cabeça",
+   "nameEn": "Overhead Reach",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "Concentre-se em alongar a coluna e criar espaço entre as vértebras.",
+   "modifications": ""
+  },
+  {
+   "id": 6,
+   "slug": "stretch-6-side-bend",
+   "name": "Curva Lateral",
+   "nameEn": "Side Bend",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for desconfortável estender a mão para cima, coloque-a na lateral da cabeça."
+  },
+  {
+   "id": 7,
+   "slug": "stretch-7-cactus-arms",
+   "name": "Braços de Cacto",
+   "nameEn": "Cactus Arms",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 8,
+   "slug": "stretch-8-shoulder-rolls",
+   "name": "Giro de Ombos",
+   "nameEn": "Shoulder Rolls",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se sentir desconforto, faça círculos menores ou simplesmente levante e abaixe os ombros."
+  },
+  {
+   "id": 9,
+   "slug": "stretch-9-neck-flex",
+   "name": "Flexão de Pescoçõ",
+   "nameEn": "Neck Flex",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 10,
+   "slug": "stretch-10-neck-roll",
+   "name": "Giro de pescoço",
+   "nameEn": "Neck Roll",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se você tiver dor no pescoço, limite sua amplitude de movimento a um nível confortável."
+  },
+  {
+   "id": 11,
+   "slug": "stretch-11-neck-laterals",
+   "name": "Lateral do pescoço",
+   "nameEn": "Neck Laterals",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "Mantenha os ombros relaxados e evite curvá-los.",
+   "modifications": "Para obter menos intensidade, incline a cabeça sem usar a mão."
+  },
+  {
+   "id": 12,
+   "slug": "stretch-12-diver",
+   "name": "Mergulhador",
+   "nameEn": "Diver",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha o tronco engajado e os pés apoiados no chão.",
+   "modifications": ""
+  },
+  {
+   "id": 13,
+   "slug": "stretch-13-pigeon",
+   "name": "Pomba",
+   "nameEn": "Pigeon",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Mantenha os quadris nivelados e evite inclinar-se para um lado.",
+   "modifications": ""
+  },
+  {
+   "id": 14,
+   "slug": "stretch-14-child-s-pose",
+   "name": "Postura de Criança",
+   "nameEn": "Child's Pose",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 15,
+   "slug": "stretch-15-spinal-twist",
+   "name": "Torção Espinhal",
+   "nameEn": "Spinal Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Mantenha os ombros apoiados no chão.",
+   "modifications": "Se a torção for muito intensa, coloque uma almofada ou um bloco sob o joelho dobrado para obter apoio."
+  },
+  {
+   "id": 16,
+   "slug": "stretch-16-quad-stretch",
+   "name": "Extensão de Coxa",
+   "nameEn": "Quad Stretch",
+   "area": "Quadriceps",
+   "areaKey": "quadriceps",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 17,
+   "slug": "stretch-17-seated-fold",
+   "name": "Dobra sentada",
+   "nameEn": "Seated Fold",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e evite arredondar a coluna.",
+   "modifications": ""
+  },
+  {
+   "id": 18,
+   "slug": "stretch-18-butterfly",
+   "name": "Borboleta",
+   "nameEn": "Butterfly",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 19,
+   "slug": "stretch-19-knees-to-chest",
+   "name": "Joelhos ao Peito",
+   "nameEn": "Knees-to-chest",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar as canelas, envolva os braços atrás das coxas."
+  },
+  {
+   "id": 20,
+   "slug": "stretch-20-legs-up-wall",
+   "name": "Pernas contra a parede",
+   "nameEn": "Legs-up-wall",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as pernas relativamente relaxadas e evite travar os joelhos.",
+   "modifications": ""
+  },
+  {
+   "id": 21,
+   "slug": "stretch-21-standing-quad",
+   "name": "Alongamento quádruplo em pé",
+   "nameEn": "Standing Quad",
+   "area": "Quadriceps",
+   "areaKey": "quadriceps",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 22,
+   "slug": "stretch-22-leaning-calf",
+   "name": "Panturrilha dobrada",
+   "nameEn": "Leaning Calf",
+   "area": "Panturrilhas",
+   "areaKey": "calves",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se o alongamento for muito intenso, aproxime um pouco mais o pé de trás da parede."
+  },
+  {
+   "id": 23,
+   "slug": "stretch-23-side-lunge",
+   "name": "Afundo Lateral",
+   "nameEn": "Side Lunge",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Levante o peito e mantenha as costas retas.",
+   "modifications": ""
+  },
+  {
+   "id": 24,
+   "slug": "stretch-24-lying-hamstring",
+   "name": "Parte de trás das coxas deitada",
+   "nameEn": "Lying Hamstring",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Use uma tira de ioga ou uma toalha enrolada no pé se não conseguir alcançar a perna."
+  },
+  {
+   "id": 25,
+   "slug": "stretch-25-lying-figure-four",
+   "name": "Figura Quatro Reclinada",
+   "nameEn": "Lying Figure Four",
+   "area": "Gluteos",
+   "areaKey": "glutes",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 26,
+   "slug": "stretch-26-wide-leg-bend",
+   "name": "Flexão de Perna Larga",
+   "nameEn": "Wide Leg Bend",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar o chão, coloque as mãos nas canelas ou em blocos."
+  },
+  {
+   "id": 27,
+   "slug": "stretch-27-cat-cow",
+   "name": "Postura de Gato/Vaca",
+   "nameEn": "Cat Cow",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Mova-se lentamente entre as posturas, coordenando cada movimento com sua respiração.",
+   "modifications": "Se você tiver problemas no pescoço, mantenha a cabeça em uma posição neutra, em vez de levantar e inclinar o queixo."
+  },
+  {
+   "id": 28,
+   "slug": "stretch-28-seated-twist",
+   "name": "Torção sentada",
+   "nameEn": "Seated Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Alongue a coluna e mantenha as costas retas.",
+   "modifications": ""
+  },
+  {
+   "id": 29,
+   "slug": "stretch-29-locust-pose",
+   "name": "Pose de Gafanhoto",
+   "nameEn": "Locust Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para uma intensidade menor, levante apenas a parte superior do corpo ou apenas as pernas."
+  },
+  {
+   "id": 30,
+   "slug": "stretch-30-shoulder-stand",
+   "name": "Suporte de Ombro",
+   "nameEn": "Shoulder Stand",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Mantenha as pernas flexionadas se for muito difícil endireitá-las."
+  },
+  {
+   "id": 31,
+   "slug": "stretch-31-plow",
+   "name": "Arado",
+   "nameEn": "Plow",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 32,
+   "slug": "stretch-32-seated-figure-four",
+   "name": "Figura Quatro Sentada",
+   "nameEn": "Seated Figure Four",
+   "area": "Gluteos",
+   "areaKey": "glutes",
+   "kind": "static",
+   "tips": "Coloque as mãos na perna cruzada e pressione para baixo em direção ao chão para abrir ainda mais o quadril.",
+   "modifications": "If the stretch is too intense, keep your torso upright instead of leaning forward."
+  },
+  {
+   "id": 33,
+   "slug": "stretch-33-seated-hamstring",
+   "name": "Parte de trás das coxas Sentado",
+   "nameEn": "Seated Hamstring",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil alcançar os dedos dos pés, coloque as mãos nas canelas ou use uma cinta ao redor dos pés."
+  },
+  {
+   "id": 34,
+   "slug": "stretch-34-trunk-rotation",
+   "name": "Rotação do Tronco",
+   "nameEn": "Trunk Rotation",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se o alongamento for muito difícil, mantenha os dois pés apoiados no chão e evite cruzar as pernas."
+  },
+  {
+   "id": 35,
+   "slug": "stretch-35-chest-opener",
+   "name": "Abridor de Peito",
+   "nameEn": "Chest Opener",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil colocar as mãos atrás da cabeça, use uma tira ou uma toalha para se segurar."
+  },
+  {
+   "id": 36,
+   "slug": "stretch-36-chest-opener",
+   "name": "Abridor de Peito",
+   "nameEn": "Chest Opener",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil colocar as mãos atrás da cabeça, use uma tira ou uma toalha para se segurar."
+  },
+  {
+   "id": 37,
+   "slug": "stretch-37-one-arm-hug",
+   "name": "Abraço com um só braço",
+   "nameEn": "One Arm Hug",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para um alongamento mais suave, abaixe o braço estendido até o abdômen e puxe-o com a outra mão."
+  },
+  {
+   "id": 38,
+   "slug": "stretch-38-one-arm-hug",
+   "name": "Abraço com um só braço",
+   "nameEn": "One Arm Hug",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para um alongamento mais suave, abaixe o braço estendido até o abdômen e puxe-o com a outra mão."
+  },
+  {
+   "id": 39,
+   "slug": "stretch-39-overhead-tricep",
+   "name": "Tríceps Acima da Cabeça",
+   "nameEn": "Overhead Tricep",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 40,
+   "slug": "stretch-40-overhead-tricep",
+   "name": "Tríceps Acima da Cabeça",
+   "nameEn": "Overhead Tricep",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 41,
+   "slug": "stretch-41-forearm-stretch",
+   "name": "Alongamento do antebraço",
+   "nameEn": "Forearm Stretch",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Mantenha uma leve flexão no cotovelo se for desconfortável esticar totalmente o braço."
+  },
+  {
+   "id": 42,
+   "slug": "stretch-42-reclined-butterfly",
+   "name": "Borboleta Inclinada",
+   "nameEn": "Reclined Butterfly",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Allow gravity to gently open your hips without forcing them.",
+   "modifications": "Coloque almofadas ou blocos sob a parte externa das coxas para obter apoio."
+  },
+  {
+   "id": 43,
+   "slug": "stretch-43-jumping-jacks",
+   "name": "Polichinelos",
+   "nameEn": "Jumping Jacks",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha uma ligeira flexão nos joelhos e aterrisse suavemente na ponta dos pés para absorver o impacto de cada salto.",
+   "modifications": "Se for difícil levantar os braços, mantenha as mãos nos quadris."
+  },
+  {
+   "id": 44,
+   "slug": "stretch-44-air-squats",
+   "name": "Agachamento aéreo",
+   "nameEn": "Air Squats",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil agachar profundamente, faça o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 45,
+   "slug": "stretch-45-arm-circles",
+   "name": "Círculos de Braço",
+   "nameEn": "Arm Circles",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, dobre os braços na altura dos cotovelos e faça círculos menores mais próximos do corpo."
+  },
+  {
+   "id": 46,
+   "slug": "stretch-46-toe-touch-twist",
+   "name": "Giro do dedo do pé",
+   "nameEn": "Toe Touch Twist",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil alcançar o pé, toque a canela ou o joelho."
+  },
+  {
+   "id": 47,
+   "slug": "stretch-47-lateral-lunge",
+   "name": "Estocada Lateral",
+   "nameEn": "Lateral Lunge",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 48,
+   "slug": "stretch-48-knees-hugs",
+   "name": "Abraços de Joelho.",
+   "nameEn": "Knees Hugs",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 49,
+   "slug": "stretch-49-lizard-pose",
+   "name": "Posição de Lagarto",
+   "nameEn": "Lizard Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 50,
+   "slug": "stretch-50-happy-baby",
+   "name": "Bebê Feliz",
+   "nameEn": "Happy Baby",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar os pés, segure os tornozelos ou as panturrilhas."
+  },
+  {
+   "id": 51,
+   "slug": "stretch-51-folded-butterfly",
+   "name": "Borboleta Dobrada",
+   "nameEn": "Folded Butterfly",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Permita que sua cabeça relaxe em direção aos pés.",
+   "modifications": ""
+  },
+  {
+   "id": 52,
+   "slug": "stretch-52-wall-dog",
+   "name": "Cão na Parede",
+   "nameEn": "Wall Dog",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Relaxe o pescoço e deixe a cabeça pendurada entre os braços.",
+   "modifications": "Se o alongamento for muito intenso, dobre ligeiramente os joelhos e aproxime os pés da parede."
+  },
+  {
+   "id": 53,
+   "slug": "stretch-53-forward-fold",
+   "name": "Dobre para a Frente",
+   "nameEn": "Forward Fold",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil entrelaçar os dedos, segure uma tira ou uma toalha entre as mãos."
+  },
+  {
+   "id": 54,
+   "slug": "stretch-54-shoulder-cross",
+   "name": "Cruz de Ombros",
+   "nameEn": "Shoulder Cross",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Mantenha o braço inferior relaxado no chão.",
+   "modifications": "Se o alongamento for muito intenso, reduza a quantidade de rotação sobre o estômago."
+  },
+  {
+   "id": 55,
+   "slug": "stretch-55-shoulder-opener",
+   "name": "Abertura de Ombros",
+   "nameEn": "Shoulder Opener",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Movimente-se lentamente e com controle para não forçar o ombro.",
+   "modifications": "Se o alongamento for muito intenso, reduza a quantidade de rotação em seu corpo."
+  },
+  {
+   "id": 56,
+   "slug": "stretch-56-rag-doll",
+   "name": "Boneca de Pano",
+   "nameEn": "Rag Doll",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 57,
+   "slug": "stretch-57-thunderbolt",
+   "name": "Thunderbolt",
+   "nameEn": "Thunderbolt",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Envolva seu núcleo para apoiar a região lombar.",
+   "modifications": ""
+  },
+  {
+   "id": 58,
+   "slug": "stretch-58-trunk-twist",
+   "name": "Torção do Tronco",
+   "nameEn": "Trunk Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Mantenha os joelhos ligeiramente flexionados e os quadris voltados para a frente durante todo o movimento.",
+   "modifications": "For less intensity, keep your arms bent with hands on your hips."
+  },
+  {
+   "id": 59,
+   "slug": "stretch-59-leg-swings",
+   "name": "Balanço da Perna",
+   "nameEn": "Leg Swings",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Coloque a mão em uma parede ou cadeira para obter apoio adicional."
+  },
+  {
+   "id": 60,
+   "slug": "stretch-60-knee-circles",
+   "name": "Círculos de Joelho",
+   "nameEn": "Knee Circles",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "dynamic",
+   "tips": "Mantenha seus movimentos suaves e controlados para não forçar os joelhos.",
+   "modifications": "Execute o exercício em um ritmo mais lento, se necessário, para manter o controle."
+  },
+  {
+   "id": 61,
+   "slug": "stretch-61-arm-swings",
+   "name": "Círculos de Braço",
+   "nameEn": "Arm Swings",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "dynamic",
+   "tips": "Comece com balanços mais lentos e aumente gradualmente a velocidade à medida que se aquece.",
+   "modifications": "Diminua os movimentos dos braços se sentir algum desconforto."
+  },
+  {
+   "id": 62,
+   "slug": "stretch-62-kneeling-quad",
+   "name": "Coxa Ajoelhada",
+   "nameEn": "Kneeling Quad",
+   "area": "Quadriceps",
+   "areaKey": "quadriceps",
+   "kind": "static",
+   "tips": "Mantenha uma postura ereta, evitando inclinar-se para frente ou para trás.",
+   "modifications": "If reaching your back foot is difficult, keep your foot on the floor."
+  },
+  {
+   "id": 63,
+   "slug": "stretch-63-reverse-lunge",
+   "name": "Afundo reverso",
+   "nameEn": "Reverse Lunge",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha o peito erguido e as costas retas.",
+   "modifications": "Coloque um cobertor dobrado sob o joelho para obter apoio adicional."
+  },
+  {
+   "id": 64,
+   "slug": "stretch-64-hurdler",
+   "name": "Saltador de Obstáculos",
+   "nameEn": "Hurdler",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 65,
+   "slug": "stretch-65-hamstring-pulls",
+   "name": "Tração de Coxa Traseira",
+   "nameEn": "Hamstring Pulls",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Mantenha uma leve flexão no joelho se for desconfortável esticar a perna."
+  },
+  {
+   "id": 66,
+   "slug": "stretch-66-seated-straddle",
+   "name": "Cavalete Sentado",
+   "nameEn": "Seated Straddle",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 67,
+   "slug": "stretch-67-front-split",
+   "name": "Divisões frontais",
+   "nameEn": "Front Split",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha os quadris retos e o tronco ereto.",
+   "modifications": ""
+  },
+  {
+   "id": 68,
+   "slug": "stretch-68-squat-stretch",
+   "name": "Alongamento de agachamento",
+   "nameEn": "Squat Stretch",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 69,
+   "slug": "stretch-69-frog-pose",
+   "name": "Pose de Sapo",
+   "nameEn": "Frog Pose",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Mantenha o peito erguido e o olhar para frente.",
+   "modifications": "Aproxime os joelhos para reduzir a intensidade."
+  },
+  {
+   "id": 70,
+   "slug": "stretch-70-double-pigeon",
+   "name": "Pombo Duplo",
+   "nameEn": "Double Pigeon",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Execute o movimento com uma perna estendida, se necessário."
+  },
+  {
+   "id": 71,
+   "slug": "stretch-71-toe-squat",
+   "name": "Agachamento com os dedos dos pés",
+   "nameEn": "Toe Squat",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "Concentre-se em distribuir seu peso uniformemente por todos os dedos dos pés.",
+   "modifications": "Se o alongamento for muito intenso, mantenha as mãos no chão à sua frente."
+  },
+  {
+   "id": 72,
+   "slug": "stretch-72-wrist-extension",
+   "name": "Extensão do pulso",
+   "nameEn": "Wrist Extension",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Distribua seu peso uniformemente em ambas as palmas das mãos.",
+   "modifications": "Se ajoelhar-se for desconfortável, faça esse alongamento em pé com as mãos sobre uma mesa."
+  },
+  {
+   "id": 73,
+   "slug": "stretch-73-wrist-flexion",
+   "name": "Flexão de Pulso",
+   "nameEn": "Wrist Flexion",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Distribua seu peso uniformemente entre as duas mãos.",
+   "modifications": "Se ajoelhar-se for desconfortável, faça esse alongamento em pé com as mãos sobre uma mesa."
+  },
+  {
+   "id": 74,
+   "slug": "stretch-74-twisted-sphinx",
+   "name": "Giro da Esfinge",
+   "nameEn": "Twisted Sphinx",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Relaxe o pescoço e os ombros e mantenha o olhar para baixo.",
+   "modifications": ""
+  },
+  {
+   "id": 75,
+   "slug": "stretch-75-puppy-pose",
+   "name": "Posição de Cachorinho",
+   "nameEn": "Puppy Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Focus on creating a long line from your hips to your fingertips.",
+   "modifications": ""
+  },
+  {
+   "id": 76,
+   "slug": "stretch-76-saddle-pose",
+   "name": "Pose de Sela",
+   "nameEn": "Saddle Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 77,
+   "slug": "stretch-77-crunch-hold",
+   "name": "Retenção de Crunch",
+   "nameEn": "Crunch Hold",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 78,
+   "slug": "stretch-78-bicycle-crunch-hold",
+   "name": "Pose de Suporte para bicicleta",
+   "nameEn": "Bicycle Crunch Hold",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 79,
+   "slug": "stretch-79-toe-touch-hold",
+   "name": "Retenção de toque do dedo do pé",
+   "nameEn": "Toe Touch Hold",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 80,
+   "slug": "stretch-80-v-sit",
+   "name": "Sentada-V",
+   "nameEn": "V-Sit",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "For less intensity, keep your knees bent or hands on the floor for support."
+  },
+  {
+   "id": 81,
+   "slug": "stretch-81-hand-plank",
+   "name": "Prancha de mão",
+   "nameEn": "Hand Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Olhe para um ponto no chão logo à frente de suas mãos para manter o pescoço neutro.",
+   "modifications": "Para obter menos intensidade, ajoelhe-se, mantendo uma linha reta dos joelhos à cabeça."
+  },
+  {
+   "id": 82,
+   "slug": "stretch-82-hand-plank-leg-lift",
+   "name": "Elevação de perna de prancha manual",
+   "nameEn": "Hand Plank Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para diminuir a intensidade, abaixe o joelho inferior até o chão."
+  },
+  {
+   "id": 83,
+   "slug": "stretch-83-hand-side-plank",
+   "name": "Prancha lateral de um braço",
+   "nameEn": "Hand Side Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 84,
+   "slug": "stretch-84-hand-side-plank-leg-lift",
+   "name": "Elevação da perna da prancha lateral da mão",
+   "nameEn": "Hand Side Plank Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 85,
+   "slug": "stretch-85-elbow-plank",
+   "name": "Prancha de Cotovelo",
+   "nameEn": "Elbow Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, ajoelhe-se, mantendo uma linha reta dos joelhos à cabeça."
+  },
+  {
+   "id": 86,
+   "slug": "stretch-86-elbow-plank-leg-lift",
+   "name": "Elevação de perna de prancha de cotovelo",
+   "nameEn": "Elbow Plank Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para diminuir a intensidade, abaixe o joelho inferior até o chão."
+  },
+  {
+   "id": 87,
+   "slug": "stretch-87-elbow-side-plank",
+   "name": "Prancha Lateral do Cotovelo",
+   "nameEn": "Elbow Side Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Mantenha os quadris elevados e alinhados com o corpo.",
+   "modifications": "Para obter menos intensidade, abaixe o joelho inferior até o chão para obter apoio."
+  },
+  {
+   "id": 88,
+   "slug": "stretch-88-elbow-side-plank-leg-lift",
+   "name": "Elevação da perna da prancha lateral do cotovelo",
+   "nameEn": "Elbow Side Plank Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Mantenha os quadris elevados e alinhados com o corpo.",
+   "modifications": "Para obter menos intensidade, abaixe o joelho inferior até o chão para obter apoio."
+  },
+  {
+   "id": 89,
+   "slug": "stretch-89-single-arm-plank",
+   "name": "Prancha com um Braço",
+   "nameEn": "Single Arm Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Mantenha os quadris nivelados e evite a rotação.",
+   "modifications": "Para obter menos intensidade, ajoelhe-se, mantendo uma linha reta dos joelhos à cabeça."
+  },
+  {
+   "id": 90,
+   "slug": "stretch-90-bulldog",
+   "name": "Cão Bulldog",
+   "nameEn": "Bulldog",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 91,
+   "slug": "stretch-91-bird-dog",
+   "name": "Passaro Cachorro",
+   "nameEn": "Bird Dog",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Evite arquear as costas ou girar os quadris.",
+   "modifications": "Para obter menos intensidade, levante apenas o braço ou a perna individualmente."
+  },
+  {
+   "id": 92,
+   "slug": "stretch-92-bird-dog-plank",
+   "name": "Prancha Passaro Cachorro",
+   "nameEn": "Bird Dog Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Evite arquear as costas ou girar os quadris.",
+   "modifications": "Para obter menos intensidade, levante apenas o braço ou a perna individualmente."
+  },
+  {
+   "id": 93,
+   "slug": "stretch-93-push-up-hold",
+   "name": "Postura de Flexão Estreita",
+   "nameEn": "Push Up Hold",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Se a manutenção da posição for muito intensa, abaixe os joelhos até o chão."
+  },
+  {
+   "id": 94,
+   "slug": "stretch-94-narrow-push-up-hold",
+   "name": "Postura de Retenção de flexão estreita",
+   "nameEn": "Narrow Push Up Hold",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "isometric",
+   "tips": "Evite deixar os quadris caírem ou subirem demais.",
+   "modifications": "Se a manutenção da posição for muito intensa, abaixe os joelhos até o chão."
+  },
+  {
+   "id": 95,
+   "slug": "stretch-95-spiderman-push-up-hold",
+   "name": "Postura de flexão do Homem-Aranha",
+   "nameEn": "Spiderman Push Up Hold",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Se a manutenção da posição for muito intensa, abaixe o joelho até o chão."
+  },
+  {
+   "id": 96,
+   "slug": "stretch-96-bridge",
+   "name": "Ponte",
+   "nameEn": "Bridge",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 97,
+   "slug": "stretch-97-bridge-leg-lift",
+   "name": "Elevação de perna na ponte",
+   "nameEn": "Bridge Leg Lift",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para uma intensidade menor, levante apenas um pouco o pé do chão sem estender totalmente a perna."
+  },
+  {
+   "id": 98,
+   "slug": "stretch-98-reverse-plank",
+   "name": "Prancha Inversa",
+   "nameEn": "Reverse Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 99,
+   "slug": "stretch-99-reverse-plank-leg-lift",
+   "name": "Elevação reversa da perna da prancha",
+   "nameEn": "Reverse Plank Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 100,
+   "slug": "stretch-100-squat-hold",
+   "name": "Agachamento",
+   "nameEn": "Squat Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 101,
+   "slug": "stretch-101-narrow-squat-hold",
+   "name": "Agachamento Estreito",
+   "nameEn": "Narrow Squat Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 102,
+   "slug": "stretch-102-sumo-squat-hold",
+   "name": "Agachamento Sumô",
+   "nameEn": "Sumo Squat Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 103,
+   "slug": "stretch-103-pistol-squat-hold",
+   "name": "Postura de agachamento pistola",
+   "nameEn": "Pistol Squat Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 104,
+   "slug": "stretch-104-leg-lift",
+   "name": "Levantamento de Pernas",
+   "nameEn": "Leg Lift",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 105,
+   "slug": "stretch-105-superman",
+   "name": "Superman",
+   "nameEn": "Superman",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para uma intensidade menor, levante apenas os braços ou apenas as pernas de cada vez."
+  },
+  {
+   "id": 106,
+   "slug": "stretch-106-aquaman",
+   "name": "Aquaman",
+   "nameEn": "Aquaman",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, levante os membros apenas ligeiramente do chão."
+  },
+  {
+   "id": 107,
+   "slug": "stretch-107-airplane",
+   "name": "Avião",
+   "nameEn": "Airplane",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, levante o peito e os braços apenas ligeiramente do chão."
+  },
+  {
+   "id": 108,
+   "slug": "stretch-108-split-lunge-hold",
+   "name": "Postura de Estocada Extendida",
+   "nameEn": "Split Lunge Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 109,
+   "slug": "stretch-109-side-lunge-hold",
+   "name": "Pose de afundo lateral",
+   "nameEn": "Side Lunge Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 110,
+   "slug": "stretch-110-curtsy-lunge-hold",
+   "name": "Postura Ajoelhada",
+   "nameEn": "Curtsy Lunge Hold",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "isometric",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 111,
+   "slug": "stretch-111-front-leg-raise",
+   "name": "Perna Elevada para a Frente",
+   "nameEn": "Front Leg Raise",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 112,
+   "slug": "stretch-112-back-leg-raise",
+   "name": "Perna levantada para Trás",
+   "nameEn": "Back Leg Raise",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 113,
+   "slug": "stretch-113-side-leg-raise",
+   "name": "Perna Levantada de Lado",
+   "nameEn": "Side Leg Raise",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 114,
+   "slug": "stretch-114-hollow-body",
+   "name": "Corpo Vazio",
+   "nameEn": "Hollow Body",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha os joelhos dobrados e os braços à sua frente."
+  },
+  {
+   "id": 115,
+   "slug": "stretch-115-lying-side-leg-raise",
+   "name": "Elevação Lateral da Perna Deitada",
+   "nameEn": "Lying Side Leg Raise",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Keep your hips stable and your body in a straight line from head to toe.",
+   "modifications": "Se a elevação da perna for muito desafiadora, faça o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 116,
+   "slug": "stretch-116-dead-bug",
+   "name": "Inseto Morto",
+   "nameEn": "Dead Bug",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "Mantenha os quadris retos e a parte inferior das costas pressionada contra o chão.",
+   "modifications": "Para obter menos intensidade, execute o exercício com uma amplitude de movimento menor."
+  },
+  {
+   "id": 117,
+   "slug": "stretch-117-elbow-pike",
+   "name": "Pique Cotovelo",
+   "nameEn": "Elbow Pike",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 118,
+   "slug": "stretch-118-pike",
+   "name": "Pique",
+   "nameEn": "Pike",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha os joelhos levemente flexionados e abaixe os quadris."
+  },
+  {
+   "id": 119,
+   "slug": "stretch-119-bent-arm-pike",
+   "name": "Pique de braço dobrado",
+   "nameEn": "Bent Arm Pike",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha os joelhos levemente flexionados e abaixe os quadris."
+  },
+  {
+   "id": 120,
+   "slug": "stretch-120-dip-hold",
+   "name": "Postura de imersão",
+   "nameEn": "Dip Hold",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "isometric",
+   "tips": "Mantenha os cotovelos próximos ao corpo e os pulsos sob os ombros.",
+   "modifications": ""
+  },
+  {
+   "id": 121,
+   "slug": "stretch-121-wall-sit",
+   "name": "Sentar na parede",
+   "nameEn": "Wall Sit",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não abaixe tanto o corpo."
+  },
+  {
+   "id": 122,
+   "slug": "stretch-122-wall-pike",
+   "name": "Pique de Parede",
+   "nameEn": "Wall Pike",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não eleve os pés tão alto na parede."
+  },
+  {
+   "id": 123,
+   "slug": "stretch-123-wall-plank",
+   "name": "Placa contra a parede",
+   "nameEn": "Wall Plank",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não eleve os pés tão alto na parede."
+  },
+  {
+   "id": 124,
+   "slug": "stretch-124-wall-handstand",
+   "name": "Suporte de mão na parede",
+   "nameEn": "Wall Handstand",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Peça a um observador que fique ao lado para ajudá-lo, se necessário."
+  },
+  {
+   "id": 125,
+   "slug": "stretch-125-chin-retractions",
+   "name": "Retração do queixo",
+   "nameEn": "Chin Retractions",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "Mantenha os ombros relaxados e evite inclinar a cabeça para cima ou para baixo.",
+   "modifications": "Para garantir a forma adequada, faça o exercício deitado de costas."
+  },
+  {
+   "id": 126,
+   "slug": "stretch-126-wall-pecs",
+   "name": "Peitoral na parede",
+   "nameEn": "Wall Pecs",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não se incline tanto para a frente."
+  },
+  {
+   "id": 127,
+   "slug": "stretch-127-doorway-pecs",
+   "name": "Peitoral no batente",
+   "nameEn": "Doorway Pecs",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não se incline tanto para a frente."
+  },
+  {
+   "id": 128,
+   "slug": "stretch-128-reverse-shoulder",
+   "name": "Ombro reverso",
+   "nameEn": "Reverse Shoulder",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, não levante as mãos tão alto atrás das costas."
+  },
+  {
+   "id": 129,
+   "slug": "stretch-129-seated-chest",
+   "name": "Peitoral sentado",
+   "nameEn": "Seated Chest",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha as mãos mais próximas do corpo."
+  },
+  {
+   "id": 130,
+   "slug": "stretch-130-pelvic-tilt-press",
+   "name": "Prensa pélvica",
+   "nameEn": "Pelvic Tilt Press",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não for confortável deitar no chão, faça o exercício contra uma parede."
+  },
+  {
+   "id": 131,
+   "slug": "stretch-131-single-knee-to-chest",
+   "name": "Joelho ao peito",
+   "nameEn": "Single Knee-to-Chest",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar a canela, puxe a coxa ou use uma toalha ao redor do joelho."
+  },
+  {
+   "id": 132,
+   "slug": "stretch-132-lying-quad-stretch",
+   "name": "Deitado do quadríceps",
+   "nameEn": "Lying Quad Stretch",
+   "area": "Quadriceps",
+   "areaKey": "quadriceps",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for difícil alcançar o tornozelo, use uma tira ou uma toalha enrolada no pé para ajudar."
+  },
+  {
+   "id": 133,
+   "slug": "stretch-133-90-90",
+   "name": "90/90",
+   "nameEn": "90/90",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e evite arredondar a coluna.",
+   "modifications": "Para obter menos intensidade, sente-se em uma almofada ou cobertor dobrado para elevar os quadris."
+  },
+  {
+   "id": 134,
+   "slug": "stretch-134-leaning-90-90",
+   "name": "Inclinando 90/90",
+   "nameEn": "Leaning 90/90",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e evite arredondar a coluna.",
+   "modifications": "Para obter menos intensidade, sente-se em uma almofada ou cobertor dobrado para elevar os quadris."
+  },
+  {
+   "id": 135,
+   "slug": "stretch-135-figure-four-twist",
+   "name": "Torção Forma de Quatro",
+   "nameEn": "Figure Four Twist",
+   "area": "Gluteos",
+   "areaKey": "glutes",
+   "kind": "static",
+   "tips": "Mantenha os ombros apoiados no chão.",
+   "modifications": ""
+  },
+  {
+   "id": 136,
+   "slug": "stretch-136-leaning-figure-four",
+   "name": "Forma de Quatro Inclinada",
+   "nameEn": "Leaning Figure Four",
+   "area": "Gluteos",
+   "areaKey": "glutes",
+   "kind": "static",
+   "tips": "Mantenha os braços retos e levante o peito para abrir os ombros.",
+   "modifications": ""
+  },
+  {
+   "id": 137,
+   "slug": "stretch-137-reverse-butterfly",
+   "name": "Borboleta Reversa",
+   "nameEn": "Reverse Butterfly",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Relaxe a parte interna das coxas, permitindo que os joelhos caiam naturalmente para dentro.",
+   "modifications": ""
+  },
+  {
+   "id": 138,
+   "slug": "stretch-138-standing-frog",
+   "name": "Sapo em Pé",
+   "nameEn": "Standing Frog",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Segure-se em uma cadeira ou na parede para se equilibrar, se necessário."
+  },
+  {
+   "id": 139,
+   "slug": "stretch-139-scapula-stretch",
+   "name": "Alongamento da Escápula",
+   "nameEn": "Scapula Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e os ombros relaxados.",
+   "modifications": ""
+  },
+  {
+   "id": 140,
+   "slug": "stretch-140-scalene-stretch",
+   "name": "Alongamento Escaleno",
+   "nameEn": "Scalene Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e os ombros relaxados.",
+   "modifications": ""
+  },
+  {
+   "id": 141,
+   "slug": "stretch-141-modified-seated-twist",
+   "name": "Torção Sentada Modificada",
+   "nameEn": "Modified Seated Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Alongue a coluna e mantenha as costas retas.",
+   "modifications": ""
+  },
+  {
+   "id": 142,
+   "slug": "stretch-142-standing-lunge-twist",
+   "name": "Torção de Estocada em Pé",
+   "nameEn": "Standing Lunge Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e o joelho da frente alinhado sobre o tornozelo.",
+   "modifications": ""
+  },
+  {
+   "id": 143,
+   "slug": "stretch-143-shoulder-rolls",
+   "name": "Giro de Ombos",
+   "nameEn": "Shoulder Rolls",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se sentir desconforto, faça círculos menores ou simplesmente levante e abaixe os ombros."
+  },
+  {
+   "id": 144,
+   "slug": "stretch-144-neck-laterals",
+   "name": "Lateral do pescoço",
+   "nameEn": "Neck Laterals",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "Mantenha os ombros relaxados e evite curvá-los.",
+   "modifications": "Para obter menos intensidade, incline a cabeça sem usar a mão."
+  },
+  {
+   "id": 145,
+   "slug": "stretch-145-diver",
+   "name": "Mergulhador",
+   "nameEn": "Diver",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha o tronco engajado e os pés apoiados no chão.",
+   "modifications": ""
+  },
+  {
+   "id": 146,
+   "slug": "stretch-146-side-bend",
+   "name": "Curva Lateral",
+   "nameEn": "Side Bend",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha os quadris e os ombros retos e evite torcer o tronco.",
+   "modifications": "Se for desconfortável estender a mão para cima, coloque-a na lateral da cabeça."
+  },
+  {
+   "id": 147,
+   "slug": "stretch-147-cactus-arms",
+   "name": "Braços de Cacto",
+   "nameEn": "Cactus Arms",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 148,
+   "slug": "stretch-148-cross-leg-fold",
+   "name": "Dobra de Perna Cruzada",
+   "nameEn": "Cross Leg Fold",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se não conseguir alcançar o chão, coloque as mãos nos tornozelos ou nas canelas."
+  },
+  {
+   "id": 149,
+   "slug": "stretch-149-kneeling-psoas",
+   "name": "Psoas Ajoelhado",
+   "nameEn": "Kneeling Psoas",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Alinhe o joelho da frente diretamente acima do tornozelo.",
+   "modifications": "Se você tiver dor no joelho, coloque uma almofada sob o joelho de trás para obter apoio."
+  },
+  {
+   "id": 150,
+   "slug": "stretch-150-bear-hug",
+   "name": "Abraço de Urso",
+   "nameEn": "Bear Hug",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Expire no início do movimento para facilitar o envolvimento dos braços ao redor do corpo.",
+   "modifications": "Para diminuir a intensidade, faça o exercício com os braços cruzados na frente do peito."
+  },
+  {
+   "id": 151,
+   "slug": "stretch-151-cow-face",
+   "name": "Cara de Vaca",
+   "nameEn": "Cow Face",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Mantenha o peito erguido e as costas retas.",
+   "modifications": "Para diminuir a intensidade, coloque uma mão na parte superior das costas e a outra na parte inferior."
+  },
+  {
+   "id": 152,
+   "slug": "stretch-152-eagle-arm",
+   "name": "Braço de Águia",
+   "nameEn": "Eagle Arm",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Keep your shoulders relaxed and try to create space between your shoulder blades.",
+   "modifications": "Se as palmas das mãos não se tocarem, pressione as costas das mãos uma contra a outra."
+  },
+  {
+   "id": 153,
+   "slug": "stretch-153-ear-to-shoulder",
+   "name": "Orelha ao Ombro",
+   "nameEn": "Ear-to-Shoulder",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 154,
+   "slug": "stretch-154-neck-extension",
+   "name": "Extensão do Pescoço",
+   "nameEn": "Neck Extension",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 155,
+   "slug": "stretch-155-neck-flexion",
+   "name": "Flexão do Pescoço",
+   "nameEn": "Neck Flexion",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 156,
+   "slug": "stretch-156-neck-rotation",
+   "name": "Rotação do Pescoço",
+   "nameEn": "Neck Rotation",
+   "area": "Pescoco",
+   "areaKey": "neck",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 157,
+   "slug": "stretch-157-wall-arms",
+   "name": "Braços de Parede",
+   "nameEn": "Wall Arms",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Os joelhos, quadris e ombros devem estar retos e alinhados no final do movimento.",
+   "modifications": ""
+  },
+  {
+   "id": 158,
+   "slug": "stretch-158-half-wheel",
+   "name": "Meia Roda",
+   "nameEn": "Half Wheel",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para menor intensidade, levante apenas os quadris e mantenha a parte superior das costas e a cabeça no chão."
+  },
+  {
+   "id": 159,
+   "slug": "stretch-159-wheel-pose",
+   "name": "Postura da Ponte",
+   "nameEn": "Wheel Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha a cabeça no chão."
+  },
+  {
+   "id": 160,
+   "slug": "stretch-160-thread-the-needle",
+   "name": "Pose da Agulha",
+   "nameEn": "Thread the Needle",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 161,
+   "slug": "stretch-161-reverse-prayer-pose",
+   "name": "Postura da Oração Inversa",
+   "nameEn": "Reverse Prayer Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for muito difícil juntar as palmas das mãos, segure os cotovelos opostos atrás das costas."
+  },
+  {
+   "id": 162,
+   "slug": "stretch-162-modified-reverse-prayer",
+   "name": "Oração Inversa Modificada",
+   "nameEn": "Modified Reverse Prayer",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se for muito difícil segurar os cotovelos opostos, segure os antebraços ou os pulsos."
+  },
+  {
+   "id": 163,
+   "slug": "stretch-163-half-bow",
+   "name": "Meio Arco",
+   "nameEn": "Half Bow",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, mantenha o peito no chão e levante apenas a perna."
+  },
+  {
+   "id": 164,
+   "slug": "stretch-164-bow-pose",
+   "name": "Postura do Arco",
+   "nameEn": "Bow Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Olhe para frente ou ligeiramente para cima, mantendo o pescoço em uma posição confortável.",
+   "modifications": "Para obter menos intensidade, não levante o peito e as coxas do chão ou pegue apenas uma perna de cada vez."
+  },
+  {
+   "id": 165,
+   "slug": "stretch-165-corner-pecs",
+   "name": "Peitorais de Canto",
+   "nameEn": "Corner Pecs",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "static",
+   "tips": "Mantenha as omoplatas puxadas para baixo e para trás.",
+   "modifications": ""
+  },
+  {
+   "id": 166,
+   "slug": "stretch-166-camel-pose",
+   "name": "Postura do Camelo",
+   "nameEn": "Camel Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Keep your hips over your knees so your thighs are perpendicular to the floor.",
+   "modifications": ""
+  },
+  {
+   "id": 167,
+   "slug": "stretch-167-reverse-table-top",
+   "name": "Tampo da Mesa Reverso",
+   "nameEn": "Reverse Table Top",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 168,
+   "slug": "stretch-168-toe-to-wall",
+   "name": "De ponta a ponta",
+   "nameEn": "Toe-to-Wall",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "Mantenha os dois pés apontados para frente.",
+   "modifications": ""
+  },
+  {
+   "id": 169,
+   "slug": "stretch-169-bent-over-calf",
+   "name": "Panturrilha dobrada",
+   "nameEn": "Bent Over Calf",
+   "area": "Panturrilhas",
+   "areaKey": "calves",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 170,
+   "slug": "stretch-170-toe-stretch",
+   "name": "Alongamento do dedo do pé",
+   "nameEn": "Toe Stretch",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "Distribua seu peso uniformemente entre as duas mãos.",
+   "modifications": ""
+  },
+  {
+   "id": 171,
+   "slug": "stretch-171-toe-raises",
+   "name": "Elevação dos dedos dos pés",
+   "nameEn": "Toe Raises",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "Mantenha os braços relaxados ao lado do corpo.",
+   "modifications": "Para menor intensidade, mantenha os quadris contra a parede para obter apoio adicional."
+  },
+  {
+   "id": 172,
+   "slug": "stretch-172-soleus-stretch",
+   "name": "Alongamento do músculo sóleo",
+   "nameEn": "Soleus Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Coloque as mãos em uma parede ou cadeira para obter apoio adicional."
+  },
+  {
+   "id": 173,
+   "slug": "stretch-173-calf-raises",
+   "name": "Levantamento de panturrilha",
+   "nameEn": "Calf Raises",
+   "area": "Panturrilhas",
+   "areaKey": "calves",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Use uma mesa ou cadeira como apoio se não tiver acesso a uma parede."
+  },
+  {
+   "id": 174,
+   "slug": "stretch-174-single-leg-stand",
+   "name": "Suporte de perna única",
+   "nameEn": "Single Leg Stand",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha a perna em pé ligeiramente flexionada, não travada.",
+   "modifications": "Coloque as mãos em uma parede ou cadeira para se apoiar."
+  },
+  {
+   "id": 175,
+   "slug": "stretch-175-single-leg-shin-stretch",
+   "name": "Alongamento da canela com uma perna só",
+   "nameEn": "Single Leg Shin Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha as costas retas e o peito erguido.",
+   "modifications": ""
+  },
+  {
+   "id": 176,
+   "slug": "stretch-176-single-leg-calf-stretch",
+   "name": "Alongamento da panturrilha com uma perna só",
+   "nameEn": "Single Leg Calf Stretch",
+   "area": "Panturrilhas",
+   "areaKey": "calves",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 177,
+   "slug": "stretch-177-lying-ankle-circles",
+   "name": "Círculos de tornozelo deitado",
+   "nameEn": "Lying Ankle Circles",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Para diminuir a intensidade, faça o exercício com a perna apoiada no chão."
+  },
+  {
+   "id": 178,
+   "slug": "stretch-178-knee-to-wall",
+   "name": "Do joelho à parede",
+   "nameEn": "Knee-to-Wall",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Continue to move your foot further away from the wall to deepen the stretch.",
+   "modifications": ""
+  },
+  {
+   "id": 179,
+   "slug": "stretch-179-baby-cobra",
+   "name": "Bebê Cobra",
+   "nameEn": "Baby Cobra",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 180,
+   "slug": "stretch-180-cobra",
+   "name": "Cobra",
+   "nameEn": "Cobra",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Keep your arms straight or keep a slight bend in your elbows.",
+   "modifications": "Para obter menos intensidade, mantenha os antebraços no chão."
+  },
+  {
+   "id": 181,
+   "slug": "stretch-181-couch-stretch",
+   "name": "Alongamento do sofá",
+   "nameEn": "Couch Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha o joelho da frente alinhado sobre o tornozelo, sem ultrapassar os dedos dos pés.",
+   "modifications": "Para obter menos intensidade, execute o exercício com o pé traseiro no chão."
+  },
+  {
+   "id": 182,
+   "slug": "stretch-182-dead-hang",
+   "name": "Pendurado",
+   "nameEn": "Dead Hang",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para uma intensidade menor, mantenha os pés ou os dedos dos pés tocando o chão para obter apoio parcial."
+  },
+  {
+   "id": 183,
+   "slug": "stretch-183-deep-split-squat",
+   "name": "Agachamento profundo",
+   "nameEn": "Deep Split Squat",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 184,
+   "slug": "stretch-184-upward-frog",
+   "name": "Rã para cima",
+   "nameEn": "Upward Frog",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "Keep your arms straight or keep a slight bend in your elbows.",
+   "modifications": "Para obter menos intensidade, mantenha os antebraços no chão."
+  },
+  {
+   "id": 185,
+   "slug": "stretch-185-towel-calf-stretch",
+   "name": "Alongamento da panturrilha com toalha",
+   "nameEn": "Towel Calf Stretch",
+   "area": "Panturrilhas",
+   "areaKey": "calves",
+   "kind": "static",
+   "tips": "Mantenha a perna reta, mas não trave o joelho.",
+   "modifications": ""
+  },
+  {
+   "id": 186,
+   "slug": "stretch-186-single-leg-deadlift",
+   "name": "Levantamento terra com uma perna só",
+   "nameEn": "Single Leg Deadlift",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 187,
+   "slug": "stretch-187-pancake-stretch",
+   "name": "Alongamento de panqueca",
+   "nameEn": "Pancake Stretch",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 188,
+   "slug": "stretch-188-cross-leg-side-bend",
+   "name": "Flexão lateral da perna cruzada",
+   "nameEn": "Cross Leg Side Bend",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha os quadris e os ombros retos e evite torcer o tronco.",
+   "modifications": "Se for desconfortável estender a mão para cima, coloque-a na lateral da cabeça."
+  },
+  {
+   "id": 189,
+   "slug": "stretch-189-lateral-leg-swing",
+   "name": "Balanço lateral da perna",
+   "nameEn": "Lateral Leg Swing",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Coloque a mão em uma parede ou cadeira para obter apoio adicional."
+  },
+  {
+   "id": 190,
+   "slug": "stretch-190-gate-opener",
+   "name": "Abridor de portão",
+   "nameEn": "Gate Opener",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 191,
+   "slug": "stretch-191-chair-pose",
+   "name": "Pose da cadeira",
+   "nameEn": "Chair Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Mantenha a coluna longa e evite arquear a parte inferior das costas.",
+   "modifications": ""
+  },
+  {
+   "id": 192,
+   "slug": "stretch-192-warrior-i",
+   "name": "Guerreiro I",
+   "nameEn": "Warrior I",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Se o equilíbrio for um problema, coloque as mãos nos quadris."
+  },
+  {
+   "id": 193,
+   "slug": "stretch-193-warrior-ii",
+   "name": "Guerreiro II",
+   "nameEn": "Warrior II",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Para obter menos intensidade, encurte um pouco a postura e apoie as mãos nos quadris."
+  },
+  {
+   "id": 194,
+   "slug": "stretch-194-warrior-iii",
+   "name": "Guerreiro III",
+   "nameEn": "Warrior III",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 195,
+   "slug": "stretch-195-triangle-pose",
+   "name": "Pose do triângulo",
+   "nameEn": "Triangle Pose",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 196,
+   "slug": "stretch-196-tree-pose",
+   "name": "Pose da árvore",
+   "nameEn": "Tree Pose",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "Mantenha a perna de pé reta, mas evite travar o joelho.",
+   "modifications": ""
+  },
+  {
+   "id": 197,
+   "slug": "stretch-197-peaceful-warrior",
+   "name": "Guerreiro pacífico",
+   "nameEn": "Peaceful Warrior",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 198,
+   "slug": "stretch-198-half-moon",
+   "name": "Meia Lua",
+   "nameEn": "Half Moon",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 199,
+   "slug": "stretch-199-humble-warrior",
+   "name": "Guerreiro humilde",
+   "nameEn": "Humble Warrior",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 200,
+   "slug": "stretch-200-down-dog-split",
+   "name": "Divisão Down Dog",
+   "nameEn": "Down Dog Split",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 201,
+   "slug": "stretch-201-wide-leg-side-bend",
+   "name": "Flexão lateral de perna larga",
+   "nameEn": "Wide Leg Side Bend",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 202,
+   "slug": "stretch-202-scorpion",
+   "name": "Escorpião",
+   "nameEn": "Scorpion",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 203,
+   "slug": "stretch-203-double-knee-spinal-twist",
+   "name": "Torção espinhal de joelho duplo",
+   "nameEn": "Double Knee Spinal Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "Respire profunda e uniformemente, permitindo que seu corpo relaxe na torção.",
+   "modifications": "Para obter menos intensidade, reduza a torção mantendo os joelhos mais altos e mais próximos do corpo."
+  },
+  {
+   "id": 204,
+   "slug": "stretch-204-wrist-extension-i",
+   "name": "Extensão de pulso I",
+   "nameEn": "Wrist Extension I",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Evite travar o cotovelo, mantendo uma leve flexão no braço.",
+   "modifications": "Apoie o cotovelo em uma mesa ou superfície para obter mais apoio durante o alongamento."
+  },
+  {
+   "id": 205,
+   "slug": "stretch-205-wrist-extension-ii",
+   "name": "Extensão de pulso II",
+   "nameEn": "Wrist Extension II",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Evite travar o cotovelo, mantendo uma leve flexão no braço.",
+   "modifications": "Apoie o cotovelo em uma mesa ou superfície para obter mais apoio durante o alongamento."
+  },
+  {
+   "id": 206,
+   "slug": "stretch-206-wrist-flexion-i",
+   "name": "Flexão de pulso I",
+   "nameEn": "Wrist Flexion I",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "static",
+   "tips": "Evite travar o cotovelo, mantendo uma leve flexão no braço.",
+   "modifications": "Apoie o cotovelo em uma mesa ou superfície para obter mais apoio durante o alongamento."
+  },
+  {
+   "id": 207,
+   "slug": "stretch-207-wrist-circles",
+   "name": "Círculos no pulso",
+   "nameEn": "Wrist Circles",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "dynamic",
+   "tips": "Mantenha seus movimentos controlados e suaves para não forçar os pulsos.",
+   "modifications": ""
+  },
+  {
+   "id": 208,
+   "slug": "stretch-208-push-ups",
+   "name": "Flexões de braço",
+   "nameEn": "Push-Ups",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 209,
+   "slug": "stretch-209-knee-push-ups",
+   "name": "Flexões de joelho",
+   "nameEn": "Knee Push-Ups",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 210,
+   "slug": "stretch-210-sit-ups",
+   "name": "Abdominais",
+   "nameEn": "Sit-Ups",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 211,
+   "slug": "stretch-211-crunches",
+   "name": "Crunches",
+   "nameEn": "Crunches",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 212,
+   "slug": "stretch-212-leg-raises",
+   "name": "Elevação de pernas",
+   "nameEn": "Leg Raises",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 213,
+   "slug": "stretch-213-flutter-kicks",
+   "name": "Flutter Kicks",
+   "nameEn": "Flutter Kicks",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 214,
+   "slug": "stretch-214-bird-dogs",
+   "name": "Cães-pássaro",
+   "nameEn": "Bird Dogs",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 215,
+   "slug": "stretch-215-dead-bugs",
+   "name": "Insetos mortos",
+   "nameEn": "Dead Bugs",
+   "area": "Core",
+   "areaKey": "core",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 216,
+   "slug": "stretch-216-mountain-climbers",
+   "name": "Alpinistas",
+   "nameEn": "Mountain Climbers",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 217,
+   "slug": "stretch-217-hip-bridges",
+   "name": "Pontes de quadril",
+   "nameEn": "Hip Bridges",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 218,
+   "slug": "stretch-218-ankle-circles",
+   "name": "Círculos no tornozelo",
+   "nameEn": "Ankle Circles",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 219,
+   "slug": "stretch-219-heel-to-toe-rocks",
+   "name": "Rochas do calcanhar ao dedo do pé",
+   "nameEn": "Heel-to-Toe Rocks",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 220,
+   "slug": "stretch-220-lateral-foot-rocks",
+   "name": "Pedras laterais do pé",
+   "nameEn": "Lateral Foot Rocks",
+   "area": "Pes e Tornozelos",
+   "areaKey": "ankles",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 221,
+   "slug": "stretch-221-hamstring-scoops",
+   "name": "Colisões para os isquiotibiais",
+   "nameEn": "Hamstring Scoops",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 222,
+   "slug": "stretch-222-wide-leg-torso-circles",
+   "name": "Círculos de torso com pernas largas",
+   "nameEn": "Wide Leg Torso Circles",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 223,
+   "slug": "stretch-223-split-squats",
+   "name": "Agachamentos divididos",
+   "nameEn": "Split Squats",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 224,
+   "slug": "stretch-224-dynamic-quad-stretch",
+   "name": "Alongamento dinâmico do quadril",
+   "nameEn": "Dynamic Quad Stretch",
+   "area": "Quadriceps",
+   "areaKey": "quadriceps",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 225,
+   "slug": "stretch-225-hip-circles",
+   "name": "Círculos de quadril",
+   "nameEn": "Hip Circles",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Faça círculos menores se a amplitude total do movimento for desconfortável."
+  },
+  {
+   "id": 226,
+   "slug": "stretch-226-dynamic-side-bends",
+   "name": "Curvas laterais dinâmicas",
+   "nameEn": "Dynamic Side Bends",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 227,
+   "slug": "stretch-227-good-mornings",
+   "name": "Boas manhãs",
+   "nameEn": "Good Mornings",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 228,
+   "slug": "stretch-228-dynamic-wide-leg-forward-fold",
+   "name": "Dobra dinâmica da perna larga para frente",
+   "nameEn": "Dynamic Wide Leg Forward Fold",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 229,
+   "slug": "stretch-229-wide-leg-toe-touches",
+   "name": "Toques de dedo do pé de perna larga",
+   "nameEn": "Wide Leg Toe Touches",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Toque as canelas ou os joelhos se for difícil alcançar os dedos dos pés."
+  },
+  {
+   "id": 230,
+   "slug": "stretch-230-sumo-squat-twists",
+   "name": "Torções de agachamento sumô",
+   "nameEn": "Sumo Squat Twists",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 231,
+   "slug": "stretch-231-controlled-butt-kicks",
+   "name": "Chutes controlados no bumbum",
+   "nameEn": "Controlled Butt Kicks",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "Concentre-se em movimentos controlados em vez de velocidade.",
+   "modifications": ""
+  },
+  {
+   "id": 232,
+   "slug": "stretch-232-split-squat-twists",
+   "name": "Torções de agachamento dividido",
+   "nameEn": "Split Squat Twists",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 233,
+   "slug": "stretch-233-runner-s-lunge-twist",
+   "name": "Torção de estocada de corredor",
+   "nameEn": "Runner's Lunge Twist",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 234,
+   "slug": "stretch-234-dynamic-chest-flys",
+   "name": "Flexões dinâmicas para o peito",
+   "nameEn": "Dynamic Chest Flys",
+   "area": "Peito",
+   "areaKey": "chest",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 235,
+   "slug": "stretch-235-standing-hip-openers",
+   "name": "Abertura de quadril em pé",
+   "nameEn": "Standing Hip Openers",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 236,
+   "slug": "stretch-236-high-knee-twists",
+   "name": "Torções de joelho alto",
+   "nameEn": "High Knee Twists",
+   "area": "Lombar",
+   "areaKey": "lower_back",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Reduza a altura da elevação do joelho se a flexibilidade for limitada."
+  },
+  {
+   "id": 237,
+   "slug": "stretch-237-zombie-walks",
+   "name": "Zombie Walks",
+   "nameEn": "Zombie Walks",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 238,
+   "slug": "stretch-238-single-leg-glute-bridges",
+   "name": "Pontes de glúteos com uma perna só",
+   "nameEn": "Single Leg Glute Bridges",
+   "area": "Gluteos",
+   "areaKey": "glutes",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 239,
+   "slug": "stretch-239-jump-squats",
+   "name": "Agachamentos com salto",
+   "nameEn": "Jump Squats",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Faça agachamentos aéreos regulares sem pular se o salto for muito intenso ou use um salto menor para reduzir o impacto."
+  },
+  {
+   "id": 240,
+   "slug": "stretch-240-revolved-wide-leg-forward-fold",
+   "name": "Dobra para frente com perna larga giratória",
+   "nameEn": "Revolved Wide Leg Forward Fold",
+   "area": "Posteriores",
+   "areaKey": "hamstrings",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 241,
+   "slug": "stretch-241-lying-open-book",
+   "name": "Livro aberto mentiroso",
+   "nameEn": "Lying Open Book",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Reduza a amplitude de movimento se a flexibilidade for limitada."
+  },
+  {
+   "id": 242,
+   "slug": "stretch-242-90-90-hip-switch",
+   "name": "Troca de quadril 90/90",
+   "nameEn": "90/90 Hip Switch",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Mantenha as mãos no chão atrás de você para obter apoio, se necessário."
+  },
+  {
+   "id": 243,
+   "slug": "stretch-243-kneeling-wrist-extension-circles",
+   "name": "Círculos de extensão de pulso ajoelhado",
+   "nameEn": "Kneeling Wrist Extension Circles",
+   "area": "Ombros",
+   "areaKey": "shoulders",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 244,
+   "slug": "stretch-244-run-in-place",
+   "name": "Correr no lugar",
+   "nameEn": "Run In Place",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 245,
+   "slug": "stretch-245-high-knees",
+   "name": "Joelhos altos",
+   "nameEn": "High Knees",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 246,
+   "slug": "stretch-246-butt-kicks",
+   "name": "Chutes no bumbum",
+   "nameEn": "Butt Kicks",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 247,
+   "slug": "stretch-247-kneeling-scapular-push-ups",
+   "name": "Flexões escapulares ajoelhadas",
+   "nameEn": "Kneeling Scapular Push-Ups",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 248,
+   "slug": "stretch-248-kneeling-hip-hinge",
+   "name": "Flexão de quadril ajoelhada",
+   "nameEn": "Kneeling Hip Hinge",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 249,
+   "slug": "stretch-249-adductor-rocks",
+   "name": "Rochas adutoras",
+   "nameEn": "Adductor Rocks",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 250,
+   "slug": "stretch-250-adductor-dips",
+   "name": "Mergulhos de adutores",
+   "nameEn": "Adductor Dips",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 251,
+   "slug": "stretch-251-seated-knee-drops",
+   "name": "Quedas de joelho sentado",
+   "nameEn": "Seated Knee Drops",
+   "area": "Corpo inteiro",
+   "areaKey": "full_body",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Reduza a profundidade da queda do joelho se a flexibilidade for limitada."
+  },
+  {
+   "id": 252,
+   "slug": "stretch-252-half-kneeling-hip-hinge",
+   "name": "Flexão de quadril meio ajoelhada",
+   "nameEn": "Half-Kneeling Hip Hinge",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 253,
+   "slug": "stretch-253-90-90-hip-switch-no-hands",
+   "name": "Troca de quadril 90/90 (sem mãos)",
+   "nameEn": "90/90 Hip Switch (No Hands)",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 254,
+   "slug": "stretch-254-90-90-hip-switch-extension",
+   "name": "Extensão 90/90 do interruptor de quadril",
+   "nameEn": "90/90 Hip Switch Extension",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "static",
+   "tips": "",
+   "modifications": ""
+  },
+  {
+   "id": 255,
+   "slug": "stretch-255-kneeling-hip-circles",
+   "name": "Círculos de quadril ajoelhados",
+   "nameEn": "Kneeling Hip Circles",
+   "area": "Quadril",
+   "areaKey": "hips",
+   "kind": "dynamic",
+   "tips": "",
+   "modifications": "Reduza a amplitude de movimento se a flexibilidade ou a força forem limitadas."
+  },
+  {
+   "id": 256,
+   "slug": "stretch-256-kang-squat",
+   "name": "Agachamento Kang",
+   "nameEn": "Kang Squat",
+   "area": "Pernas",
+   "areaKey": "legs",
+   "kind": "static",
+   "tips": "",
+   "modifications": "Reduza a profundidade do agachamento se houver limitação de flexibilidade ou força."
+  }
+ ],
+ "routines": [
+  {
+   "id": "routine-1",
+   "title": "Acorda",
+   "titleEn": "Wake Up",
+   "description": "Uma rotina simples para manter a mobilidade natural e a amplitude de movimento do seu corpo. Rápida, conveniente e eficaz. Faça a qualquer hora, em qualquer lugar, todos os dias.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-2",
+   "title": "Alteração de postura",
+   "titleEn": "Posture Reset",
+   "description": "Melhore sua postura com alongamentos sentados projetados para corrigir problemas de postura habituais, aumentando a flexibilidade nos ombros, costas e pescoço.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-3",
+   "title": "Corpo Todo",
+   "titleEn": "Full Body",
+   "description": "Uma rotina abrangente focada em melhorar a flexibilidade geral. Faça mais de 20 alongamentos focado nos principais músculos e articulações de todo o corpo.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "routine-4",
+   "title": "Dormir",
+   "titleEn": "Sleep",
+   "description": "Relaxe e elimine o estresse com alongamentos suaves e de longa duração projetados para melhorar a qualidade do sono, aliviando a tensão muscular e relaxando o corpo.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 60,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-5",
+   "title": "Avançado",
+   "titleEn": "Expert",
+   "description": "Uma rotina avançada que cobre todos os principais grupos musculares e extremidades. Os movimentos variam com o seu nível de complexidade para promover maior flexibilidade e amplitude de movimento.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "routine-6",
+   "title": "Expandir",
+   "titleEn": "Lengthen",
+   "description": "Aumente seu tamanho e mantenha-se ereto com uma rotina diária de alongamento projetada para reverter a compressão da coluna e melhorar sua postura.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-7",
+   "title": "Depois da Corrida 2",
+   "titleEn": "Post-Run 2",
+   "description": "Melhore seu passo, velocidade e recuperação com alongamentos pós-corrida projetados para reduzir a dor, prevenir lesões e aumentar sua amplitude de movimento.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-8",
+   "title": "Detox",
+   "titleEn": "Detox",
+   "description": "Uma série de movimentos e torções desintoxicantes que comprimem e relaxam os órgãos, liberando sangue rico em oxigênio enquanto expulsam toxinas.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-9",
+   "title": "Alongamento de Mesa",
+   "titleEn": "Desk Stretch",
+   "description": "Interrompa o dia de trabalho e faça o sangue fluir com uma rotina refrescante , que envolva o corpo inteiro e que pode ser feita diretamente da sua mesa.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-10",
+   "title": "Alongamento Rapido",
+   "titleEn": "Quick Stretch",
+   "description": "Uma rotina rápida e prática para quando você precisar. Ótima para depois de um treino ou um longo dia de trabalho (ou no sofá).",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-11",
+   "title": "Quadris",
+   "titleEn": "Hips",
+   "description": "Abra e desbloqueie quadris tensos com alongamentos profundos, projetados para melhorar a flexibilidade do quadril e desfazer horas de inatividade sentada em uma mesa, em um carro ou no sofá.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-12",
+   "title": "Isquiotibiais",
+   "titleEn": "Hamstrings",
+   "description": "Melhore a flexibilidade dos tendões com alongamentos sutis projetados para reduzir a tensão dos tendões e aliviar a pressão nos joelhos, pélvis e parte inferior das costas.",
+   "areaKey": "hamstrings",
+   "area": "Posteriores",
+   "holdSeconds": 30,
+   "stretchIds": [
+    1,
+    17,
+    24,
+    33,
+    46,
+    53
+   ]
+  },
+  {
+   "id": "routine-13",
+   "title": "Lombar",
+   "titleEn": "Lower Back",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-14",
+   "title": "Ombros",
+   "titleEn": "Shoulders",
+   "description": "Alcance uma amplitude completa de movimento em seus ombros com alongamentos de longa duração projetados para restaurar a mobilidade dos ombros, aliviar a tensão do pescoço e das costas e melhorar a postura.",
+   "areaKey": "shoulders",
+   "area": "Ombros",
+   "holdSeconds": 30,
+   "stretchIds": [
+    0,
+    8,
+    30,
+    41,
+    45,
+    54
+   ]
+  },
+  {
+   "id": "routine-15",
+   "title": "Splits",
+   "titleEn": "Splits",
+   "description": "As divisões são um dos marcos finais da flexibilidade. Aprofunde suas aberturas frontais com uma rotina diária projetada para atingir seus quadris, isquiotibiais e glúteos.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-16",
+   "title": "Aquecimento",
+   "titleEn": "Warm Up",
+   "description": "Prepare seu corpo para a atividade física com movimentos dinâmicos projetados para elevar a temperatura corporal, aumentar o fluxo sanguíneo para seus músculos e soltar as articulações.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-17",
+   "title": "Giros e Pulsos",
+   "titleEn": "Twists & Wrists",
+   "description": "Ações de torção direcionadas à parte superior, central e inferior da coluna, combinadas com alongamentos de pulsos e tornozelos para fortalecer músculos importantes ao redor de suas articulações.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-18",
+   "title": "Resfriamento",
+   "titleEn": "Cool Down",
+   "description": "Alongamentos leves e fáceis enquanto seu corpo se desloca para um estado de repouso. O alongamento pós-treino promove o fluxo sanguíneo para a recuperação e reduz o risco de lesões.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-19",
+   "title": "Mesa em Pé",
+   "titleEn": "Standing Desk",
+   "description": "Uma série rápida de alongamentos em pé que se concentra especialmente na redução da tensão e no aumento da mobilidade nos ombros, região lombar e pescoço.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-20",
+   "title": "Relaxamento Profundo",
+   "titleEn": "Deep Relax",
+   "description": "Ative seu sistema nervoso parassimpático e alivie o estresse com alongamentos relaxantes de maneira prolongada e com respiração focada.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 60,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-21",
+   "title": "Quadris Longos 1",
+   "titleEn": "Long Hips 1",
+   "description": "Poses de longa duração projetadas para melhorar a flexibilidade do quadril, visando grupos musculares selecionados nos quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 60,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-22",
+   "title": "Quadris Longos 2",
+   "titleEn": "Long Hips 2",
+   "description": "Poses de longa duração projetadas para melhorar a flexibilidade do quadril, visando grupos musculares selecionados nos quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 60,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-23",
+   "title": "Quadris Longos 3",
+   "titleEn": "Long Hips 3",
+   "description": "Poses de longa duração projetadas para melhorar a flexibilidade do quadril, visando grupos musculares selecionados nos quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 60,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-24",
+   "title": "Pranchas 1",
+   "titleEn": "Planks 1",
+   "description": "Uma série de poses de prancha ativando todos os músculos do seu núcleo. Um núcleo forte melhora sua postura e o equilíbrio, aumenta a flexibilidade e reduz a dor lombar.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-25",
+   "title": "Pranchas 2",
+   "titleEn": "Planks 2",
+   "description": "Uma série de poses de prancha ativando todos os músculos do seu núcleo. Um núcleo forte melhora sua postura e o equilíbrio, aumenta a flexibilidade e reduz a dor lombar.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-26",
+   "title": "Pranchas 3",
+   "titleEn": "Planks 3",
+   "description": "Uma série de poses de prancha ativando todos os músculos do seu núcleo. Um núcleo forte melhora sua postura e o equilíbrio, aumenta a flexibilidade e reduz a dor lombar.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-27",
+   "title": "Pranchas 4",
+   "titleEn": "Planks 4",
+   "description": "Uma série de poses de prancha ativando todos os músculos do seu núcleo. Um núcleo forte melhora sua postura e o equilíbrio, aumenta a flexibilidade e reduz a dor lombar.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-28",
+   "title": "Núcleo",
+   "titleEn": "Core",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-29",
+   "title": "Abs",
+   "titleEn": "Abs",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-30",
+   "title": "Agachamentos",
+   "titleEn": "Squats",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-31",
+   "title": "Braços",
+   "titleEn": "Arms",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-32",
+   "title": "Voltar",
+   "titleEn": "Back",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-33",
+   "title": "Corpo Todo",
+   "titleEn": "Full Body",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "routine-34",
+   "title": "Avançado",
+   "titleEn": "Expert",
+   "description": "Uma rotina de exercícios isométricos que constrói músculos, força, equilíbrio e a amplitude dos movimentos em áreas específicas por meio de contração muscular estática.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "routine-35",
+   "title": "Tech Neck",
+   "titleEn": "Tech Neck",
+   "description": "Corrija ombros curvados, cabeça pendendo para frente e cervical curvada com alongamentos para esticar os músculos do peito, ombros e pescoço.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-36",
+   "title": "Desvio Pélvico",
+   "titleEn": "Pelvic Tilt",
+   "description": "Desfaça a anteroversão pélvica e lombar arqueada com alongamentos que reforçam os músculos na região lombar e nos flexores do quadril.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-37",
+   "title": "Estabilizador Postural",
+   "titleEn": "Posture Stabilizer",
+   "description": "Uma série de pranchas e exercícios isométricos que corrigem a postura, fortalecendo os músculos do tronco e das costas, favorecendo um alinhamento adequado da coluna vertebral e melhorando o equilíbrio e a estabilidade.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-38",
+   "title": "Poder Postural",
+   "titleEn": "Posture Power",
+   "description": "Uma série de agachamentos e afundos projetados para fortalecer os músculos das pernas, do core e das costas, responsáveis por manter uma boa postura.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-39",
+   "title": "Quadris 1",
+   "titleEn": "Hips 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos quadris, incluindo flexores e extensores do quadril, abdutores e adutores e rotadores do quadril.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-40",
+   "title": "Quadris 2",
+   "titleEn": "Hips 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos quadris, incluindo flexores e extensores do quadril, abdutores e adutores e rotadores do quadril.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-41",
+   "title": "Quadris 3",
+   "titleEn": "Hips 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos quadris, incluindo flexores e extensores do quadril, abdutores e adutores e rotadores do quadril.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-42",
+   "title": "Lombar 1",
+   "titleEn": "Lower Back 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-43",
+   "title": "Lombar 2",
+   "titleEn": "Lower Back 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-44",
+   "title": "Lombar 3",
+   "titleEn": "Lower Back 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-45",
+   "title": "Lombar Híbrido 1",
+   "titleEn": "Lower Back Hybrid 1",
+   "description": "Uma série de alongamentos e exercícios isométricos projetados para aumentar a flexibilidade e a força da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-46",
+   "title": "Lombar Híbrido 2",
+   "titleEn": "Lower Back Hybrid 2",
+   "description": "Uma série de alongamentos e exercícios isométricos projetados para aumentar a flexibilidade e a força da região lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-47",
+   "title": "Pescoço 1",
+   "titleEn": "Neck 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do pescoço.",
+   "areaKey": "neck",
+   "area": "Pescoco",
+   "holdSeconds": 30,
+   "stretchIds": [
+    5,
+    9,
+    10,
+    11,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "routine-48",
+   "title": "Pescoço 2",
+   "titleEn": "Neck 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do pescoço.",
+   "areaKey": "neck",
+   "area": "Pescoco",
+   "holdSeconds": 30,
+   "stretchIds": [
+    5,
+    9,
+    10,
+    11,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "routine-49",
+   "title": "Pescoço 3",
+   "titleEn": "Neck 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do pescoço.",
+   "areaKey": "neck",
+   "area": "Pescoco",
+   "holdSeconds": 30,
+   "stretchIds": [
+    5,
+    9,
+    10,
+    11,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "routine-50",
+   "title": "Quads 1",
+   "titleEn": "Quads 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do quadríceps.",
+   "areaKey": "quadriceps",
+   "area": "Quadriceps",
+   "holdSeconds": 30,
+   "stretchIds": [
+    16,
+    21,
+    62,
+    132,
+    224,
+    3
+   ]
+  },
+  {
+   "id": "routine-51",
+   "title": "Quads 2",
+   "titleEn": "Quads 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do quadríceps.",
+   "areaKey": "quadriceps",
+   "area": "Quadriceps",
+   "holdSeconds": 30,
+   "stretchIds": [
+    16,
+    21,
+    62,
+    132,
+    224,
+    3
+   ]
+  },
+  {
+   "id": "routine-52",
+   "title": "Quads 3",
+   "titleEn": "Quads 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade do quadríceps.",
+   "areaKey": "quadriceps",
+   "area": "Quadriceps",
+   "holdSeconds": 30,
+   "stretchIds": [
+    16,
+    21,
+    62,
+    132,
+    224,
+    3
+   ]
+  },
+  {
+   "id": "routine-53",
+   "title": "Isquiotibiais 1",
+   "titleEn": "Hamstrings 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos isquiotibiais.",
+   "areaKey": "hamstrings",
+   "area": "Posteriores",
+   "holdSeconds": 30,
+   "stretchIds": [
+    1,
+    17,
+    24,
+    33,
+    46,
+    53
+   ]
+  },
+  {
+   "id": "routine-54",
+   "title": "Isquiotibiais 2",
+   "titleEn": "Hamstrings 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos isquiotibiais.",
+   "areaKey": "hamstrings",
+   "area": "Posteriores",
+   "holdSeconds": 30,
+   "stretchIds": [
+    1,
+    17,
+    24,
+    33,
+    46,
+    53
+   ]
+  },
+  {
+   "id": "routine-55",
+   "title": "Isquiotibiais 3",
+   "titleEn": "Hamstrings 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos isquiotibiais.",
+   "areaKey": "hamstrings",
+   "area": "Posteriores",
+   "holdSeconds": 30,
+   "stretchIds": [
+    1,
+    17,
+    24,
+    33,
+    46,
+    53
+   ]
+  },
+  {
+   "id": "routine-56",
+   "title": "Quadris 4",
+   "titleEn": "Hips 4",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos quadris, incluindo flexores e extensores do quadril, abdutores e adutores e rotadores do quadril.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-57",
+   "title": "Ombros 1",
+   "titleEn": "Shoulders 1",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos ombros.",
+   "areaKey": "shoulders",
+   "area": "Ombros",
+   "holdSeconds": 30,
+   "stretchIds": [
+    0,
+    8,
+    30,
+    41,
+    45,
+    54
+   ]
+  },
+  {
+   "id": "routine-58",
+   "title": "Ombros 2",
+   "titleEn": "Shoulders 2",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos ombros.",
+   "areaKey": "shoulders",
+   "area": "Ombros",
+   "holdSeconds": 30,
+   "stretchIds": [
+    0,
+    8,
+    30,
+    41,
+    45,
+    54
+   ]
+  },
+  {
+   "id": "routine-59",
+   "title": "Ombros 3",
+   "titleEn": "Shoulders 3",
+   "description": "Uma série de alongamentos projetados para aumentar a flexibilidade dos ombros.",
+   "areaKey": "shoulders",
+   "area": "Ombros",
+   "holdSeconds": 30,
+   "stretchIds": [
+    0,
+    8,
+    30,
+    41,
+    45,
+    54
+   ]
+  },
+  {
+   "id": "routine-60",
+   "title": "Peito 1",
+   "titleEn": "Chest 1",
+   "description": "Uma série de alongamentos criados para aumentar a flexibilidade do peito.",
+   "areaKey": "chest",
+   "area": "Peito",
+   "holdSeconds": 30,
+   "stretchIds": [
+    19,
+    35,
+    36,
+    126,
+    127,
+    129
+   ]
+  },
+  {
+   "id": "routine-61",
+   "title": "Peito 2",
+   "titleEn": "Chest 2",
+   "description": "Uma série de alongamentos criados para aumentar a flexibilidade do peito.",
+   "areaKey": "chest",
+   "area": "Peito",
+   "holdSeconds": 30,
+   "stretchIds": [
+    19,
+    35,
+    36,
+    126,
+    127,
+    129
+   ]
+  },
+  {
+   "id": "routine-62",
+   "title": "Peito 3",
+   "titleEn": "Chest 3",
+   "description": "Uma série de alongamentos criados para aumentar a flexibilidade do peito.",
+   "areaKey": "chest",
+   "area": "Peito",
+   "holdSeconds": 30,
+   "stretchIds": [
+    19,
+    35,
+    36,
+    126,
+    127,
+    129
+   ]
+  },
+  {
+   "id": "routine-63",
+   "title": "Membros superiores 1",
+   "titleEn": "Upper Body 1",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade do seu pescoço, ombros, peito, e parte superior das costas.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-64",
+   "title": "Membros superiores 2",
+   "titleEn": "Upper Body 2",
+   "description": "Rotina de Intermediário desenvolvida para aumentar a flexibilidade do seu pescoço, ombros, peito, e parte superior das costas.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-65",
+   "title": "Membros superiores 3",
+   "titleEn": "Upper Body 3",
+   "description": "Uma rotina avançada desenvolvida para aumentar a flexibilidade do pescoço, ombros, peito e parte superior das costas.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-66",
+   "title": "Membros inferiores 1",
+   "titleEn": "Lower Body 1",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade do seu quadris, isquiotibiais, glúteos, virilha, e coxas.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-67",
+   "title": "Membros inferiores 2",
+   "titleEn": "Lower Body 2",
+   "description": "Rotina de Intermediário desenvolvida para aumentar a flexibilidade do seu quadris, isquiotibiais, glúteos, virilha, e coxas.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-68",
+   "title": "Membros inferiores 3",
+   "titleEn": "Lower Body 3",
+   "description": "Rotina de Especialista desenvolvida para aumentar a flexibilidade do seu quadris, isquiotibiais, glúteos, virilha, e coxas.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-69",
+   "title": "Núcleo 1",
+   "titleEn": "Core 1",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade do seu lombar, quadris, e núcleo.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-70",
+   "title": "Núcleo 2",
+   "titleEn": "Core 2",
+   "description": "Rotina de Intermediário desenvolvida para aumentar a flexibilidade do seu lombar, quadris, e núcleo.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-71",
+   "title": "Núcleo 3",
+   "titleEn": "Core 3",
+   "description": "Rotina de Especialista desenvolvida para aumentar a flexibilidade do seu lombar, quadris, e núcleo.",
+   "areaKey": "core",
+   "area": "Core",
+   "holdSeconds": 30,
+   "stretchIds": [
+    77,
+    78,
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "routine-72",
+   "title": "Lombar 4",
+   "titleEn": "Lower Back 4",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e reduzir a dor em seu lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-73",
+   "title": "Lombar 5",
+   "titleEn": "Lower Back 5",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e reduzir a dor em seu lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-74",
+   "title": "Lombar 6",
+   "titleEn": "Lower Back 6",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e reduzir a dor em seu lombar.",
+   "areaKey": "lower_back",
+   "area": "Lombar",
+   "holdSeconds": 30,
+   "stretchIds": [
+    14,
+    15,
+    27,
+    28,
+    58,
+    74
+   ]
+  },
+  {
+   "id": "routine-75",
+   "title": "Pescoço 4",
+   "titleEn": "Neck 4",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e reduzir a dor em seu pescoço.",
+   "areaKey": "neck",
+   "area": "Pescoco",
+   "holdSeconds": 30,
+   "stretchIds": [
+    5,
+    9,
+    10,
+    11,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "routine-76",
+   "title": "Pescoço 5",
+   "titleEn": "Neck 5",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e reduzir a dor em seu pescoço.",
+   "areaKey": "neck",
+   "area": "Pescoco",
+   "holdSeconds": 30,
+   "stretchIds": [
+    5,
+    9,
+    10,
+    11,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "routine-77",
+   "title": "Quadris 5",
+   "titleEn": "Hips 5",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e a força do seu quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-78",
+   "title": "Quadris 6",
+   "titleEn": "Hips 6",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e a força do seu quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-79",
+   "title": "Quadris 7",
+   "titleEn": "Hips 7",
+   "description": "Rotina de Iniciante desenvolvida para aumentar a flexibilidade e a força do seu quadris.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-80",
+   "title": "Splits frontal 1",
+   "titleEn": "Front Splits 1",
+   "description": "Uma série de alongamentos estáticos projetados para alongar gradualmente os flexores do quadril, os isquiotibiais e a parte interna das coxas, concentrando-se no alinhamento e na profundidade progressiva em direção a uma divisão confortável.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-81",
+   "title": "Splits frontal 2",
+   "titleEn": "Front Splits 2",
+   "description": "Uma série de alongamentos estáticos projetados para alongar gradualmente os flexores do quadril, os isquiotibiais e a parte interna das coxas, concentrando-se no alinhamento e na profundidade progressiva em direção a uma divisão confortável.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-82",
+   "title": "Splits frontal 3",
+   "titleEn": "Front Splits 3",
+   "description": "Uma série de alongamentos estáticos projetados para alongar gradualmente os flexores do quadril, os isquiotibiais e a parte interna das coxas, concentrando-se no alinhamento e na profundidade progressiva em direção a uma divisão confortável.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-83",
+   "title": "Aquecimento com divisões frontais",
+   "titleEn": "Front Splits Warm Up",
+   "description": "Ative e prepare as pernas, os quadris e a região lombar com movimentos dinâmicos suaves, promovendo a circulação e a flexibilidade antes de um trabalho mais profundo de front split.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-84",
+   "title": "Mobilidade em Front Splits",
+   "titleEn": "Front Splits Mobility",
+   "description": "Concentre-se em alongamentos dinâmicos e exercícios de mobilidade para aumentar a resistência das articulações e o equilíbrio muscular para uma prática de front split mais fluida.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-85",
+   "title": "Força de divisão frontal",
+   "titleEn": "Front Splits Strength",
+   "description": "Utilize exercícios isométricos e calistênicos para desenvolver a força de suporte, garantindo transições mais seguras e controladas para a abertura frontal.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-86",
+   "title": "Acordar e sacudir 1",
+   "titleEn": "Wake & Shake 1",
+   "description": "Uma rotina energizante que usa alongamentos dinâmicos e exercícios de mobilidade para preparar seu corpo para um dia ativo e produtivo.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-87",
+   "title": "Acordar e sacudir 2",
+   "titleEn": "Wake & Shake 2",
+   "description": "Uma rotina energizante que usa alongamentos dinâmicos e exercícios de mobilidade para preparar seu corpo para um dia ativo e produtivo.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-88",
+   "title": "Acordar e sacudir 3",
+   "titleEn": "Wake & Shake 3",
+   "description": "Uma rotina energizante que usa alongamentos dinâmicos e exercícios de mobilidade para preparar seu corpo para um dia ativo e produtivo.",
+   "areaKey": "full_body",
+   "area": "Corpo inteiro",
+   "holdSeconds": 30,
+   "stretchIds": [
+    3,
+    4,
+    7,
+    12,
+    20,
+    26
+   ]
+  },
+  {
+   "id": "routine-89",
+   "title": "Pés e Tornozelos 1",
+   "titleEn": "Feet & Ankles 1",
+   "description": "Uma série direcionada de exercícios dinâmicos e alongamentos que melhoram a amplitude de movimento do pé e do tornozelo, aumentam a flexibilidade e apoiam o movimento suave e estável.",
+   "areaKey": "ankles",
+   "area": "Pes e Tornozelos",
+   "holdSeconds": 30,
+   "stretchIds": [
+    71,
+    168,
+    170,
+    171,
+    177,
+    218
+   ]
+  },
+  {
+   "id": "routine-90",
+   "title": "Pés e Tornozelos 2",
+   "titleEn": "Feet & Ankles 2",
+   "description": "Uma série direcionada de exercícios dinâmicos e alongamentos que melhoram a amplitude de movimento do pé e do tornozelo, aumentam a flexibilidade e apoiam o movimento suave e estável.",
+   "areaKey": "ankles",
+   "area": "Pes e Tornozelos",
+   "holdSeconds": 30,
+   "stretchIds": [
+    71,
+    168,
+    170,
+    171,
+    177,
+    218
+   ]
+  },
+  {
+   "id": "routine-91",
+   "title": "Pés e Tornozelos 3",
+   "titleEn": "Feet & Ankles 3",
+   "description": "Uma série direcionada de exercícios dinâmicos e alongamentos que melhoram a amplitude de movimento do pé e do tornozelo, aumentam a flexibilidade e apoiam o movimento suave e estável.",
+   "areaKey": "ankles",
+   "area": "Pes e Tornozelos",
+   "holdSeconds": 30,
+   "stretchIds": [
+    71,
+    168,
+    170,
+    171,
+    177,
+    218
+   ]
+  },
+  {
+   "id": "routine-92",
+   "title": "Depois da Corrida 1",
+   "titleEn": "Post-Run 1",
+   "description": "Melhore seu passo, velocidade e recuperação com alongamentos pós-corrida projetados para reduzir a dor, prevenir lesões e aumentar sua amplitude de movimento.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-93",
+   "title": "Depois da Corrida 3",
+   "titleEn": "Post-Run 3",
+   "description": "Melhore seu passo, velocidade e recuperação com alongamentos pós-corrida projetados para reduzir a dor, prevenir lesões e aumentar sua amplitude de movimento.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-94",
+   "title": "Pré-corrida 1",
+   "titleEn": "Pre-Run 1",
+   "description": "Uma sequência de aquecimento energizante de alongamentos dinâmicos e exercícios de mobilidade que soltam os músculos, reduzem o risco de lesões e preparam seu corpo para uma corrida suave e forte.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-95",
+   "title": "Pré-corrida 2",
+   "titleEn": "Pre-Run 2",
+   "description": "Uma sequência de aquecimento energizante de alongamentos dinâmicos e exercícios de mobilidade que soltam os músculos, reduzem o risco de lesões e preparam seu corpo para uma corrida suave e forte.",
+   "areaKey": "legs",
+   "area": "Pernas",
+   "holdSeconds": 30,
+   "stretchIds": [
+    2,
+    6,
+    23,
+    43,
+    44,
+    47
+   ]
+  },
+  {
+   "id": "routine-96",
+   "title": "Pélvico 1",
+   "titleEn": "Pelvic Floor 1",
+   "description": "Uma série de alongamentos e exercícios isométricos projetada para aumentar a flexibilidade no assoalho pélvico, quadris e core.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-97",
+   "title": "Pélvico 2",
+   "titleEn": "Pelvic Floor 2",
+   "description": "Uma série de alongamentos e exercícios isométricos projetada para aumentar a flexibilidade no assoalho pélvico, quadris e core.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-98",
+   "title": "Pélvico 3",
+   "titleEn": "Pelvic Floor 3",
+   "description": "Uma série de alongamentos e exercícios isométricos projetada para aumentar a flexibilidade no assoalho pélvico, quadris e core.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-99",
+   "title": "Pélvico 4",
+   "titleEn": "Pelvic Floor 4",
+   "description": "Uma série de alongamentos e exercícios isométricos projetada para aumentar a flexibilidade no assoalho pélvico, quadris e core.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "routine-100",
+   "title": "Pélvico 5",
+   "titleEn": "Pelvic Floor 5",
+   "description": "Uma série de alongamentos e exercícios isométricos projetada para aumentar a flexibilidade no assoalho pélvico, quadris e core.",
+   "areaKey": "hips",
+   "area": "Quadril",
+   "holdSeconds": 30,
+   "stretchIds": [
+    13,
+    18,
+    42,
+    51,
+    69,
+    70
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Forja
 
-Aplicativo Android offline para treino em casa com halteres, banco e cardio. Substitui o BeFit no uso pessoal, sem login, anúncios ou assinatura.
+Aplicativo Android offline para treino em casa com halteres, banco e cardio. Para uso pessoal, sem login, anúncios ou assinatura.
 
 ## Recursos
 
