@@ -489,7 +489,7 @@ fun StretchMediaDialog(
     }
 }
 
-@OptIn(UnstableApi::class)
+@androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun ExerciseVideoPlayer(
     uri: Uri,
