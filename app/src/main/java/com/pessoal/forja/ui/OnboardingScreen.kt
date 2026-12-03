@@ -58,7 +58,7 @@ fun OnboardingScreen(
     var step by rememberSaveable { mutableStateOf(0) }
     var goal by rememberSaveable { mutableStateOf(initial.goal) }
     var level by rememberSaveable { mutableStateOf(initial.level) }
-    var days by rememberSaveable { mutableStateOf(initial.daysPerWeek.coerceIn(3, 5)) }
+    var days by rememberSaveable { mutableStateOf(initial.daysPerWeek.coerceIn(3, 6)) }
     var duration by rememberSaveable { mutableStateOf(initial.durationMinutes) }
     var equipment by rememberSaveable {
         mutableStateOf(initial.equipmentCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet())
@@ -158,7 +158,7 @@ fun OnboardingScreen(
             1 -> {
                 SectionLabel("TREINOS POR SEMANA")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    (3..5).forEach { value ->
+                    (3..6).forEach { value ->
                         FilterChip(
                             selected = days == value,
                             onClick = { days = value },

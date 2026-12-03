@@ -21,6 +21,7 @@ import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.data.WorkoutSessionEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 import com.pessoal.forja.media.MediaDownloadState
+import com.pessoal.forja.reminder.ReminderScheduler
 import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
 import kotlinx.coroutines.Job
@@ -175,6 +176,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val stretchSessions = repository.stretchSessions()
             val streak = repository.stretchStreak()
             val cardio = repository.loadCardio()
+            ReminderScheduler.apply(getApplication(), settings)
             val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
             val restored = active?.let(::buildRestoredWorkout)
             _uiState.update {
@@ -558,6 +560,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repository.toggleFavorite(exerciseId)
             val favorites = repository.favoriteIds()
             _uiState.update { it.copy(favorites = favorites) }
+        }
+    }
+
+    fun setReminders(enabled: Boolean, hour: Int, minute: Int, daysCsv: String) {
+        viewModelScope.launch {
+            repository.setReminders(enabled, hour, minute, daysCsv)
+            val settings = repository.loadSettings()
+            ReminderScheduler.apply(getApplication(), settings)
+            _uiState.update { it.copy(settings = settings, message = "Lembretes atualizados.") }
         }
     }
 

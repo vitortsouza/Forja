@@ -67,7 +67,11 @@ data class AppStateEntity(
     val defaultRestSeconds: Int = 60,
     val unit: String = "kg",
     val onboardingDone: Boolean = false,
-    val daysPerWeek: Int = 5
+    val daysPerWeek: Int = 5,
+    val remindersEnabled: Boolean = false,
+    val reminderHour: Int = 18,
+    val reminderMinute: Int = 0,
+    val reminderDaysCsv: String = "1,2,3,4,5"
 )
 
 @Entity(tableName = "workout_sessions")

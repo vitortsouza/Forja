@@ -119,10 +119,20 @@ object PlanGenerator {
                         pick("Costas", 1, 8) +
                         pick("Ombros", 1, 9)
                     ).map(::p)
+            ),
+            GeneratedDay(
+                dayIndex = 5,
+                letter = "F",
+                title = "Pernas e Core",
+                tip = "Dia de volume menor: priorize técnica, amplitude e respiração. Se estiver muito dolorido, troque por caminhada leve.",
+                exercises = (
+                    pick("Pernas", 2, 10) +
+                        pick("Abdômen", 3, 6)
+                    ).map(::p)
             )
         )
 
-        val count = profile.daysPerWeek.coerceIn(3, 5)
+        val count = profile.daysPerWeek.coerceIn(3, 6)
         return all.take(count).mapIndexed { index, day ->
             day.copy(dayIndex = index, letter = ('A' + index).toString())
         }

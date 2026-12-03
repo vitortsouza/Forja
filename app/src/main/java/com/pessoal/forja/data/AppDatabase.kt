@@ -22,7 +22,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         StretchSessionEntity::class,
         CardioSessionEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -150,6 +150,15 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE app_state ADD COLUMN remindersEnabled INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN reminderHour INTEGER NOT NULL DEFAULT 18")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN reminderMinute INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE app_state ADD COLUMN reminderDaysCsv TEXT NOT NULL DEFAULT '1,2,3,4,5'")
+            }
+        }
+
         fun get(context: Context): AppDatabase {
             return instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
@@ -157,7 +166,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "forja.db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build()
                     .also { instance = it }
             }

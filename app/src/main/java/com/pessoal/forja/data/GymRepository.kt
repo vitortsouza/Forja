@@ -47,7 +47,11 @@ data class WorkoutResult(
 
 data class SettingsData(
     val defaultRestSeconds: Int,
-    val unit: String
+    val unit: String,
+    val remindersEnabled: Boolean = false,
+    val reminderHour: Int = 18,
+    val reminderMinute: Int = 0,
+    val reminderDaysCsv: String = "1,2,3,4,5"
 )
 
 data class ActiveWorkoutData(
@@ -322,13 +326,34 @@ class GymRepository(context: Context) {
         val state = stateDao.get() ?: AppStateEntity().also { stateDao.upsert(it) }
         return SettingsData(
             defaultRestSeconds = state.defaultRestSeconds,
-            unit = state.unit
+            unit = state.unit,
+            remindersEnabled = state.remindersEnabled,
+            reminderHour = state.reminderHour,
+            reminderMinute = state.reminderMinute,
+            reminderDaysCsv = state.reminderDaysCsv
         )
     }
 
     suspend fun setDefaultRest(seconds: Int) {
         val state = stateDao.get() ?: AppStateEntity()
         stateDao.upsert(state.copy(defaultRestSeconds = seconds))
+    }
+
+    suspend fun setReminders(
+        enabled: Boolean,
+        hour: Int,
+        minute: Int,
+        daysCsv: String
+    ) {
+        val state = stateDao.get() ?: AppStateEntity()
+        stateDao.upsert(
+            state.copy(
+                remindersEnabled = enabled,
+                reminderHour = hour.coerceIn(0, 23),
+                reminderMinute = minute.coerceIn(0, 59),
+                reminderDaysCsv = daysCsv
+            )
+        )
     }
 
     suspend fun sessionDetail(sessionId: Long): SessionDetail? {

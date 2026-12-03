@@ -43,6 +43,7 @@ fun SettingsScreen(
     sessionCount: Int,
     profile: UserProfileEntity,
     onDefaultRest: (Int) -> Unit,
+    onReminders: (Boolean, Int, Int, String) -> Unit,
     onEditProfile: () -> Unit,
     onDownloadMedia: () -> Unit,
     onCancelDownload: () -> Unit,
@@ -51,6 +52,26 @@ fun SettingsScreen(
     onExportCsv: (Uri) -> Unit
 ) {
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
+    var remindersEnabled by remember(settings) { mutableStateOf(settings.remindersEnabled) }
+    var reminderHour by remember(settings) { mutableStateOf(settings.reminderHour) }
+    var reminderDays by remember(settings) {
+        mutableStateOf(
+            settings.reminderDaysCsv.split(",")
+                .mapNotNull { it.trim().toIntOrNull() }
+                .filter { it in 1..7 }
+                .toSet()
+        )
+    }
+    fun updateReminders(enabled: Boolean = remindersEnabled, hour: Int = reminderHour) {
+        remindersEnabled = enabled
+        reminderHour = hour
+        onReminders(
+            enabled,
+            hour,
+            settings.reminderMinute,
+            reminderDays.sorted().joinToString(",")
+        )
+    }
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri -> uri?.let(onExportBackup) }
@@ -125,6 +146,56 @@ fun SettingsScreen(
                         selected = settings.defaultRestSeconds == seconds,
                         onClick = { onDefaultRest(seconds) },
                         label = { Text("${seconds}s") }
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Text(
+                text = "LEMBRETES DE TREINO",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Escolha dias e horário para receber um aviso.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            FilterChip(
+                selected = remindersEnabled,
+                onClick = { updateReminders(enabled = !remindersEnabled) },
+                label = { Text(if (remindersEnabled) "Lembretes ativos" else "Ativar lembretes") }
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
+                    .forEachIndexed { index, label ->
+                        val day = index + 1
+                        FilterChip(
+                            selected = day in reminderDays,
+                            onClick = {
+                                reminderDays = if (day in reminderDays) {
+                                    reminderDays - day
+                                } else {
+                                    reminderDays + day
+                                }
+                                updateReminders()
+                            },
+                            label = { Text(label) }
+                        )
+                    }
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(6, 8, 12, 18, 20).forEach { hour ->
+                    FilterChip(
+                        selected = reminderHour == hour,
+                        onClick = { updateReminders(hour = hour) },
+                        label = { Text("${hour}h") }
                     )
                 }
             }

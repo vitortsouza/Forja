@@ -300,6 +300,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     sessionCount = ui.progress.totalWorkouts,
                     profile = ui.profile,
                     onDefaultRest = vm::setDefaultRest,
+                    onReminders = vm::setReminders,
                     onEditProfile = {
                         editingProfile = true
                         screen = AppScreen.ONBOARDING
