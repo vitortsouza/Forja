@@ -2,64 +2,79 @@
 
 ## Estado atual
 
-P0, P1, P2 e P3 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.5.0 (versionCode 6) instalada no aparelho via adb. Nenhum teste instrumentado ou emulador foi executado; a validação foi de compilação e instalação.
+Versão 1.6.0 (`versionCode = 7`, `versionName = "1.6.0"`) concluída em 2026-12-03. Todas as fases P4.1 a P6 do `docs/ROADMAP.md` foram implementadas e o APK debug foi gerado com sucesso.
 
-## P3 entregue (1.5.0)
+Banco Room na versão 6, com migrações encadeadas de v1 até v6. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
-1. Notificação de descanso com cronômetro do sistema (zero updates/seg), auto-cancel ao concluir, remoção ao sair do treino; toque abre o app e cai no treino ativo.
-2. Retomada de treino: `GymRepository.activeWorkout()` + `MainViewModel.buildRestoredWorkout`; `closeStaleSessions` só fecha sessões com mais de 24 h; `ForjaApp` auto-navega HOME → WORKOUT quando há sessão restaurada.
-3. Mídia: `ExerciseMedia.imageModel` = arquivo baixado → URL; `ExerciseThumbFor` clicável abre `ExerciseMediaDialog` (vídeo em loop + instruções); `ExerciseImages.kt` e `drawable-nodpi/ex_*.png` removidos.
-4. 39 exercícios locais receberam mídia de equivalentes BeFit (`mediaAliasOf` no JSON); reconciliação do catálogo preenche mídia ausente em bancos já existentes. Rodar download de mídia de novo em Ajustes para baixar os novos arquivos.
-5. Alongamento: `StretchMedia.match` (regras EN → exercício do catálogo), demo na biblioteca e na sessão; bip por posição no ViewModel. Este mapeamento será removido na migração para o catálogo real do Bend (`docs/BEND_MIGRATION.md`).
+## Verificação executada
 
-## O que foi entregue
+- `./gradlew testDebugUnitTest assembleDebug`: BUILD SUCCESSFUL, 40 tasks.
+- `./gradlew lintDebug`: BUILD SUCCESSFUL, apenas 20 avisos (API alvo antiga, versões de dependências, atributos de widget em API 31+, strings hardcoded do widget e recursos não usados). Os 5 erros iniciais de `UnsafeOptInUsageError` em `ui/Components.kt` foram corrigidos com `@androidx.annotation.OptIn(UnstableApi::class)`.
+- Não existem testes unitários ou instrumentados (`app/src/test` e `app/src/androidTest` sem fontes).
+- APK final: `app/build/outputs/apk/debug/app-debug.apk`.
+- Tamanho: 52.581.872 bytes.
+- SHA-256: `e30a7103eafdc061799c1569d62e06587cba8cc716929b96f49086280ccc36da`.
+- `unzip -t`: sem erros.
+- O APK contém 396 arquivos em `assets/stretches/media/`, totalizando 31.255.739 bytes não comprimidos.
 
-1. Catálogo offline com 295 exercícios em `app/src/main/assets/exercises/exercises.json` (248 BeFit + 57 locais; 57 elegíveis ao plano).
-2. Room schema v3 com migrações 1 → 2 e 2 → 3, favoritos, perfil e tabelas de alongamento.
-3. Biblioteca, detalhe, favoritos, busca e filtros.
-4. Registro por série com carga, reps/tempo, tipo, RPE e observações.
-5. Timer de descanso configurável em serviço de primeiro plano.
-6. Histórico detalhado e tela de progresso com PRs e volume semanal.
-7. Backup/restauração JSON.
-9. Download offline de mídia via WorkManager.
-10. Correção de conclusão indevida de treino sem séries.
-11. Onboarding com perfil (objetivo, nível, dias, equipamentos, lesões etc.); plano gerado por equipamento/nível/objetivo. Linha de objetivos com scroll horizontal.
-12. Editor de plano: séries/reps/descanso por exercício, trocar, remover e adicionar exercícios.
-13. Evolução por exercício: melhor carga, 1RM estimado (Epley), volume, gráfico por sessão e séries recentes.
-14. **P2 — Alongamento (Bend):** 257 alongamentos + 100 rotinas PT-BR em `assets/stretches/stretches.json`; aba "Alongar" com filtros por área, busca, detalhes, sessões recentes e streak; player com countdown por posição, pausa/anterior/pular; suporte a rotinas personalizadas no repositório.
-15. **P2 — CSV:** exportação de treinos (por série) e alongamentos em Ajustes, separador `;`.
-16. **P2 — Widget:** `widget/ForjaWidgetProvider.kt` (RemoteViews, sem Glance) abre o app com `MainActivity.EXTRA_START_WORKOUT`; `ForjaApp(autoStartWorkout)` inicia o próximo treino após o load.
+## P4 entregue
+
+1. Notificação de descanso com ID único, cronômetro do sistema, auto-fechamento em 30 segundos, substituição e cancelamento corretos.
+2. Navegação inferior com 5 abas; progresso e histórico foram unificados em uma única aba de progresso.
+3. Troca de exercício prioriza mesmo `muscleGroup` e `bodyPart` antes de outras opções.
+4. Migração dos alongamentos para o catálogo real do Bend: 257 alongamentos, 100 rotinas e 1.239 passos. O catálogo novo tem versão 2, usa upsert por versão e remove itens embutidos ausentes, preservando rotinas personalizadas. A mídia foi embarcada no APK e o mapeamento difuso antigo foi removido.
+
+## P5 entregue
+
+1. Seis dias por semana: dia F `Pernas e Core`, `coerceIn(3, 6)` no gerador e chips 3 a 6 no onboarding.
+2. Série extra durante o treino: botão `+ Série` anexa uma série copiando carga e repetições da última.
+3. Cardio: tabela `cardio_sessions` (Room v5), CRUD, edição, exclusão, CSV, backup, tela dedicada, atalho no dashboard e resumo no progresso.
+4. Lembretes semanais: campos no `app_state` (Room v6), agendamento com WorkManager por dia da semana, worker com canal próprio, reagendamento após boot, troca de pacote, mudança de horário e fuso, e UI em Ajustes com dias e horários.
+
+## P6 entregue
+
+1. Treino rápido avulso: seleção de exercícios da biblioteca, sessão com `dayId = -1`, séries padrão/preenchidas e finalização separada sem exigir dia do plano.
+2. Treino manual retroativo: registro com data, título e duração na tela de progresso.
+3. Widget dinâmico: mostra `PRÓXIMO TREINO` com letra e título do próximo dia, ou `CICLO CONCLUÍDO`; é atualizado após treinos e importações.
+4. Rotinas de alongamento personalizadas: criação com título, busca, seleção múltipla e duração, além de exclusão de rotinas personalizadas.
+5. Serviço de primeiro plano para o timer de alongamento (`specialUse`), iniciado e encerrado pela sessão.
+6. Estatísticas unificadas: streak diário combinando treino, cardio e alongamento, minutos totais, minutos da semana, média por treino e gráfico de tempo por dia.
+
+## Instalação e atualização
+
+Instale o APK 1.6.0 por cima da instalação antiga. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`.
+
+Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se quiser preservar dados e depois use **Configurações do Android > Apps > Forja > Armazenamento > Limpar dados**, abrindo o app em seguida. Como alternativa, desinstale e reinstale o APK.
 
 ## Pontos de atenção
 
-- **Renomeação (1.2.0):** o app passou a ser **Forja** com `applicationId` `com.pessoal.forja`. Instalar por cima do antigo não funciona; exporte o backup no app antigo, desinstale, instale o novo e importe.
-- **Migração:** validar em aparelho com banco v1 real. A migração assume o schema v1 do commit inicial. Testar: abrir app antigo, criar treino, atualizar APK, abrir.
-- **Índice único de slug:** o catálogo local pode ter nomes duplicados no banco antigo. A reconciliação evita conflito mantendo o slug `legacy-<id>`, mas o exercício duplicado continua visível na biblioteca.
-- **Mídia:** o download depende dos servidores do BeFit. Se as URLs expirarem, o app continua funcional com ilustrações locais e placeholders.
-- **Notificações:** a permissão `POST_NOTIFICATIONS` é solicitada na primeira abertura (Android 13+). Se negada, o timer ainda funciona, mas sem notificação visível.
-- **Serviço em primeiro plano:** usa `specialUse`; a Play Store exigiria justificativa, mas o app é pessoal.
-- **Backup:** a importação substitui todos os dados; a UI pede confirmação antes.
-- **Alongamentos (Bend):** conteúdo proprietário, apenas uso pessoal local; não redistribuir. A extração de 2026-12-03 recuperou 257 textos PT-BR/EN, 199 ilustrações, 197 vídeos e 100 rotinas reais com ordem e duração por passo. O catálogo candidato está em `tools/bend_data/catalog_v2.json`; a mídia fica em `tools/bend_data/media/` (fora do Git). O app ainda usa o catálogo antigo e as heurísticas de `StretchMedia`; a substituição está planejada em `docs/BEND_MIGRATION.md`. O timer de alongamento roda no ViewModel (para se o processo morrer), diferente do timer de descanso que usa serviço.
-- **Widget:** não mostra o título do próximo treino (texto estático); atualização dinâmica ficaria para iteração futura.
-
-## Próximos passos sugeridos
-
-Ver `docs/ROADMAP.md` e a revisão em `docs/ROADMAP_REVIEW.md`. Prioridade imediata: P4.1 a P4.3; em seguida, a migração dos alongamentos descrita em `docs/BEND_MIGRATION.md`.
+- O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.
+- A mídia dos alongamentos está embarcada; os arquivos fonte permanecem fora do Git em `tools/bend_data/`.
+- Os dois alongamentos sem vídeo público usam a ilustração correspondente.
+- O download opcional da mídia da biblioteca de força continua dependendo das URLs originais.
+- Permissão de notificação é necessária para lembretes e para a notificação de descanso em Android 13+.
+- A importação de backup substitui os dados e pede confirmação na UI.
+- O serviço de primeiro plano usa `specialUse`; aceitável para app pessoal, mas exigiria justificativa em publicação na Play Store.
 
 ## Comandos úteis
 
 ```bash
-./gradlew assembleDebug
+./gradlew compileDebugKotlin
+./gradlew testDebugUnitTest assembleDebug
+./gradlew lintDebug
 ./gradlew clean assembleDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`.
+APK gerado: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Arquivos-chave
 
-- `MainViewModel.kt`: todo o estado de UI e ações.
-- `data/GymRepository.kt`: regras de negócio.
-- `data/ExerciseCatalog.kt`: carga e reconciliação do catálogo.
-- `data/AppDatabase.kt`: schema e migração.
-- `service/RestTimerService.kt`: timer em background.
-- `ui/WorkoutScreen.kt`: registro de séries.
+- `MainViewModel.kt`: estado de UI, treino ativo e rápido, timers, lembretes, cardio, alongamento e estatísticas.
+- `data/GymRepository.kt`: regras de negócio, progresso unificado, sessões manuais/rápidas e lembretes.
+- `data/AppDatabase.kt`: Room v6 e migrações.
+- `data/StretchCatalog.kt`: catálogo de alongamentos com controle de versão.
+- `data/PlanGenerator.kt`: geração de plano com 3 a 6 dias.
+- `reminder/`: agendador, worker e receptor de reagendamento.
+- `service/RestTimerService.kt` e `service/StretchTimerService.kt`: timers em primeiro plano.
+- `widget/ForjaWidgetProvider.kt`: widget dinâmico.
+- `ui/WorkoutScreen.kt`, `ui/QuickWorkoutScreen.kt`, `ui/ProgressScreen.kt`, `ui/CardioScreen.kt`, `ui/StretchHomeScreen.kt`, `ui/SettingsScreen.kt`: telas alteradas nas fases finais.
