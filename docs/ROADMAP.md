@@ -6,6 +6,16 @@ Base: análise do BeFit (app.befit, v1.1.40) via adb + feedback do usuário (P3 
 
 Revisão de 2026-12-03: `docs/ROADMAP_REVIEW.md` (critérios de aceite e riscos). Plano de migração dos alongamentos: `docs/BEND_MIGRATION.md`.
 
+## Hotfix 1.6.1 — planejado, código não iniciado
+
+A validação em aparelho após instalação limpa identificou três bloqueadores:
+
+1. Controles fora da tela em sessões de alongamento com textos longos.
+2. Vídeo preso no primeiro exercício da rotina Acorda por atualização ausente da `PlayerView`.
+3. Perfil editado em Ajustes sem regeneração do plano e fallbacks que podem violar o filtro de equipamentos.
+
+O plano completo, as causas e os critérios de aceite estão em `docs/HOTFIX_1_6_1.md`. A restauração de Treino Rápido após reabrir o app está registrada como dívida técnica no mesmo documento.
+
 ## P4 — Correções rápidas de UX (próxima fase, prioridade alta)
 
 1. **Notificação "Descanso concluído"**: hoje some em ~1,5 s. Manter visível por 30 s com auto-fechamento automático (sem toque manual em "Fechar"); substituída automaticamente ao iniciar o próximo descanso; removida ao sair/concluir o treino. Toque continua abrindo o treino.

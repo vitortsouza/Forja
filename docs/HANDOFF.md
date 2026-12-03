@@ -6,6 +6,18 @@ Versão 1.6.0 (`versionCode = 7`, `versionName = "1.6.0"`) concluída em 2026-12
 
 Banco Room na versão 6, com migrações encadeadas de v1 até v6. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
+## Próxima sessão: hotfix 1.6.1
+
+**Começar por `docs/HOTFIX_1_6_1.md`.** Esse arquivo contém causas confirmadas, arquivos afetados, critérios de aceite, testes e sequência de entrega.
+
+Após limpeza de dados e reinstalação da 1.6.0, o usuário confirmou três defeitos de código:
+
+1. Textos longos empurram os controles da sessão de alongamento para fora da tela.
+2. O vídeo fica preso no primeiro exercício da rotina Acorda porque a `PlayerView` não recebe o novo player quando a URI muda.
+3. A edição do perfil em Ajustes salva sem regenerar o plano; os fallbacks do gerador também podem readmitir equipamentos desmarcados.
+
+Nenhuma correção desse plano foi iniciada. Não limpar dados novamente e não alterar o catálogo Bend para esses defeitos. Há ainda uma dívida registrada para restaurar Treino Rápido após reabrir o app.
+
 ## Verificação executada
 
 - `./gradlew testDebugUnitTest assembleDebug`: BUILD SUCCESSFUL, 40 tasks.
@@ -48,6 +60,8 @@ Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se q
 
 ## Pontos de atenção
 
+- A versão 1.6.0 possui defeitos conhecidos na sessão de alongamento, na troca de vídeos e na regeneração do plano; consulte `docs/HOTFIX_1_6_1.md` antes de alterar código.
+- `GymRepository.activeWorkout()` depende de um dia do plano e não restaura Treino Rápido com `planDayId = 0`.
 - O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.
 - A mídia dos alongamentos está embarcada; os arquivos fonte permanecem fora do Git em `tools/bend_data/`.
 - Os dois alongamentos sem vídeo público usam a ilustração correspondente.

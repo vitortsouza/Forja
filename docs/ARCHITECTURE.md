@@ -112,9 +112,13 @@ Migrações:
 - Rotinas personalizadas usam `stepsJson`; a leitura tem fallback para `stretchIds` e `holdSeconds`.
 - O conteúdo do Bend é para uso pessoal local e não deve ser redistribuído.
 
+Limitações conhecidas na 1.6.0: a sessão não isola os controles do conteúdo longo e `ExerciseVideoPlayer` não atualiza a `PlayerView` quando a URI muda. As correções planejadas estão em `docs/HOTFIX_1_6_1.md`.
+
 ## Geração de plano
 
 `PlanGenerator.build(cycle, exercises, profile)` usa exercícios elegíveis, filtra por equipamento e nível, agrupa por `muscleGroup`, rotaciona por ciclo e monta de 3 a 6 dias conforme `daysPerWeek`. O descanso padrão substitui o valor genérico de 60 segundos quando aplicável.
+
+Na 1.6.0, a edição do perfil passa `regeneratePlan = false` e os fallbacks podem readmitir equipamentos desmarcados. A correção deve preservar os filtros mesmo quando houver poucos exercícios compatíveis; detalhes em `docs/HOTFIX_1_6_1.md`.
 
 ## Regras de conclusão
 

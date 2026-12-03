@@ -62,6 +62,10 @@ Para atualizar uma instalação existente, instale o APK 1.6.0 por cima. As migr
 
 Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
 
+## Defeitos conhecidos na 1.6.0
+
+A instalação limpa confirmou problemas de layout em alongamentos com texto longo, troca de vídeo entre passos e regeneração do plano após editar o perfil. Limpar dados novamente não corrige esses problemas. O hotfix 1.6.1 está planejado em `docs/HOTFIX_1_6_1.md`; nenhuma correção de código desse plano foi iniciada.
+
 ## Estrutura
 
 ```
