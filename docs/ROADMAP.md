@@ -1,4 +1,6 @@
-# Roadmap Forja (pós 1.5.0) — atualizado em 2026-12-02 após feedback
+# Roadmap Forja (pós 1.5.0) — concluído em 2026-12-03
+
+> **Status:** P4, P5 e P6 implementados na versão 1.6.0. A validação final consiste em compilação, testes disponíveis e geração do APK debug; validação em aparelho permanece registrada no handoff.
 
 Base: análise do BeFit (app.befit, v1.1.40) via adb + feedback do usuário (P3 validado: voltar ao treino OK, toque na imagem OK).
 

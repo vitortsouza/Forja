@@ -2,6 +2,8 @@
 
 Data da extração: 2026-12-03. Base: Bend 7.8.0 (versionCode 215), pacote `com.bowerydigital.bend`, mais páginas públicas de `bend.com`. Uso pessoal local; não redistribuir o conteúdo do Bend.
 
+**Status:** migração concluída na versão 1.6.0. O app usa o catálogo versionado, os passos reais e a mídia embarcada descritos neste documento. As seções sobre o modelo antigo registram o estado anterior à migração.
+
 ## Resultado da extração
 
 Arquivos de trabalho em `tools/bend_data/`:

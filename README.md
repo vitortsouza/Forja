@@ -6,20 +6,23 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 
 - Biblioteca com 295 exercícios (PT-BR), busca por nome, músculo ou equipamento, filtros por grupo e favoritos.
 - Detalhe do exercício com instruções passo a passo, dicas, músculos trabalhados, exercícios similares e vídeo local.
-- Plano automático de 6 semanas com divisão por grupo muscular e progressão de ciclo.
+- Plano automático de 6 semanas com divisão por grupo muscular, progressão de ciclo e opção de 3 a 6 dias por semana.
 - Onboarding com perfil: objetivo, nível, dias por semana, equipamentos, foco e lesões; o plano é gerado com base neles.
 - Editor de plano: alterar séries, reps e descanso, trocar, remover ou adicionar exercícios (da biblioteca ou do detalhe).
 - Evolução por exercício: melhor carga, 1RM estimado (Epley), volume total, gráfico por sessão e séries recentes.
 - Registro por série: carga (kg), repetições ou tempo, tipo de série (normal, aquecimento, drop, falha), RPE e observações.
+- Botão **+ Série** durante o treino, Treino Rápido avulso e registro manual com data retroativa.
 - Pré-preenchimento de carga e repetições com base na última série do mesmo exercício.
 - Timer de descanso configurável (30/60/90/120 s) com serviço em primeiro plano, notificação e alerta sonoro/vibração.
 - Histórico detalhado por sessão, com séries, volume e duração.
-- Progresso com total de treinos, séries, volume semanal e recordes pessoais (PRs).
-- Backup e restauração completos em JSON (importação pede confirmação).
-- Exportação do histórico em CSV (treinos por série + alongamentos).
-- Alongamento: 257 exercícios e 100 rotinas em PT-BR, filtros por área, busca, player com countdown por posição, sessões recentes e sequência de dias. A substituição do catálogo antigo pelo catálogo real do Bend está planejada em `docs/BEND_MIGRATION.md`.
-- Widget de tela inicial para iniciar o próximo treino.
-- Download único de imagens e vídeos para uso offline.
+- Progresso com total de treinos, séries, volume semanal, PRs, sequência diária unificada, tempo total, tempo semanal, média por treino e gráfico por dia.
+- Cardio separado com data, duração, distância, inclinação, calorias, edição, exclusão e agregação no progresso.
+- Lembretes semanais por dia e horário, com reagendamento após reinício ou mudança de horário/fuso.
+- Backup e restauração em JSON (importação pede confirmação).
+- Exportação do histórico em CSV (treinos por série, cardio e alongamentos).
+- Alongamento: 257 exercícios e 100 rotinas reais do Bend em PT-BR, 1.239 passos com durações individuais, mídia própria, rotinas personalizadas e serviço de primeiro plano.
+- Widget dinâmico com o título do próximo treino e atalho para iniciá-lo.
+- Mídia dos alongamentos embarcada no APK; download opcional da mídia da biblioteca de força para uso offline.
 
 ## Requisitos
 
@@ -41,27 +44,35 @@ O catálogo fica em `app/src/main/assets/exercises/exercises.json`. Ele combina 
 
 As imagens e vídeos da biblioteca de força são remotos. Em **Ajustes > Biblioteca offline**, o app baixa tudo uma vez para `filesDir/exercise_media`. O download usa WorkManager, exige rede e pode ser cancelado. Depois disso, a biblioteca funciona sem internet.
 
-Os alongamentos têm extração própria em `tools/bend_data/`: catálogo candidato, textos PT-BR/EN, 199 ilustrações e 197 vídeos do Bend. A mídia não é versionada no Git e o app ainda usa o catálogo antigo até a migração descrita em `docs/BEND_MIGRATION.md`.
+Os alongamentos usam `app/src/main/assets/stretches/stretches.json` (catálogo versão 2) e mídia local em `app/src/main/assets/stretches/media/`: 199 ilustrações e 197 vídeos recompressos, aproximadamente 31 MB. Os dois exercícios sem vídeo público usam a ilustração. A mídia não é versionada no Git; os arquivos de origem e os scripts ficam em `tools/bend_data/`. A migração e seus critérios estão documentados em `docs/BEND_MIGRATION.md`.
 
 Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 
 ## Backup
 
-**Ajustes > Backup > Exportar** grava um JSON com exercícios, plano, sessões, séries, favoritos e configurações. **Importar** substitui os dados atuais.
+**Ajustes > Backup > Exportar** grava um JSON com exercícios, plano, sessões, séries, favoritos, perfil, cardio e configurações. **Importar** substitui os dados atuais.
 
 ## Aviso
 
 O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso pessoal local. Não redistribua esses arquivos.
 
+## Instalação/atualização
+
+Para atualizar uma instalação existente, instale o APK 1.6.0 por cima. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`.
+
+Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
+
 ## Estrutura
 
 ```
 app/src/main/java/com/pessoal/forja/
-  MainActivity.kt          entrada e permissão de notificação
-  MainViewModel.kt         estado de UI, treino ativo, timer
-  data/                    Room, catálogo, repositório, backup, gerador de plano
+  MainActivity.kt          entrada, permissão de notificação e atalho do widget
+  MainViewModel.kt         estado de UI, treino ativo, timers e lembretes
+  data/                    Room, catálogos, repositório, backup, gerador de plano
   media/                   download offline e resolução de mídia
-  service/                 serviço do timer de descanso
+  reminder/                agendamento, worker e reagendamento de lembretes
+  service/                 timer de descanso e timer de alongamento
+  widget/                  widget dinâmico
   ui/                      telas Compose
 docs/                      arquitetura e handoff
 ```
