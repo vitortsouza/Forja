@@ -156,6 +156,10 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         put("unit", item.unit)
         put("onboardingDone", item.onboardingDone)
         put("daysPerWeek", item.daysPerWeek)
+        put("remindersEnabled", item.remindersEnabled)
+        put("reminderHour", item.reminderHour)
+        put("reminderMinute", item.reminderMinute)
+        put("reminderDaysCsv", item.reminderDaysCsv)
     }
 
     private fun sessionsJson(items: List<WorkoutSessionEntity>): JSONArray {
@@ -324,7 +328,11 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         defaultRestSeconds = item.optInt("defaultRestSeconds", 60),
         unit = item.optString("unit", "kg"),
         onboardingDone = item.optBoolean("onboardingDone"),
-        daysPerWeek = item.optInt("daysPerWeek", 5)
+        daysPerWeek = item.optInt("daysPerWeek", 5),
+        remindersEnabled = item.optBoolean("remindersEnabled", false),
+        reminderHour = item.optInt("reminderHour", 18),
+        reminderMinute = item.optInt("reminderMinute", 0),
+        reminderDaysCsv = item.optString("reminderDaysCsv", "1,2,3,4,5")
     )
 
     private fun parseSessions(array: JSONArray?): List<WorkoutSessionEntity> {

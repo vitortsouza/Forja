@@ -226,7 +226,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.saveCardio(item)
             val cardio = repository.loadCardio()
-            _uiState.update { it.copy(cardio = cardio, message = "Cardio registrado.") }
+            val progress = repository.loadProgress()
+            _uiState.update {
+                it.copy(cardio = cardio, progress = progress, message = "Cardio registrado.")
+            }
         }
     }
 
@@ -234,7 +237,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.deleteCardio(id)
             val cardio = repository.loadCardio()
-            _uiState.update { it.copy(cardio = cardio) }
+            val progress = repository.loadProgress()
+            _uiState.update { it.copy(cardio = cardio, progress = progress) }
         }
     }
 
@@ -774,6 +778,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         message = "Backup importado ($count séries)."
                     )
                 }
+                ReminderScheduler.apply(getApplication(), settings)
+                ForjaWidgetProvider.refresh(getApplication())
             } catch (error: Throwable) {
                 _uiState.update { it.copy(message = "Falha ao importar: ${error.message}") }
             }
@@ -871,11 +877,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repository.finishStretchSession(session.sessionId, completed ?: session.completedCount)
             val sessions = repository.stretchSessions()
             val streak = repository.stretchStreak()
+            val progress = repository.loadProgress()
             _uiState.update {
                 it.copy(
                     stretchSession = null,
                     stretchSessions = sessions,
                     stretchStreak = streak,
+                    progress = progress,
                     message = "Alongamento salvo."
                 )
             }

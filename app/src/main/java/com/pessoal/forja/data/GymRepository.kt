@@ -60,6 +60,11 @@ data class ActiveWorkoutData(
     val sets: List<SetRecordEntity>
 )
 
+data class DayTimeRow(
+    val day: String,
+    val minutes: Int
+)
+
 data class ProgressData(
     val totalWorkouts: Int,
     val totalSets: Int,
@@ -68,7 +73,9 @@ data class ProgressData(
     val volumeWeeks: List<VolumeWeekRow>,
     val dailyStreak: Int = 0,
     val totalMinutes: Int = 0,
-    val weekMinutes: Int = 0
+    val weekMinutes: Int = 0,
+    val averageWorkoutMinutes: Int = 0,
+    val dayTimes: List<DayTimeRow> = emptyList()
 )
 
 data class SessionDetail(
@@ -364,29 +371,43 @@ class GymRepository(context: Context) {
         val workouts = sessionDao.getAll().filter {
             it.status == "completed" && it.completedAt > 0
         }
-        val cardio = cardioDao.getAll()
-        val stretchDays = stretchDao.completedTimestamps()
-        val timestamps = workouts.map { it.completedAt } +
-            cardio.map { it.performedAt } +
-            stretchDays
+        val cardio = cardioDao.getAll().filter { it.performedAt > 0 }
+        val stretches = stretchDao.getSessions().filter {
+            it.status == "completed" && it.completedAt > 0
+        }
+        val timedActivities = workouts.map { it.completedAt to it.durationSeconds } +
+            cardio.map { it.performedAt to it.durationSeconds } +
+            stretches.map {
+                it.completedAt to ((it.completedAt - it.startedAt) / 1000L)
+                    .toInt()
+                    .coerceAtLeast(0)
+            }
         val weekStart = currentWeekStart()
-        val workoutMinutes = workouts.sumOf { it.durationSeconds } / 60
-        val cardioMinutes = cardio.sumOf { it.durationSeconds } / 60
-        val weekWorkoutMinutes = workouts
-            .filter { it.completedAt >= weekStart }
-            .sumOf { it.durationSeconds } / 60
-        val weekCardioMinutes = cardio
-            .filter { it.performedAt >= weekStart }
-            .sumOf { it.durationSeconds } / 60
+        val dayTimes = timedActivities
+            .groupBy { dayKey(it.first) }
+            .map { (day, activities) ->
+                DayTimeRow(day = day, minutes = activities.sumOf { it.second } / 60)
+            }
+            .sortedByDescending { it.day }
+            .take(7)
+            .sortedBy { it.day }
         return ProgressData(
             totalWorkouts = sessionDao.completedCount(),
             totalSets = sessionDao.totalSets(),
             totalVolume = sessionDao.totalVolume(),
             records = sessionDao.personalRecords(),
             volumeWeeks = sessionDao.volumeByWeek(),
-            dailyStreak = streakFrom(timestamps),
-            totalMinutes = workoutMinutes + cardioMinutes,
-            weekMinutes = weekWorkoutMinutes + weekCardioMinutes
+            dailyStreak = streakFrom(timedActivities.map { it.first }),
+            totalMinutes = timedActivities.sumOf { it.second } / 60,
+            weekMinutes = timedActivities
+                .filter { it.first >= weekStart }
+                .sumOf { it.second } / 60,
+            averageWorkoutMinutes = if (workouts.isEmpty()) {
+                0
+            } else {
+                workouts.sumOf { it.durationSeconds } / workouts.size / 60
+            },
+            dayTimes = dayTimes
         )
     }
 
@@ -664,7 +685,16 @@ class GymRepository(context: Context) {
                 areaKey = "custom",
                 holdSeconds = holdSeconds.coerceIn(5, 300),
                 stretchIds = stretchIds.joinToString(","),
-                isCustom = true
+                isCustom = true,
+                stepsJson = org.json.JSONArray().apply {
+                    stretchIds.forEach { stretchId ->
+                        put(
+                            org.json.JSONObject()
+                                .put("stretchId", stretchId)
+                                .put("seconds", holdSeconds.coerceIn(5, 300))
+                        )
+                    }
+                }.toString()
             )
         )
     }

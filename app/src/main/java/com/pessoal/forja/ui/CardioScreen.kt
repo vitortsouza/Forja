@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -55,6 +56,7 @@ fun CardioScreen(
     onBack: () -> Unit
 ) {
     var showForm by rememberSaveable { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<CardioSessionEntity?>(null) }
     val totalMinutes = sessions.sumOf { it.durationSeconds } / 60
     val totalKm = sessions.sumOf { it.distanceMeters } / 1000.0
 
@@ -80,7 +82,10 @@ fun CardioScreen(
                         fontWeight = FontWeight.ExtraBold
                     )
                 }
-                IconButton(onClick = { showForm = true }) {
+                IconButton(onClick = {
+                    editing = null
+                    showForm = true
+                }) {
                     Icon(Icons.Filled.Add, contentDescription = "Adicionar cardio")
                 }
             }
@@ -154,6 +159,13 @@ fun CardioScreen(
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
+                    IconButton(onClick = { editing = item }) {
+                        Icon(
+                            Icons.Filled.Edit,
+                            contentDescription = "Editar cardio",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     IconButton(onClick = { onDelete(item.id) }) {
                         Icon(
                             Icons.Filled.Delete,
@@ -166,12 +178,18 @@ fun CardioScreen(
         }
     }
 
-    if (showForm) {
+    val editingSession = editing
+    if (showForm || editingSession != null) {
         CardioFormDialog(
-            onDismiss = { showForm = false },
+            initial = editingSession,
+            onDismiss = {
+                showForm = false
+                editing = null
+            },
             onSave = {
                 onSave(it)
                 showForm = false
+                editing = null
             }
         )
     }
@@ -196,22 +214,41 @@ private fun CardioStat(value: String, label: String) {
 
 @Composable
 private fun CardioFormDialog(
+    initial: CardioSessionEntity? = null,
     onDismiss: () -> Unit,
     onSave: (CardioSessionEntity) -> Unit
 ) {
     val context = LocalContext.current
-    var activity by rememberSaveable { mutableStateOf("Corrida") }
-    var durationText by rememberSaveable { mutableStateOf("30") }
-    var distanceText by rememberSaveable { mutableStateOf("") }
-    var inclineText by rememberSaveable { mutableStateOf("") }
-    var caloriesText by rememberSaveable { mutableStateOf("") }
-    var notes by rememberSaveable { mutableStateOf("") }
-    var performedAt by rememberSaveable { mutableStateOf(System.currentTimeMillis()) }
+    var activity by rememberSaveable(initial?.id) { mutableStateOf(initial?.activity ?: "Corrida") }
+    var durationText by rememberSaveable(initial?.id) {
+        mutableStateOf(initial?.let { (it.durationSeconds / 60).toString() } ?: "30")
+    }
+    var distanceText by rememberSaveable(initial?.id) {
+        mutableStateOf(
+            initial?.distanceMeters?.takeIf { it > 0 }?.let {
+                String.format(Locale.US, "%.3f", it / 1000.0).trimEnd('0').trimEnd('.')
+            }.orEmpty()
+        )
+    }
+    var inclineText by rememberSaveable(initial?.id) {
+        mutableStateOf(
+            initial?.inclinePercent?.takeIf { it > 0.0 }?.let {
+                String.format(Locale.US, "%.1f", it).trimEnd('0').trimEnd('.')
+            }.orEmpty()
+        )
+    }
+    var caloriesText by rememberSaveable(initial?.id) {
+        mutableStateOf(initial?.calories?.takeIf { it > 0 }?.toString().orEmpty())
+    }
+    var notes by rememberSaveable(initial?.id) { mutableStateOf(initial?.notes.orEmpty()) }
+    var performedAt by rememberSaveable(initial?.id) {
+        mutableStateOf(initial?.performedAt ?: System.currentTimeMillis())
+    }
     val calendar = remember { Calendar.getInstance() }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Novo cardio") },
+        title = { Text(if (initial == null) "Novo cardio" else "Editar cardio") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -287,6 +324,7 @@ private fun CardioFormDialog(
                 onClick = {
                     onSave(
                         CardioSessionEntity(
+                            id = initial?.id ?: 0,
                             activity = activity.ifBlank { "Cardio" },
                             performedAt = performedAt,
                             durationSeconds = (minutes * 60).toInt().coerceAtLeast(60),

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.pessoal.forja.MainActivity
@@ -24,7 +25,12 @@ class ReminderWorker(
             .mapNotNull { it.trim().toIntOrNull() }
             .contains(day)
         if (settings.remindersEnabled && enabled) {
-            showNotification()
+            val hasPendingWorkout = runCatching {
+                val repository = com.pessoal.forja.data.GymRepository(applicationContext)
+                val dashboard = repository.loadDashboard()
+                dashboard.days.any { it.dayIndex !in dashboard.completedDays }
+            }.getOrDefault(true)
+            if (hasPendingWorkout) showNotification()
         }
         if (settings.remindersEnabled) {
             ReminderScheduler.scheduleNext(
@@ -50,8 +56,10 @@ class ReminderWorker(
                 }
             )
         }
+        if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(MainActivity.EXTRA_START_WORKOUT, true)
         }
         val pending = PendingIntent.getActivity(
             applicationContext,
