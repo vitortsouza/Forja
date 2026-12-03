@@ -320,6 +320,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                             onToggleSet = vm::toggleSet,
                             onUpdateSet = vm::updateSetInput,
                             onSetType = vm::setSetType,
+                            onAddSet = vm::addSet,
                             onSkipRest = vm::skipRest,
                             onDismissRest = vm::dismissRest,
                             onFinish = vm::finishWorkout,

@@ -337,6 +337,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun addSet(planExerciseId: Long) {
+        updateWorkout { workout ->
+            workout.copy(
+                exercises = workout.exercises.map { exercise ->
+                    if (exercise.planExerciseId != planExerciseId) exercise
+                    else {
+                        val last = exercise.setsData.lastOrNull()
+                        val number = (exercise.setsData.maxOfOrNull { it.number } ?: 0) + 1
+                        exercise.copy(
+                            sets = exercise.sets + 1,
+                            setsData = exercise.setsData + SetEntry(
+                                number = number,
+                                weight = last?.weight.orEmpty(),
+                                reps = last?.reps.orEmpty()
+                            )
+                        )
+                    }
+                }
+            )
+        }
+    }
+
     fun toggleSet(planExerciseId: Long, setNumber: Int) {
         val workout = _uiState.value.workout ?: return
         val exercise = workout.exercises.firstOrNull { it.planExerciseId == planExerciseId } ?: return

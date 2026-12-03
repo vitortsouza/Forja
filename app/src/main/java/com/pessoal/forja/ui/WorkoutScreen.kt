@@ -70,6 +70,7 @@ fun WorkoutScreen(
     onToggleSet: (Long, Int) -> Unit,
     onUpdateSet: (Long, Int, String, String) -> Unit,
     onSetType: (Long, Int, String) -> Unit,
+    onAddSet: (Long) -> Unit,
     onSkipRest: () -> Unit,
     onDismissRest: () -> Unit,
     onFinish: () -> Unit,
@@ -174,7 +175,8 @@ fun WorkoutScreen(
                         libraryExercise = ui.library.firstOrNull { it.id == exercise.exerciseId },
                         onToggleSet = onToggleSet,
                         onUpdateSet = onUpdateSet,
-                        onSetType = onSetType
+                        onSetType = onSetType,
+                        onAddSet = onAddSet
                     )
                 }
 
@@ -311,7 +313,8 @@ private fun ExerciseCard(
     libraryExercise: ExerciseEntity?,
     onToggleSet: (Long, Int) -> Unit,
     onUpdateSet: (Long, Int, String, String) -> Unit,
-    onSetType: (Long, Int, String) -> Unit
+    onSetType: (Long, Int, String) -> Unit,
+    onAddSet: (Long) -> Unit
 ) {
     val complete = exercise.isComplete
     Surface(
@@ -391,6 +394,15 @@ private fun ExerciseCard(
                     onUpdateSet = onUpdateSet,
                     onSetType = onSetType
                 )
+            }
+            OutlinedButton(
+                onClick = { onAddSet(exercise.planExerciseId) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("+ Série")
             }
             if (exercise.isCardio) {
                 Text(
