@@ -17,7 +17,7 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 - Progresso com total de treinos, séries, volume semanal e recordes pessoais (PRs).
 - Backup e restauração completos em JSON (importação pede confirmação).
 - Exportação do histórico em CSV (treinos por série + alongamentos).
-- Alongamento: 257 exercícios e 100 rotinas em PT-BR, filtros por área, busca, player com countdown por posição, sessões recentes e sequência de dias.
+- Alongamento: 257 exercícios e 100 rotinas em PT-BR, filtros por área, busca, player com countdown por posição, sessões recentes e sequência de dias. A substituição do catálogo antigo pelo catálogo real do Bend está planejada em `docs/BEND_MIGRATION.md`.
 - Widget de tela inicial para iniciar o próximo treino.
 - Download único de imagens e vídeos para uso offline.
 
@@ -39,7 +39,9 @@ APK gerado em `app/build/outputs/apk/debug/app-debug.apk`.
 
 O catálogo fica em `app/src/main/assets/exercises/exercises.json`. Ele combina os 57 exercícios locais originais (elegíveis ao gerador de plano) com metadados do BeFit (248 exercícios), mantendo o gerador de plano atual.
 
-As imagens e vídeos são remotos. Em **Ajustes > Biblioteca offline**, o app baixa tudo uma vez para `filesDir/exercise_media`. O download usa WorkManager, exige rede e pode ser cancelado. Depois disso, a biblioteca funciona sem internet.
+As imagens e vídeos da biblioteca de força são remotos. Em **Ajustes > Biblioteca offline**, o app baixa tudo uma vez para `filesDir/exercise_media`. O download usa WorkManager, exige rede e pode ser cancelado. Depois disso, a biblioteca funciona sem internet.
+
+Os alongamentos têm extração própria em `tools/bend_data/`: catálogo candidato, textos PT-BR/EN, 199 ilustrações e 197 vídeos do Bend. A mídia não é versionada no Git e o app ainda usa o catálogo antigo até a migração descrita em `docs/BEND_MIGRATION.md`.
 
 Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 

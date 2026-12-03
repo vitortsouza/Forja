@@ -2,20 +2,24 @@
 
 Base: análise do BeFit (app.befit, v1.1.40) via adb + feedback do usuário (P3 validado: voltar ao treino OK, toque na imagem OK).
 
+Revisão de 2026-12-03: `docs/ROADMAP_REVIEW.md` (critérios de aceite e riscos). Plano de migração dos alongamentos: `docs/BEND_MIGRATION.md`.
+
 ## P4 — Correções rápidas de UX (próxima fase, prioridade alta)
 
 1. **Notificação "Descanso concluído"**: hoje some em ~1,5 s. Manter visível por 30 s com auto-fechamento automático (sem toque manual em "Fechar"); substituída automaticamente ao iniciar o próximo descanso; removida ao sair/concluir o treino. Toque continua abrindo o treino.
 2. **Menu inferior com 5 abas e sem quebra de linha**: mesclar Progresso + Histórico em uma única aba "Progresso" (progresso em cima, histórico rolando abaixo na mesma janela). Remove a aba "Histórico" e resolve "Progresso" quebrando linha (6 abas não cabem). `alwaysShowLabel` + texto menor como garantia.
 3. **Trocar exercício ordena por grupo muscular**: no diálogo de troca do editor de plano, listar primeiro exercícios do mesmo `muscleGroup`/`bodyPart` do exercício atual; demais depois.
-4. **Alongamentos — cobertura e variety de mídia**:
-   - Regras do `StretchMedia` mais específicas e ordenadas (ex.: "plank leg raise" não pode cair em "Prancha Frontal" genérica); cada alongamento deve mapear para exercício distinto quando possível.
-   - Para os sem equivalente no catálogo (ex.: rotina "Acorda"/Wake Up), baixar imagens/GIFs livres (Wikimedia Commons, CC0/CC-BY) para `assets/stretches/` e referenciar em `stretches.json` (novo campo `imageAsset`). Uso pessoal; nada do Bend redistribuído.
+4. **Alongamentos — substituir heurísticas pelo catálogo real do Bend**:
+   - Extração concluída: 257 textos PT-BR, 199 ilustrações, 197 vídeos e 100 rotinas reais com duração por passo.
+   - Remover `StretchMedia` e o mapeamento fuzzy; usar `bendId`, `imageAsset` e `videoAsset` por alongamento.
+   - Migrar Room v3 → v4, versionar o catálogo e atualizar instalações existentes.
+   - Detalhes, riscos e critérios de aceite em `docs/BEND_MIGRATION.md`. Uso pessoal; não redistribuir o conteúdo do Bend.
 
 ## P5 — Funcionalidades novas
 
 1. **6 dias/semana**: opção 6 no onboarding; dia F no `PlanGenerator` (variação de Pernas + Core); `coerceIn(3, 6)`; agendamento semanal.
 2. **Série extra no treino**: botão "+ Série" por exercício na `WorkoutScreen` com tipo (normal, aquecimento, dropset, falha); insere `set_record` na hora.
-3. **Registrar cardio separado** (modelo BeFit): tabela `cardio_sessions` (atividade, data, duração, distância km, inclinação %, calorias); atalho na Home; entra no progresso e no CSV. Migração Room v3 → v4.
+3. **Registrar cardio separado** (modelo BeFit): tabela `cardio_sessions` (atividade, data, duração, distância km, inclinação %, calorias); atalho na Home; entra no progresso e no CSV. Migração Room sequencial: v4 → v5 se P4.4 já tiver sido aplicado; caso contrário, usar a versão head vigente.
 4. **Lembretes de treino por dia da semana** em Ajustes (WorkManager/AlarmManager).
 
 ## P6 — Polimento

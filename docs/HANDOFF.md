@@ -10,7 +10,7 @@ P0, P1, P2 e P3 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.
 2. Retomada de treino: `GymRepository.activeWorkout()` + `MainViewModel.buildRestoredWorkout`; `closeStaleSessions` só fecha sessões com mais de 24 h; `ForjaApp` auto-navega HOME → WORKOUT quando há sessão restaurada.
 3. Mídia: `ExerciseMedia.imageModel` = arquivo baixado → URL; `ExerciseThumbFor` clicável abre `ExerciseMediaDialog` (vídeo em loop + instruções); `ExerciseImages.kt` e `drawable-nodpi/ex_*.png` removidos.
 4. 39 exercícios locais receberam mídia de equivalentes BeFit (`mediaAliasOf` no JSON); reconciliação do catálogo preenche mídia ausente em bancos já existentes. Rodar download de mídia de novo em Ajustes para baixar os novos arquivos.
-5. Alongamento: `StretchMedia.match` (regras EN → exercício do catálogo), demo na biblioteca e na sessão; bip por posição no ViewModel.
+5. Alongamento: `StretchMedia.match` (regras EN → exercício do catálogo), demo na biblioteca e na sessão; bip por posição no ViewModel. Este mapeamento será removido na migração para o catálogo real do Bend (`docs/BEND_MIGRATION.md`).
 
 ## O que foi entregue
 
@@ -39,12 +39,12 @@ P0, P1, P2 e P3 concluídos e compilando (`./gradlew assembleDebug`). Versão 1.
 - **Notificações:** a permissão `POST_NOTIFICATIONS` é solicitada na primeira abertura (Android 13+). Se negada, o timer ainda funciona, mas sem notificação visível.
 - **Serviço em primeiro plano:** usa `specialUse`; a Play Store exigiria justificativa, mas o app é pessoal.
 - **Backup:** a importação substitui todos os dados; a UI pede confirmação antes.
-- **Alongamentos (Bend):** conteúdo proprietário extraído das strings do APK apenas para uso pessoal local. A composição das rotinas (quais exercícios entram em cada) e a área de cada exercício são **heurísticas por nome** (`tools/generate_stretches.py`), pois o Bend guarda esses metadados no Firestore e os assets de mídia são criptografados. Não redistribuir. O timer de alongamento roda no ViewModel (para se o processo morrer), diferente do timer de descanso que usa serviço.
+- **Alongamentos (Bend):** conteúdo proprietário, apenas uso pessoal local; não redistribuir. A extração de 2026-12-03 recuperou 257 textos PT-BR/EN, 199 ilustrações, 197 vídeos e 100 rotinas reais com ordem e duração por passo. O catálogo candidato está em `tools/bend_data/catalog_v2.json`; a mídia fica em `tools/bend_data/media/` (fora do Git). O app ainda usa o catálogo antigo e as heurísticas de `StretchMedia`; a substituição está planejada em `docs/BEND_MIGRATION.md`. O timer de alongamento roda no ViewModel (para se o processo morrer), diferente do timer de descanso que usa serviço.
 - **Widget:** não mostra o título do próximo treino (texto estático); atualização dinâmica ficaria para iteração futura.
 
 ## Próximos passos sugeridos
 
-Ver `docs/ROADMAP.md` (P3 correções/mídia, P4 funcionalidades, P5 polimento), definido em 2026-12-02 após análise do BeFit e feedback do usuário.
+Ver `docs/ROADMAP.md` e a revisão em `docs/ROADMAP_REVIEW.md`. Prioridade imediata: P4.1 a P4.3; em seguida, a migração dos alongamentos descrita em `docs/BEND_MIGRATION.md`.
 
 ## Comandos úteis
 

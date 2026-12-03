@@ -1,0 +1,8195 @@
+{
+ "routines": [
+  {
+   "slug": "wake-up",
+   "title": "Wake Up",
+   "url": "https://bend.com/routines/wake-up",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "posture-reset",
+   "title": "Posture Reset",
+   "url": "https://bend.com/routines/posture-reset",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00008a",
+     "name": "Chair Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00005",
+     "name": "Chair Overhead Reach",
+     "duration": 30
+    },
+    {
+     "id": "00006",
+     "name": "Chair Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00007",
+     "name": "Chair Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00009a",
+     "name": "Neck Tilt",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00011",
+     "name": "Chair Neck Side Tilts",
+     "duration": 30
+    },
+    {
+     "id": "00012",
+     "name": "Chair Diver",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "full-body",
+   "title": "Full Body",
+   "url": "https://bend.com/routines/full-body",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00024",
+     "name": "Lying Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "sleep",
+   "title": "Sleep",
+   "url": "https://bend.com/routines/sleep",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 60
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00020",
+     "name": "Le\ngs Up the Wall",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "expert",
+   "title": "Expert",
+   "url": "https://bend.com/routines/expert",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00076",
+     "name": "Saddle Pose",
+     "duration": 30
+    },
+    {
+     "id": "00071",
+     "name": "Kneeling Toe Extension",
+     "duration": 30
+    },
+    {
+     "id": "00072",
+     "name": "Kneeling Wrist Extension",
+     "duration": 30
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00075",
+     "name": "Puppy Pose",
+     "duration": 30
+    },
+    {
+     "id": "00074",
+     "name": "Twisted Sphinx",
+     "duration": 60
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00024",
+     "name": "Lying Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00070",
+     "name": "Double Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00030",
+     "name": "Shoulder Stand",
+     "duration": 30
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    },
+    {
+     "id": "00020",
+     "name": "Legs Up the Wall",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "lengthen",
+   "title": "Lengthen",
+   "url": "https://bend.com/routines/lengthen",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "post-run-2",
+   "title": "Post-Run 2",
+   "url": "https://bend.com/routines/post-run-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00022",
+     "name": "Leaning Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00024",
+     "name": "Lying Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "detox",
+   "title": "Detox",
+   "url": "https://bend.com/routines/detox",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 60
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 60
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00029",
+     "name": "Locust Pose",
+     "duration": 30
+    },
+    {
+     "id": "00030",
+     "name": "Shoulder Stand",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "desk-stretch",
+   "title": "Desk Stretch",
+   "url": "https://bend.com/routines/desk-stretch",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00032",
+     "name": "Chair Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00033",
+     "name": "Chair Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00034",
+     "name": "Chair Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00035",
+     "name": "Chair Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00037",
+     "name": "Chair Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00039",
+     "name": "Chair Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00041",
+     "name": "Chair Wrist Extension",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "quick-stretch",
+   "title": "Quick Stretch",
+   "url": "https://bend.com/routines/quick-stretch",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips",
+   "title": "Hips",
+   "url": "https://bend.com/routines/hips",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 120
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 120
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 120
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 60
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00070",
+     "name": "Double Pigeon",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "hamstrings",
+   "title": "Hamstrings",
+   "url": "https://bend.com/routines/hamstrings",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 120
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00065",
+     "name": "Lying Hamstring Stretch (Strap)",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "lower-back",
+   "title": "Lower Back",
+   "url": "https://bend.com/routines/lower-back",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 120
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 120
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 60
+    },
+    {
+     "id": "00020",
+     "name": "Legs Up the Wall",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "shoulders",
+   "title": "Shoulders",
+   "url": "https://bend.com/routines/shoulders",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 60
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 60
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 60
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 60
+    },
+    {
+     "id": "00054",
+     "name": "Lying Shoulder Cross",
+     "duration": 120
+    },
+    {
+     "id": "00055",
+     "name": "Lying Shoulder Opener",
+     "duration": 120
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "splits",
+   "title": "Splits",
+   "url": "https://bend.com/routines/splits",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 120
+    },
+    {
+     "id": "00065",
+     "name": "Lying Hamstring Stretch (Strap)",
+     "duration": 120
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 120
+    },
+    {
+     "id": "00067",
+     "name": "Front Split",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "warm-up",
+   "title": "Warm Up",
+   "url": "https://bend.com/routines/warm-up",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00043b",
+     "name": "Jumping Jacks",
+     "duration": 30
+    },
+    {
+     "id": "00044b",
+     "name": "Air Squats",
+     "duration": 30
+    },
+    {
+     "id": "00047a",
+     "name": "Side Lunges",
+     "duration": 30
+    },
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00058a",
+     "name": "Trunk Twists",
+     "duration": 30
+    },
+    {
+     "id": "00046a",
+     "name": "Toe Touch Twist",
+     "duration": 30
+    },
+    {
+     "id": "00048a",
+     "name": "Knee Hugs",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "twists-wrists",
+   "title": "Twists &amp; Wrists",
+   "url": "https://bend.com/routines/twists-wrists",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 60
+    },
+    {
+     "id": "00074",
+     "name": "Twisted Sphinx",
+     "duration": 120
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00071",
+     "name": "Kneeling Toe Extension",
+     "duration": 60
+    },
+    {
+     "id": "00072",
+     "name": "Kneeling Wrist Extension",
+     "duration": 60
+    },
+    {
+     "id": "00073",
+     "name": "Kneeling Wrist Flexion",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "cool-down",
+   "title": "Cool Down",
+   "url": "https://bend.com/routines/cool-down",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lyin\ng Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "standing-desk",
+   "title": "Standing Desk",
+   "url": "https://bend.com/routines/standing-desk",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00022",
+     "name": "Leaning Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "deep-relax",
+   "title": "Deep Relax",
+   "url": "https://bend.com/routines/deep-relax",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 120
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 120
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 120
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 120
+    },
+    {
+     "id": "00020",
+     "name": "Legs Up the Wall",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "long-hips-1",
+   "title": "Long Hips 1",
+   "url": "https://bend.com/routines/long-hips-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 120
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 240
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 120
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "long-hips-2",
+   "title": "Long Hips 2",
+   "url": "https://bend.com/routines/long-hips-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 120
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 120
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 240
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 180
+    }
+   ]
+  },
+  {
+   "slug": "long-hips-3",
+   "title": "Long Hips 3",
+   "url": "https://bend.com/routines/long-hips-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 120
+    },
+    {
+     "id": "00070",
+     "name": "Double Pigeon",
+     "duration": 240
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 240
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 120
+    }
+   ]
+  },
+  {
+   "slug": "planks-1",
+   "title": "Planks 1",
+   "url": "https://bend.com/routines/planks-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "planks-2",
+   "title": "Planks 2",
+   "url": "https://bend.com/routines/planks-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00082",
+     "name": "Hand Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00083",
+     "name": "Hand Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00086",
+     "name": "Elbow Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "planks-3",
+   "title": "Planks 3",
+   "url": "https://bend.com/routines/planks-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00082",
+     "name": "Hand Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00083",
+     "name": "Hand Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00084",
+     "name": "Hand Side Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00086",
+     "name": "Elbow Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00088",
+     "name": "Elbow Side Plank Leg Lift",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "planks-4",
+   "title": "Planks 4",
+   "url": "https://bend.com/routines/planks-4",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00082",
+     "name": "Hand Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00089",
+     "name": "Single Arm Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00092",
+     "name": "Bird Dog Plank",
+     "duration": 30
+    },
+    {
+     "id": "00083",
+     "name": "Hand Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00084",
+     "name": "Hand Side Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00086",
+     "name": "Elbow Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00088",
+     "name": "Elbow Side Plank Leg Lift",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "core",
+   "title": "Core",
+   "url": "https://bend.com/routines/core",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00117",
+     "name": "Elbow Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00098",
+     "name": "Reverse Plank",
+     "duration": 30
+    },
+    {
+     "id": "00099",
+     "name": "Reverse Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00104",
+     "name": "Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00079",
+     "name": "Lyin\ng Toe Touch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00115",
+     "name": "Lying Side Leg Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00105",
+     "name": "Superman Hold",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "abs",
+   "title": "Abs",
+   "url": "https://bend.com/routines/abs",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00077",
+     "name": "Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00079",
+     "name": "Lying Toe Touch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00104",
+     "name": "Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00115",
+     "name": "Lying Side Leg Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00080",
+     "name": "V-Sit Hold",
+     "duration": 30
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 30
+    },
+    {
+     "id": "00114",
+     "name": "Hollow Hold",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "squats",
+   "title": "Squats",
+   "url": "https://bend.com/routines/squats",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00100",
+     "name": "Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00108",
+     "name": "Split Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00101",
+     "name": "Narrow Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00109",
+     "name": "Side Lunge Hold",
+     "duration": 60
+    },
+    {
+     "id": "00102",
+     "name": "Sumo Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00110",
+     "name": "Curtsy Lunge Hold",
+     "duration": 60
+    },
+    {
+     "id": "00121",
+     "name": "Wall Sit",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "arms",
+   "title": "Arms",
+   "url": "https://bend.com/routines/arms",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00093",
+     "name": "Push-Up Hold",
+     "duration": 30
+    },
+    {
+     "id": "00098",
+     "name": "Reverse Plank",
+     "duration": 30
+    },
+    {
+     "id": "00089",
+     "name": "Single Arm Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00118",
+     "name": "Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00119",
+     "name": "Bent Arm Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00120",
+     "name": "Dip Hold",
+     "duration": 30
+    },
+    {
+     "id": "00094",
+     "name": "Narrow Push-Up Hold",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "back",
+   "title": "Back",
+   "url": "https://bend.com/routines/back",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 60
+    },
+    {
+     "id": "00105",
+     "name": "Superman Hold",
+     "duration": 30
+    },
+    {
+     "id": "00106",
+     "name": "Aquaman Hold",
+     "duration": 60
+    },
+    {
+     "id": "00107",
+     "name": "Airplane Hold",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "full-body-2",
+   "title": "Full Body",
+   "url": "https://bend.com/routines/full-body-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00077",
+     "name": "Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00079",
+     "name": "Lying Toe Touch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00114",
+     "name": "Hollow Hold",
+     "duration": 30
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00097",
+     "name": "Hip Bridge Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00115",
+     "name": "Lying Side Leg Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00090",
+     "name": "Bear Plank",
+     "duration": 30
+    },
+    {
+     "id": "00093",
+     "name": "Push-Up Hold",
+     "duration": 30
+    },
+    {
+     "id": "00105",
+     "name": "Superman Hold",
+     "duration": 30
+    },
+    {
+     "id": "00107",
+     "name": "Airplane Hold",
+     "duration": 30
+    },
+    {
+     "id": "00083",
+     "name": "Hand Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00118",
+     "name": "Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00120",
+     "name": "Dip Hold",
+     "duration": 30
+    },
+    {
+     "id": "00100",
+     "name": "Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00101",
+     "name": "Narrow Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00102",
+     "name": "Sumo Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00108",
+     "name": "Split Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00109",
+     "name": "Side Lunge Hold",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "expert-2",
+   "title": "Expert",
+   "url": "https://bend.com/routines/expert-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00100",
+     "name": "Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00101",
+     "name": "Narrow Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00102",
+     "name": "Sumo Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00108",
+     "name": "Split Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00109",
+     "name": "Side Lunge Hold",
+     "duration": 60
+    },
+    {
+     "id": "00110",
+     "name": "Curtsy Lunge Hold",
+     "duration": 60
+    },
+    {
+     "id": "00103",
+     "name": "Pistol Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00082",
+     "name": "Hand Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00083",
+     "name": "Hand Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00084",
+     "name": "Hand Side Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00086",
+     "name": "Elbow Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00088",
+     "name": "Elbow Side Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00089",
+     "name": "Single Arm Hand Plank",
+     "duration": 30
+    },
+    {
+     "id": "00090",
+     "name": "Bear Plank",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00092",
+     "name": "Bird Dog Plank",
+     "duration": 30
+    },
+    {
+     "id": "00093",
+     "name": "Push-Up Hold",
+     "duration": 30
+    },
+    {
+     "id": "00094",
+     "name": "Narrow Push-Up Hold",
+     "duration": 30
+    },
+    {
+     "id": "00095",
+     "name": "Spiderman Push-Up Hold",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00097",
+     "name": "Hip Bridge Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00098",
+     "name": "Reverse Plank",
+     "duration": 30
+    },
+    {
+     "id": "00099",
+     "name": "Reverse Plank Leg Lift",
+     "duration": 30
+    },
+    {
+     "id": "00077",
+     "name": "Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 60
+    },
+    {
+     "id": "00079",
+     "name": "Lying Toe Touch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00080",
+     "name": "V-Sit Hold",
+     "duration": 30
+    },
+    {
+     "id": "00104",
+     "name": "Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00114",
+     "name": "Hollow Hold",
+     "duration": 30
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 60
+    },
+    {
+     "id": "00105",
+     "name": "Superman Hold",
+     "duration": 30
+    },
+    {
+     "id": "00106",
+     "name": "Aquaman Hold",
+     "duration": 60
+    },
+    {
+     "id": "00107",
+     "name": "Airplane Hold",
+     "duration": 30
+    },
+    {
+     "id": "00118",
+     "name": "Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00119",
+     "name": "Bent Arm Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00123",
+     "name": "Wall Plank",
+     "duration": 30
+    },
+    {
+     "id": "00122",
+     "name": "Wall Pike Hold",
+     "duration": 30
+    },
+    {
+     "id": "00124",
+     "name": "Wall Handstand",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "tech-neck",
+   "title": "Tech Neck",
+   "url": "https://bend.com/routines/tech-neck",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 15
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 15
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00011",
+     "name": "Chair Neck Side Tilts",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 15
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-tilt",
+   "title": "Pelvic Tilt",
+   "url": "https://bend.com/routines/pelvic-tilt",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00132",
+     "name": "Side-Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    }
+   ]
+  },
+  {
+   "slug": "posture-stabilizer",
+   "title": "Posture Stabilizer",
+   "url": "https://bend.com/routines/posture-stabilizer",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00077",
+     "name": "Crunch Hold",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 30
+    },
+    {
+     "id": "00097",
+     "name": "Hip Bridge Leg Lift Hold",
+     "duration": 30
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00107",
+     "name": "Airplane Hold",
+     "duration": 15
+    },
+    {
+     "id": "00115",
+     "name": "Lying Side Leg Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 15
+    }
+   ]
+  },
+  {
+   "slug": "posture-power",
+   "title": "Posture Power",
+   "url": "https://bend.com/routines/posture-power",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00100",
+     "name": "Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00108",
+     "name": "Split Squat Hold",
+     "duration": 60
+    },
+    {
+     "id": "00109",
+     "name": "Side Lunge Hold",
+     "duration": 60
+    },
+    {
+     "id": "00121",
+     "name": "Wall Sit",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips-1",
+   "title": "Hips 1",
+   "url": "https://bend.com/routines/hips-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "hips-2",
+   "title": "Hips 2",
+   "url": "https://bend.com/routines/hips-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips-3",
+   "title": "Hips 3",
+   "url": "https://bend.com/routines/hips-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00138",
+     "name": "Standing Frog",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00133",
+     "name": "90/90 Front Leg",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 30
+    },
+    {
+     "id": "00137",
+     "name": "Reverse Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-1",
+   "title": "Lower Back 1",
+   "url": "https://bend.com/routines/lower-back-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 45
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 45
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 45
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 45
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-2",
+   "title": "Lower Back 2",
+   "url": "https://bend.com/routines/lower-back-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-3",
+   "title": "Lower Back 3",
+   "url": "https://bend.com/routines/lower-back-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-hybrid-1",
+   "title": "Lower Back Hybrid 1",
+   "url": "https://bend.com/routines/lower-back-hybrid-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 45
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 45
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 15
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 15
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 45
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 45
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-hybrid-2",
+   "title": "Lower Back Hybrid 2",
+   "url": "https://bend.com/routines/lower-back-hybrid-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00142",
+     "name": "Lunge Twist Hold",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00081",
+     "name": "Hand Plank",
+     "duration": 15
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 15
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 15
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 15
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "neck-1",
+   "title": "Neck 1",
+   "url": "https://bend.com/routines/neck-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 15
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 15
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 15
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 15
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 15
+    },
+    {
+     "id": "00154",
+     "name": "Neck Extension",
+     "duration": 30
+    },
+    {
+     "id": "00155",
+     "name": "Neck Flexion",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "neck-2",
+   "title": "Neck 2",
+   "url": "https://bend.com/routines/neck-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00154",
+     "name": "Neck Extension",
+     "duration": 30
+    },
+    {
+     "id": "00155",
+     "name": "Neck Flexion",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00150",
+     "name": "Bear Hug",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "neck-3",
+   "title": "Neck 3",
+   "url": "https://bend.com/routines/neck-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00154",
+     "name": "Neck Extension",
+     "duration": 30
+    },
+    {
+     "id": "00155",
+     "name": "Neck Flexion",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 60
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00139",
+     "name": "Scapula Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 60
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00150",
+     "name": "Bear Hug",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "quads-1",
+   "title": "Quads 1",
+   "url": "https://bend.com/routines/quads-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "quads-2",
+   "title": "Quads 2",
+   "url": "https://bend.com/routines/quads-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00132",
+     "name": "Side-Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "quads-3",
+   "title": "Quads 3",
+   "url": "https://bend.com/routines/quads-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00076",
+     "name": "Saddle Pose",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00132",
+     "name": "Side-Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hamstrings-1",
+   "title": "Hamstrings 1",
+   "url": "https://bend.com/routines/hamstrings-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "hamstrings-2",
+   "title": "Hamstrings 2",
+   "url": "https://bend.com/routines/hamstrings-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold\n",
+     "duration": 60
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00024",
+     "name": "Lying Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hamstrings-3",
+   "title": "Hamstrings 3",
+   "url": "https://bend.com/routines/hamstrings-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00024",
+     "name": "Lying Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips-4",
+   "title": "Hips 4",
+   "url": "https://bend.com/routines/hips-4",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00138",
+     "name": "Standing Frog",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00134",
+     "name": "90/90 Back Leg",
+     "duration": 60
+    },
+    {
+     "id": "00133",
+     "name": "90/90 Front Leg",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00136",
+     "name": "Seated Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00137",
+     "name": "Reverse Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Kne\nes-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "shoulders-1",
+   "title": "Shoulders 1",
+   "url": "https://bend.com/routines/shoulders-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "shoulders-2",
+   "title": "Shoulders 2",
+   "url": "https://bend.com/routines/shoulders-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00152",
+     "name": "Eagle Arms",
+     "duration": 30
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00151",
+     "name": "Cow Face Arms",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "shoulders-3",
+   "title": "Shoulders 3",
+   "url": "https://bend.com/routines/shoulders-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00152",
+     "name": "Eagle Arms",
+     "duration": 30
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00150",
+     "name": "Bear Hug",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00054",
+     "name": "Lying Shoulder Cross",
+     "duration": 60
+    },
+    {
+     "id": "00055",
+     "name": "Lying Shoulder Opener",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "chest-1",
+   "title": "Chest 1",
+   "url": "https://bend.com/routines/chest-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "chest-2",
+   "title": "Chest 2",
+   "url": "https://bend.com/routines/chest-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00160a",
+     "name": "Dynamic Thread the Needle",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "chest-3",
+   "title": "Chest 3",
+   "url": "https://bend.com/routines/chest-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 15
+    },
+    {
+     "id": "00126",
+     "name": "Single Arm Doorway Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00160a",
+     "name": "Dynamic Thread the Needle",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00075",
+     "name": "Puppy Pose",
+     "duration": 30
+    },
+    {
+     "id": "00166",
+     "name": "Camel Pose",
+     "duration": 30
+    },
+    {
+     "id": "00129",
+     "name": "Seated Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00055",
+     "name": "Lying Shoulder Opener",
+     "duration": 60
+    },
+    {
+     "id": "00163",
+     "name": "Half Bow Pose",
+     "duration": 60
+    },
+    {
+     "id": "00164",
+     "name": "Bow Pose",
+     "duration": 15
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "upper-body-1",
+   "title": "Upper Body 1",
+   "url": "https://bend.com/routines/upper-body-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "upper-body-2",
+   "title": "Upper Body 2",
+   "url": "https://bend.com/routines/upper-body-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00053",
+     "name": "Forward Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00146",
+     "name": "Standing Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00150",
+     "name": "Bear Hug",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    },
+    {
+     "id": "00139",
+     "name": "Scapula Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "upper-body-3",
+   "title": "Upper Body 3",
+   "url": "https://bend.com/routines/upper-body-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    },
+    {
+     "id": "00036",
+     "name": "Chest Opener",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00053",
+     "name": "Forwar\nd Fold with Shoulder Opener",
+     "duration": 30
+    },
+    {
+     "id": "00147",
+     "name": "Standing Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00145",
+     "name": "Standing Diver",
+     "duration": 30
+    },
+    {
+     "id": "00146",
+     "name": "Standing Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00150",
+     "name": "Bear Hug",
+     "duration": 30
+    },
+    {
+     "id": "00157",
+     "name": "Straight Arm Wall Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00152",
+     "name": "Eagle Arms",
+     "duration": 30
+    },
+    {
+     "id": "00052",
+     "name": "Wall Hang",
+     "duration": 30
+    },
+    {
+     "id": "00161",
+     "name": "Reverse Prayer Pose",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00151",
+     "name": "Cow Face Arms",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00154",
+     "name": "Neck Extension",
+     "duration": 30
+    },
+    {
+     "id": "00155",
+     "name": "Neck Flexion",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    },
+    {
+     "id": "00139",
+     "name": "Scapula Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "lower-body-1",
+   "title": "Lower Body 1",
+   "url": "https://bend.com/routines/lower-body-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "lower-body-2",
+   "title": "Lower Body 2",
+   "url": "https://bend.com/routines/lower-body-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "lower-body-3",
+   "title": "Lower Body 3",
+   "url": "https://bend.com/routines/lower-body-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00070",
+     "name": "Double Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00141",
+     "name": "Half Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00134",
+     "name": "90/90 Back Leg",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "core-1",
+   "title": "Core 1",
+   "url": "https://bend.com/routines/core-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "core-2",
+   "title": "Core 2",
+   "url": "https://bend.com/routines/core-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "core-3",
+   "title": "Core 3",
+   "url": "https://bend.com/routines/core-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00146",
+     "name": "Standing Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00056",
+     "name": "Rag Doll",
+     "duration": 30
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00160a",
+     "name": "Dynamic Thread the Needle",
+     "duration": 30
+    },
+    {
+     "id": "00166",
+     "name": "Camel Pose",
+     "duration": 30
+    },
+    {
+     "id": "00141",
+     "name": "Half Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00074",
+     "name": "Twisted Sphinx",
+     "duration": 60
+    },
+    {
+     "id": "00164",
+     "name": "Bow Pose",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00031",
+     "name": "Plow",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-4",
+   "title": "Lower Back 4",
+   "url": "https://bend.com/routines/lower-back-4",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-5",
+   "title": "Lower Back 5",
+   "url": "https://bend.com/routines/lower-back-5",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00136",
+     "name": "Seated Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 45
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 45
+    },
+    {
+     "id": "00087",
+     "name": "Elbow Side Plank",
+     "duration": 30
+    },
+    {
+     "id": "00135",
+     "name": "Lying Figure Four Twist",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "lower-back-6",
+   "title": "Lower Back 6",
+   "url": "https://bend.com/routines/lower-back-6",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "neck-4",
+   "title": "Neck 4",
+   "url": "https://bend.com/routines/neck-4",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00008a",
+     "name": "Chair Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00005",
+     "name": "Chair Overhead Reach",
+     "duration": 30
+    },
+    {
+     "id": "00012",
+     "name": "Chair Diver",
+     "duration": 30
+    },
+    {
+     "id": "00007",
+     "name": "Chair Cactus Arms",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00154",
+     "name": "Neck Extension",
+     "duration": 30
+    },
+    {
+     "id": "00155",
+     "name": "Neck Flexion",
+     "duration": 30
+    },
+    {
+     "id": "00153",
+     "name": "Ear-to-Shoulder",
+     "duration": 30
+    },
+    {
+     "id": "00139",
+     "name": "Scapula Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "neck-5",
+   "title": "Neck 5",
+   "url": "https://bend.com/routines/neck-5",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00125",
+     "name": "Chin Retraction Hold",
+     "duration": 30
+    },
+    {
+     "id": "00009a",
+     "name": "Neck Tilt",
+     "duration": 30
+    },
+    {
+     "id": "00011",
+     "name": "Chair Neck Side Tilts",
+     "duration": 30
+    },
+    {
+     "id": "00139",
+     "name": "Scapula Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00140",
+     "name": "Scalene Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00156",
+     "name": "Neck Rotation",
+     "duration": 30
+    },
+    {
+     "id": "00127",
+     "name": "Doorway Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00038",
+     "name": "Shoulder Cross",
+     "duration": 30
+    },
+    {
+     "id": "00040",
+     "name": "Overhead Tricep Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips-5",
+   "title": "Hips 5",
+   "url": "https://bend.com/routines/hips-5",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "hips-6",
+   "title": "Hips 6",
+   "url": "https://bend.com/routines/hips-6",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00115",
+     "name": "Lying Side Leg Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00134",
+     "name": "90/90 Back Leg",
+     "duration": 60
+    },
+    {
+     "id": "00078",
+     "name": "Bicycle Crunch Hold",
+     "duration": 30
+    },
+    {
+     "id": "00066",
+     "name": "Seated Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "hips-7",
+   "title": "Hips 7",
+   "url": "https://bend.com/routines/hips-7",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00138",
+     "name": "Standing Frog",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 30
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00137",
+     "name": "Reverse Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-1",
+   "title": "Front Splits 1",
+   "url": "https://bend.com/routines/front-splits-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-2",
+   "title": "Front Splits 2",
+   "url": "https://bend.com/routines/front-splits-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00169",
+     "name": "Single Leg Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00067",
+     "name": "Front Spl\nit",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-3",
+   "title": "Front Splits 3",
+   "url": "https://bend.com/routines/front-splits-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00169",
+     "name": "Single Leg Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00183",
+     "name": "Deep Split Squat",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00062",
+     "name": "Kneeling Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00017",
+     "name": "Seated Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00067",
+     "name": "Front Split",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-warm-up",
+   "title": "Front Splits Warm Up",
+   "url": "https://bend.com/routines/front-splits-warm-up",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00059a",
+     "name": "Forward Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00228b",
+     "name": "Dynamic Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoops",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-mobility",
+   "title": "Front Splits Mobility",
+   "url": "https://bend.com/routines/front-splits-mobility",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00059a",
+     "name": "Forward Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00048a",
+     "name": "Knee Hugs",
+     "duration": 30
+    },
+    {
+     "id": "00189a",
+     "name": "Side Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00237a",
+     "name": "Zombie Walks",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoops",
+     "duration": 30
+    },
+    {
+     "id": "00224b",
+     "name": "Dynamic Quad Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00228b",
+     "name": "Dynamic Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00229c",
+     "name": "Wide Leg Toe Touches",
+     "duration": 30
+    },
+    {
+     "id": "00255c",
+     "name": "Kneeling Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00242c",
+     "name": "90/90 Hip Switch",
+     "duration": 30
+    },
+    {
+     "id": "00253a",
+     "name": "90/90 Hip Switch (No Hands)",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "front-splits-strength",
+   "title": "Front Splits Strength",
+   "url": "https://bend.com/routines/front-splits-strength",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00100",
+     "name": "Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00108",
+     "name": "Split Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00109",
+     "name": "Side Lunge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00186",
+     "name": "Single Leg Deadlift Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00044b",
+     "name": "Air Squats",
+     "duration": 30
+    },
+    {
+     "id": "00223b",
+     "name": "Split Squats",
+     "duration": 30
+    },
+    {
+     "id": "00233c",
+     "name": "Runner's Lunge Twist",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00254a",
+     "name": "90/90 Hip Switch Extension",
+     "duration": 30
+    },
+    {
+     "id": "00238b",
+     "name": "Single Leg Hip Bridges",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "wake-shake-1",
+   "title": "Wake &amp; Shake 1",
+   "url": "https://bend.com/routines/wake-shake-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00226a",
+     "name": "Dynamic Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00227b",
+     "name": "Good Mornings",
+     "duration": 30
+    },
+    {
+     "id": "00058a",
+     "name": "Trunk Twists",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00228b",
+     "name": "Dynamic Wide Leg Forward Fold",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "wake-shake-2",
+   "title": "Wake &amp; Shake 2",
+   "url": "https://bend.com/routines/wake-shake-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00226a",
+     "name": "Dynamic Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00227b",
+     "name": "Good Mornings",
+     "duration": 30
+    },
+    {
+     "id": "00058a",
+     "name": "Trunk Twists",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoops",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00228b",
+     "name": "Dynamic Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00222b",
+     "name": "Wide Leg Trunk Circles",
+     "duration": 30
+    },
+    {
+     "id": "00048a",
+     "name": "Knee Hugs",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "wake-shake-3",
+   "title": "Wake &amp; Shake 3",
+   "url": "https://bend.com/routines/wake-shake-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00226a",
+     "name": "Dynamic Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00045a",
+     "name": "Arm Circles",
+     "duration": 30
+    },
+    {
+     "id": "00061a",
+     "name": "Side Arm Swings",
+     "duration": 30
+    },
+    {
+     "id": "00227b",
+     "name": "Good Mornings",
+     "duration": 30
+    },
+    {
+     "id": "00058a",
+     "name": "Trunk Twists",
+     "duration": 30
+    },
+    {
+     "id": "00143a",
+     "name": "Standing Shoulder Rolls",
+     "duration": 30
+    },
+    {
+     "id": "00010",
+     "name": "Neck Roll",
+     "duration": 30
+    },
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoop\ns",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00059a",
+     "name": "Forward Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00189a",
+     "name": "Side Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00228b",
+     "name": "Dynamic Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00222b",
+     "name": "Wide Leg Trunk Circles",
+     "duration": 30
+    },
+    {
+     "id": "00046a",
+     "name": "Toe Touch Twist",
+     "duration": 30
+    },
+    {
+     "id": "00236a",
+     "name": "High Knee Twists",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00218",
+     "name": "Ankle Circles",
+     "duration": 30
+    },
+    {
+     "id": "00207",
+     "name": "Wrist Circles",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "feet-ankles-1",
+   "title": "Feet &amp; Ankles 1",
+   "url": "https://bend.com/routines/feet-ankles-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00174",
+     "name": "Single Leg Stand",
+     "duration": 30
+    },
+    {
+     "id": "00218",
+     "name": "Ankle Circles",
+     "duration": 30
+    },
+    {
+     "id": "00219c",
+     "name": "Heel-to-Toe Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00220a",
+     "name": "Side Foot Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00172",
+     "name": "Soleus Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "feet-ankles-2",
+   "title": "Feet &amp; Ankles 2",
+   "url": "https://bend.com/routines/feet-ankles-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00174",
+     "name": "Single Leg Stand",
+     "duration": 30
+    },
+    {
+     "id": "00218",
+     "name": "Ankle Circles",
+     "duration": 30
+    },
+    {
+     "id": "00219c",
+     "name": "Heel-to-Toe Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00220a",
+     "name": "Side Foot Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00172",
+     "name": "Soleus Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00022",
+     "name": "Leaning Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00168",
+     "name": "Toe-to-Wall",
+     "duration": 60
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00176",
+     "name": "Single Leg Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00175",
+     "name": "Single Leg Shin Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00170",
+     "name": "Kneeling Toe Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00071",
+     "name": "Kneeling Toe Extension",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "feet-ankles-3",
+   "title": "Feet &amp; Ankles 3",
+   "url": "https://bend.com/routines/feet-ankles-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00174",
+     "name": "Single Leg Stand",
+     "duration": 30
+    },
+    {
+     "id": "00218",
+     "name": "Ankle Circles",
+     "duration": 30
+    },
+    {
+     "id": "00219c",
+     "name": "Heel-to-Toe Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00220a",
+     "name": "Side Foot Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00169",
+     "name": "Single Leg Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00172",
+     "name": "Soleus Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00173",
+     "name": "Calf Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00022",
+     "name": "Leaning Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00168",
+     "name": "Toe-to-Wall",
+     "duration": 60
+    },
+    {
+     "id": "00171",
+     "name": "Toe Raise Hold",
+     "duration": 30
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00176",
+     "name": "Single Leg Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00178",
+     "name": "Knee-to-Wall",
+     "duration": 60
+    },
+    {
+     "id": "00175",
+     "name": "Single Leg Shin Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00170",
+     "name": "Kneeling Toe Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00057",
+     "name": "Thunderbolt",
+     "duration": 30
+    },
+    {
+     "id": "00071",
+     "name": "Kneeling Toe Extension",
+     "duration": 30
+    },
+    {
+     "id": "00177",
+     "name": "Lying Ankle Circles",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "post-run-1",
+   "title": "Post-Run 1",
+   "url": "https://bend.com/routines/post-run-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "post-run-3",
+   "title": "Post-Run 3",
+   "url": "https://bend.com/routines/post-run-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00169",
+     "name": "Single Leg Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00021",
+     "name": "Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00022",
+     "name": "Leaning Calf Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00201",
+     "name": "Wide Leg Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00148",
+     "name": "Cross Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00141",
+     "name": "Half Seated Spinal Twist",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "slug": "pre-run-1",
+   "title": "Pre-Run 1",
+   "url": "https://bend.com/routines/pre-run-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00059a",
+     "name": "Forward Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00219c",
+     "name": "Heel-to-Toe Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00047a",
+     "name": "Side Lunges",
+     "duration": 30
+    },
+    {
+     "id": "00046a",
+     "name": "Toe Touch Twist",
+     "duration": 30
+    },
+    {
+     "id": "00236a",
+     "name": "High Knee Twists",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoops",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "pre-run-2",
+   "title": "Pre-Run 2",
+   "url": "https://bend.com/routines/pre-run-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00059a",
+     "name": "Forward Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00189a",
+     "name": "Side Leg Swings",
+     "duration": 30
+    },
+    {
+     "id": "00190c",
+     "name": "Gate Openers",
+     "duration": 30
+    },
+    {
+     "id": "00219c",
+     "name": "Heel-to-Toe Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00220a",
+     "name": "Side Foot Rocks",
+     "duration": 30
+    },
+    {
+     "id": "00060a",
+     "name": "Knee Circles",
+     "duration": 30
+    },
+    {
+     "id": "00226a",
+     "name": "Dynamic Side Bend",
+     "duration": 30
+    },
+    {
+     "id": "00223b",
+     "name": "Split Squats",
+     "duration": 30
+    },
+    {
+     "id": "00047a",
+     "name": "Side Lunges",
+     "duration": 30
+    },
+    {
+     "id": "00233c",
+     "name": "Runner's Lunge Twist",
+     "duration": 30
+    },
+    {
+     "id": "00046a",
+     "name": "Toe Touch Twist",
+     "duration": 30
+    },
+    {
+     "id": "00236a",
+     "name": "High Knee Twists",
+     "duration": 30
+    },
+    {
+     "id": "00224b",
+     "name": "Dynamic Quad Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00221b",
+     "name": "Hamstring Scoops",
+     "duration": 30
+    },
+    {
+     "id": "00245a",
+     "name": "High Knees",
+     "duration": 15
+    },
+    {
+     "id": "00246a",
+     "name": "Butt Kicks",
+     "duration": 15
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-floor-1",
+   "title": "Pelvic Floor 1",
+   "url": "https://bend.com/routines/pelvic-floor-1",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 30
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-floor-2",
+   "title": "Pelvic Floor 2",
+   "url": "https://bend.com/routines/pelvic-floor-2",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-floor-3",
+   "title": "Pelvic Floor 3",
+   "url": "https://bend.com/routines/pelvic-floor-3",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lyi\nng Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-floor-4",
+   "title": "Pelvic Floor 4",
+   "url": "https://bend.com/routines/pelvic-floor-4",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00002",
+     "name": "Low Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00184",
+     "name": "Upward Frog",
+     "duration": 60
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00085",
+     "name": "Elbow Plank",
+     "duration": 30
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 60
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 30
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  },
+  {
+   "slug": "pelvic-floor-5",
+   "title": "Pelvic Floor 5",
+   "url": "https://bend.com/routines/pelvic-floor-5",
+   "cover": null,
+   "exercises": [
+    {
+     "id": "00225a",
+     "name": "Hip Circles",
+     "duration": 30
+    },
+    {
+     "id": "00048a",
+     "name": "Knee Hugs",
+     "duration": 30
+    },
+    {
+     "id": "00000",
+     "name": "Upward Salute",
+     "duration": 30
+    },
+    {
+     "id": "00001",
+     "name": "Toe Touch",
+     "duration": 30
+    },
+    {
+     "id": "00128",
+     "name": "Reverse Shoulder Stretch",
+     "duration": 30
+    },
+    {
+     "id": "00026",
+     "name": "Wide Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00023",
+     "name": "Side Lunge Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00138",
+     "name": "Standing Frog",
+     "duration": 30
+    },
+    {
+     "id": "00002",
+     "name": "\nLow Lunge",
+     "duration": 60
+    },
+    {
+     "id": "00063",
+     "name": "Kneeling Hamstring Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00149",
+     "name": "Kneeling Lunge with Side Bend",
+     "duration": 60
+    },
+    {
+     "id": "00068",
+     "name": "Deep Squat Hold",
+     "duration": 30
+    },
+    {
+     "id": "00027a",
+     "name": "Cat Cow",
+     "duration": 30
+    },
+    {
+     "id": "00003",
+     "name": "Upward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00014",
+     "name": "Child's Pose",
+     "duration": 30
+    },
+    {
+     "id": "00004",
+     "name": "Downward Dog",
+     "duration": 30
+    },
+    {
+     "id": "00184",
+     "name": "Upward Frog",
+     "duration": 60
+    },
+    {
+     "id": "00075",
+     "name": "Puppy Pose",
+     "duration": 30
+    },
+    {
+     "id": "00091",
+     "name": "Bird Dog Hold",
+     "duration": 30
+    },
+    {
+     "id": "00069",
+     "name": "Frog Pose",
+     "duration": 30
+    },
+    {
+     "id": "00049",
+     "name": "Lizard Pose",
+     "duration": 60
+    },
+    {
+     "id": "00013",
+     "name": "Pigeon",
+     "duration": 60
+    },
+    {
+     "id": "00105",
+     "name": "Superman Hold",
+     "duration": 15
+    },
+    {
+     "id": "00018",
+     "name": "Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00028",
+     "name": "Seated Spinal Twist",
+     "duration": 60
+    },
+    {
+     "id": "00019",
+     "name": "Knees-to-chest",
+     "duration": 30
+    },
+    {
+     "id": "00096",
+     "name": "Hip Bridge Hold",
+     "duration": 30
+    },
+    {
+     "id": "00131",
+     "name": "Single Knee-to-Chest",
+     "duration": 60
+    },
+    {
+     "id": "00130",
+     "name": "Pelvic Tilt Press",
+     "duration": 30
+    },
+    {
+     "id": "00025",
+     "name": "Lying Figure Four",
+     "duration": 30
+    },
+    {
+     "id": "00116",
+     "name": "Dead Bug Hold",
+     "duration": 60
+    },
+    {
+     "id": "00042",
+     "name": "Lying Butterfly",
+     "duration": 60
+    },
+    {
+     "id": "00015",
+     "name": "Lying Spinal Twist",
+     "duration": 30
+    },
+    {
+     "id": "00016",
+     "name": "Lying Quad Stretch",
+     "duration": 60
+    },
+    {
+     "id": "00051",
+     "name": "Folded Butterfly",
+     "duration": 30
+    },
+    {
+     "id": "00064",
+     "name": "Seated Single Leg Forward Fold",
+     "duration": 30
+    },
+    {
+     "id": "00050",
+     "name": "Happy Baby",
+     "duration": 30
+    }
+   ]
+  }
+ ],
+ "exercises": {
+  "00000": {
+   "id": "00000",
+   "name": "Upward Salute",
+   "image": "qrm3rm",
+   "duration": 30
+  },
+  "00001": {
+   "id": "00001",
+   "name": "Toe Touch",
+   "image": "nxbasf",
+   "duration": 30
+  },
+  "00002": {
+   "id": "00002",
+   "name": "Low Lunge",
+   "image": "b9id2g",
+   "duration": 60
+  },
+  "00003": {
+   "id": "00003",
+   "name": "Upward Dog",
+   "image": "k980wg",
+   "duration": 30
+  },
+  "00014": {
+   "id": "00014",
+   "name": "Child's Pose",
+   "image": "njb0av",
+   "duration": 30
+  },
+  "00004": {
+   "id": "00004",
+   "name": "Downward Dog",
+   "image": "uyg9dl",
+   "duration": 30
+  },
+  "00026": {
+   "id": "00026",
+   "name": "Wide Leg Forward Fold",
+   "image": "kywi0e",
+   "duration": 30
+  },
+  "00008a": {
+   "id": "00008a",
+   "name": "Chair Shoulder Rolls",
+   "image": "7k1otz",
+   "duration": 30
+  },
+  "00005": {
+   "id": "00005",
+   "name": "Chair Overhead Reach",
+   "image": "howp8y",
+   "duration": 30
+  },
+  "00006": {
+   "id": "00006",
+   "name": "Chair Side Bend",
+   "image": "7aqf2m",
+   "duration": 30
+  },
+  "00007": {
+   "id": "00007",
+   "name": "Chair Cactus Arms",
+   "image": "qhr2ms",
+   "duration": 30
+  },
+  "00009a": {
+   "id": "00009a",
+   "name": "Neck Tilt",
+   "image": "ijg4q6",
+   "duration": 30
+  },
+  "00010": {
+   "id": "00010",
+   "name": "Neck Roll",
+   "image": "8mc91l",
+   "duration": 30
+  },
+  "00011": {
+   "id": "00011",
+   "name": "Chair Neck Side Tilts",
+   "image": "xppzvb",
+   "duration": 30
+  },
+  "00012": {
+   "id": "00012",
+   "name": "Chair Diver",
+   "image": "36j49o",
+   "duration": 30
+  },
+  "00036": {
+   "id": "00036",
+   "name": "Chest Opener",
+   "image": "2d7iji",
+   "duration": 30
+  },
+  "00023": {
+   "id": "00023",
+   "name": "Side Lunge Stretch",
+   "image": "cwl3ei",
+   "duration": 60
+  },
+  "00057": {
+   "id": "00057",
+   "name": "Thunderbolt",
+   "image": "xf4txq",
+   "duration": 30
+  },
+  "00013": {
+   "id": "00013",
+   "name": "Pigeon",
+   "image": "fn1zgv",
+   "duration": 60
+  },
+  "00028": {
+   "id": "00028",
+   "name": "Seated Spinal Twist",
+   "image": "t9l632",
+   "duration": 60
+  },
+  "00019": {
+   "id": "00019",
+   "name": "Knees-to-chest",
+   "image": "bolebg",
+   "duration": 30
+  },
+  "00025": {
+   "id": "00025",
+   "name": "Lying Figure Four",
+   "image": "4v4aip",
+   "duration": 60
+  },
+  "00024": {
+   "id": "00024",
+   "name": "Lying Hamstring Stretch",
+   "image": "00kr46",
+   "duration": 60
+  },
+  "00042": {
+   "id": "00042",
+   "name": "Lying Butterfly",
+   "image": "5pd6kn",
+   "duration": 30
+  },
+  "00015": {
+   "id": "00015",
+   "name": "Lying Spinal Twist",
+   "image": "75bmts",
+   "duration": 60
+  },
+  "00016": {
+   "id": "00016",
+   "name": "Lying Quad Stretch",
+   "image": "i2f2yd",
+   "duration": 60
+  },
+  "00018": {
+   "id": "00018",
+   "name": "Butterfly",
+   "image": "7wrlft",
+   "duration": 30
+  },
+  "00017": {
+   "id": "00017",
+   "name": "Seated Forward Fold",
+   "image": "7oxlk4",
+   "duration": 30
+  },
+  "00031": {
+   "id": "00031",
+   "name": "Plow",
+   "image": "7o9yu8",
+   "duration": 30
+  },
+  "00056": {
+   "id": "00056",
+   "name": "Rag Doll",
+   "image": "5r3f34",
+   "duration": 60
+  },
+  "00050": {
+   "id": "00050",
+   "name": "Happy Baby",
+   "image": "vtxeib",
+   "duration": 60
+  },
+  "00020": {
+   "id": "00020",
+   "name": "Le\ngs Up the Wall",
+   "image": "4tok5r",
+   "duration": 120
+  },
+  "00040": {
+   "id": "00040",
+   "name": "Overhead Tricep Stretch",
+   "image": "dcue28",
+   "duration": 30
+  },
+  "00053": {
+   "id": "00053",
+   "name": "Forward Fold with Shoulder Opener",
+   "image": "3h6p7w",
+   "duration": 30
+  },
+  "00038": {
+   "id": "00038",
+   "name": "Shoulder Cross",
+   "image": "gxoiha",
+   "duration": 30
+  },
+  "00068": {
+   "id": "00068",
+   "name": "Deep Squat Hold",
+   "image": "8mjdnm",
+   "duration": 30
+  },
+  "00063": {
+   "id": "00063",
+   "name": "Kneeling Hamstring Stretch",
+   "image": "3ku22d",
+   "duration": 60
+  },
+  "00062": {
+   "id": "00062",
+   "name": "Kneeling Quad Stretch",
+   "image": "fk5g36",
+   "duration": 60
+  },
+  "00076": {
+   "id": "00076",
+   "name": "Saddle Pose",
+   "image": "9e0to2",
+   "duration": 30
+  },
+  "00071": {
+   "id": "00071",
+   "name": "Kneeling Toe Extension",
+   "image": "j5svpr",
+   "duration": 30
+  },
+  "00072": {
+   "id": "00072",
+   "name": "Kneeling Wrist Extension",
+   "image": "vf7tmt",
+   "duration": 30
+  },
+  "00049": {
+   "id": "00049",
+   "name": "Lizard Pose",
+   "image": "1qwf2a",
+   "duration": 60
+  },
+  "00069": {
+   "id": "00069",
+   "name": "Frog Pose",
+   "image": "40hwnn",
+   "duration": 30
+  },
+  "00075": {
+   "id": "00075",
+   "name": "Puppy Pose",
+   "image": "3mdt4v",
+   "duration": 30
+  },
+  "00074": {
+   "id": "00074",
+   "name": "Twisted Sphinx",
+   "image": "ywpny1",
+   "duration": 60
+  },
+  "00051": {
+   "id": "00051",
+   "name": "Folded Butterfly",
+   "image": "nak3u8",
+   "duration": 30
+  },
+  "00070": {
+   "id": "00070",
+   "name": "Double Pigeon",
+   "image": "agxufu",
+   "duration": 60
+  },
+  "00066": {
+   "id": "00066",
+   "name": "Seated Wide Leg Forward Fold",
+   "image": "3noqvq",
+   "duration": 30
+  },
+  "00064": {
+   "id": "00064",
+   "name": "Seated Single Leg Forward Fold",
+   "image": "pwa41y",
+   "duration": 60
+  },
+  "00030": {
+   "id": "00030",
+   "name": "Shoulder Stand",
+   "image": "7s4w0l",
+   "duration": 30
+  },
+  "00021": {
+   "id": "00021",
+   "name": "Quad Stretch",
+   "image": "cgd75z",
+   "duration": 60
+  },
+  "00022": {
+   "id": "00022",
+   "name": "Leaning Calf Stretch",
+   "image": "ophuyi",
+   "duration": 60
+  },
+  "00027a": {
+   "id": "00027a",
+   "name": "Cat Cow",
+   "image": "ini76q",
+   "duration": 60
+  },
+  "00029": {
+   "id": "00029",
+   "name": "Locust Pose",
+   "image": "fzfrn5",
+   "duration": 30
+  },
+  "00032": {
+   "id": "00032",
+   "name": "Chair Figure Four",
+   "image": "tq3j8n",
+   "duration": 60
+  },
+  "00033": {
+   "id": "00033",
+   "name": "Chair Hamstring Stretch",
+   "image": "vgdovt",
+   "duration": 60
+  },
+  "00034": {
+   "id": "00034",
+   "name": "Chair Spinal Twist",
+   "image": "6aug1q",
+   "duration": 60
+  },
+  "00035": {
+   "id": "00035",
+   "name": "Chair Chest Opener",
+   "image": "gig12w",
+   "duration": 30
+  },
+  "00037": {
+   "id": "00037",
+   "name": "Chair Shoulder Cross",
+   "image": "hrt58v",
+   "duration": 30
+  },
+  "00039": {
+   "id": "00039",
+   "name": "Chair Overhead Tricep Stretch",
+   "image": "32syvq",
+   "duration": 30
+  },
+  "00041": {
+   "id": "00041",
+   "name": "Chair Wrist Extension",
+   "image": "76eyic",
+   "duration": 60
+  },
+  "00065": {
+   "id": "00065",
+   "name": "Lying Hamstring Stretch (Strap)",
+   "image": "d5saex",
+   "duration": 120
+  },
+  "00052": {
+   "id": "00052",
+   "name": "Wall Hang",
+   "image": "4r7rqx",
+   "duration": 60
+  },
+  "00054": {
+   "id": "00054",
+   "name": "Lying Shoulder Cross",
+   "image": "pu04au",
+   "duration": 120
+  },
+  "00055": {
+   "id": "00055",
+   "name": "Lying Shoulder Opener",
+   "image": "oh9c9k",
+   "duration": 120
+  },
+  "00067": {
+   "id": "00067",
+   "name": "Front Split",
+   "image": "eippqu",
+   "duration": 120
+  },
+  "00043b": {
+   "id": "00043b",
+   "name": "Jumping Jacks",
+   "image": "r1jgep",
+   "duration": 30
+  },
+  "00044b": {
+   "id": "00044b",
+   "name": "Air Squats",
+   "image": "azpyw1",
+   "duration": 30
+  },
+  "00047a": {
+   "id": "00047a",
+   "name": "Side Lunges",
+   "image": "hemk10",
+   "duration": 30
+  },
+  "00045a": {
+   "id": "00045a",
+   "name": "Arm Circles",
+   "image": "kw9q4z",
+   "duration": 30
+  },
+  "00061a": {
+   "id": "00061a",
+   "name": "Side Arm Swings",
+   "image": "4psuk4",
+   "duration": 30
+  },
+  "00058a": {
+   "id": "00058a",
+   "name": "Trunk Twists",
+   "image": "88y8ny",
+   "duration": 30
+  },
+  "00046a": {
+   "id": "00046a",
+   "name": "Toe Touch Twist",
+   "image": "75uk2q",
+   "duration": 30
+  },
+  "00048a": {
+   "id": "00048a",
+   "name": "Knee Hugs",
+   "image": "ns6jvk",
+   "duration": 30
+  },
+  "00060a": {
+   "id": "00060a",
+   "name": "Knee Circles",
+   "image": "2ukzpx",
+   "duration": 30
+  },
+  "00073": {
+   "id": "00073",
+   "name": "Kneeling Wrist Flexion",
+   "image": "0z8knr",
+   "duration": 60
+  },
+  "00081": {
+   "id": "00081",
+   "name": "Hand Plank",
+   "image": "ebxgjn",
+   "duration": 30
+  },
+  "00085": {
+   "id": "00085",
+   "name": "Elbow Plank",
+   "image": "b0ixc8",
+   "duration": 30
+  },
+  "00087": {
+   "id": "00087",
+   "name": "Elbow Side Plank",
+   "image": "0fxa4l",
+   "duration": 30
+  },
+  "00082": {
+   "id": "00082",
+   "name": "Hand Plank Leg Lift",
+   "image": "5kzcyk",
+   "duration": 30
+  },
+  "00083": {
+   "id": "00083",
+   "name": "Hand Side Plank",
+   "image": "5w7fwt",
+   "duration": 30
+  },
+  "00086": {
+   "id": "00086",
+   "name": "Elbow Plank Leg Lift",
+   "image": "7zd4lw",
+   "duration": 30
+  },
+  "00084": {
+   "id": "00084",
+   "name": "Hand Side Plank Leg Lift",
+   "image": "k9ba0i",
+   "duration": 30
+  },
+  "00088": {
+   "id": "00088",
+   "name": "Elbow Side Plank Leg Lift",
+   "image": "wjvf82",
+   "duration": 30
+  },
+  "00089": {
+   "id": "00089",
+   "name": "Single Arm Hand Plank",
+   "image": "t0cpiy",
+   "duration": 30
+  },
+  "00092": {
+   "id": "00092",
+   "name": "Bird Dog Plank",
+   "image": "borgz3",
+   "duration": 30
+  },
+  "00117": {
+   "id": "00117",
+   "name": "Elbow Pike Hold",
+   "image": "xeq3xj",
+   "duration": 30
+  },
+  "00098": {
+   "id": "00098",
+   "name": "Reverse Plank",
+   "image": "1yabqw",
+   "duration": 30
+  },
+  "00099": {
+   "id": "00099",
+   "name": "Reverse Plank Leg Lift",
+   "image": "mwwn1f",
+   "duration": 30
+  },
+  "00096": {
+   "id": "00096",
+   "name": "Hip Bridge Hold",
+   "image": "nk6fxz",
+   "duration": 30
+  },
+  "00104": {
+   "id": "00104",
+   "name": "Leg Lift Hold",
+   "image": "xwfnma",
+   "duration": 30
+  },
+  "00079": {
+   "id": "00079",
+   "name": "Lyin\ng Toe Touch Hold",
+   "image": "m5fxtg",
+   "duration": 30
+  },
+  "00078": {
+   "id": "00078",
+   "name": "Bicycle Crunch Hold",
+   "image": "4o74h5",
+   "duration": 30
+  },
+  "00115": {
+   "id": "00115",
+   "name": "Lying Side Leg Raise Hold",
+   "image": "oyozqh",
+   "duration": 30
+  },
+  "00105": {
+   "id": "00105",
+   "name": "Superman Hold",
+   "image": "h815l9",
+   "duration": 30
+  },
+  "00077": {
+   "id": "00077",
+   "name": "Crunch Hold",
+   "image": "m5qtmi",
+   "duration": 30
+  },
+  "00080": {
+   "id": "00080",
+   "name": "V-Sit Hold",
+   "image": "cqo53p",
+   "duration": 30
+  },
+  "00116": {
+   "id": "00116",
+   "name": "Dead Bug Hold",
+   "image": "6v25mq",
+   "duration": 30
+  },
+  "00114": {
+   "id": "00114",
+   "name": "Hollow Hold",
+   "image": "0yvwy4",
+   "duration": 30
+  },
+  "00100": {
+   "id": "00100",
+   "name": "Squat Hold",
+   "image": "xxhsvu",
+   "duration": 30
+  },
+  "00108": {
+   "id": "00108",
+   "name": "Split Squat Hold",
+   "image": "oxgtg5",
+   "duration": 60
+  },
+  "00101": {
+   "id": "00101",
+   "name": "Narrow Squat Hold",
+   "image": "34tdee",
+   "duration": 30
+  },
+  "00109": {
+   "id": "00109",
+   "name": "Side Lunge Hold",
+   "image": "3a2esa",
+   "duration": 60
+  },
+  "00102": {
+   "id": "00102",
+   "name": "Sumo Squat Hold",
+   "image": "1nfqok",
+   "duration": 30
+  },
+  "00110": {
+   "id": "00110",
+   "name": "Curtsy Lunge Hold",
+   "image": "id4hln",
+   "duration": 60
+  },
+  "00121": {
+   "id": "00121",
+   "name": "Wall Sit",
+   "image": "5570ll",
+   "duration": 60
+  },
+  "00093": {
+   "id": "00093",
+   "name": "Push-Up Hold",
+   "image": "ltbduw",
+   "duration": 30
+  },
+  "00118": {
+   "id": "00118",
+   "name": "Pike Hold",
+   "image": "jjby6h",
+   "duration": 30
+  },
+  "00119": {
+   "id": "00119",
+   "name": "Bent Arm Pike Hold",
+   "image": "xoslsb",
+   "duration": 30
+  },
+  "00120": {
+   "id": "00120",
+   "name": "Dip Hold",
+   "image": "15hsu6",
+   "duration": 30
+  },
+  "00094": {
+   "id": "00094",
+   "name": "Narrow Push-Up Hold",
+   "image": "ztasa9",
+   "duration": 30
+  },
+  "00091": {
+   "id": "00091",
+   "name": "Bird Dog Hold",
+   "image": "oz1o0z",
+   "duration": 60
+  },
+  "00106": {
+   "id": "00106",
+   "name": "Aquaman Hold",
+   "image": "xx355i",
+   "duration": 60
+  },
+  "00107": {
+   "id": "00107",
+   "name": "Airplane Hold",
+   "image": "fuuu9f",
+   "duration": 30
+  },
+  "00097": {
+   "id": "00097",
+   "name": "Hip Bridge Leg Lift Hold",
+   "image": "lzzq61",
+   "duration": 30
+  },
+  "00090": {
+   "id": "00090",
+   "name": "Bear Plank",
+   "image": "o2aa0n",
+   "duration": 30
+  },
+  "00103": {
+   "id": "00103",
+   "name": "Pistol Squat Hold",
+   "image": "1pd8yl",
+   "duration": 60
+  },
+  "00095": {
+   "id": "00095",
+   "name": "Spiderman Push-Up Hold",
+   "image": "vsymt1",
+   "duration": 30
+  },
+  "00123": {
+   "id": "00123",
+   "name": "Wall Plank",
+   "image": "pyze5e",
+   "duration": 30
+  },
+  "00122": {
+   "id": "00122",
+   "name": "Wall Pike Hold",
+   "image": "0m515z",
+   "duration": 30
+  },
+  "00124": {
+   "id": "00124",
+   "name": "Wall Handstand",
+   "image": "aj2uvr",
+   "duration": 30
+  },
+  "00125": {
+   "id": "00125",
+   "name": "Chin Retraction Hold",
+   "image": "chhpwn",
+   "duration": 15
+  },
+  "00126": {
+   "id": "00126",
+   "name": "Single Arm Doorway Stretch",
+   "image": "vsomjk",
+   "duration": 60
+  },
+  "00127": {
+   "id": "00127",
+   "name": "Doorway Stretch",
+   "image": "60w4ym",
+   "duration": 30
+  },
+  "00128": {
+   "id": "00128",
+   "name": "Reverse Shoulder Stretch",
+   "image": "0zcl16",
+   "duration": 30
+  },
+  "00130": {
+   "id": "00130",
+   "name": "Pelvic Tilt Press",
+   "image": "7o39vw",
+   "duration": 15
+  },
+  "00131": {
+   "id": "00131",
+   "name": "Single Knee-to-Chest",
+   "image": "t63v9o",
+   "duration": 60
+  },
+  "00132": {
+   "id": "00132",
+   "name": "Side-Lying Quad Stretch",
+   "image": "najrzf",
+   "duration": 60
+  },
+  "00138": {
+   "id": "00138",
+   "name": "Standing Frog",
+   "image": "byg9zw",
+   "duration": 30
+  },
+  "00133": {
+   "id": "00133",
+   "name": "90/90 Front Leg",
+   "image": "z9am5q",
+   "duration": 60
+  },
+  "00137": {
+   "id": "00137",
+   "name": "Reverse Butterfly",
+   "image": "b3c2z1",
+   "duration": 30
+  },
+  "00149": {
+   "id": "00149",
+   "name": "Kneeling Lunge with Side Bend",
+   "image": "6r8ptx",
+   "duration": 60
+  },
+  "00142": {
+   "id": "00142",
+   "name": "Lunge Twist Hold",
+   "image": "eiek3c",
+   "duration": 30
+  },
+  "00143a": {
+   "id": "00143a",
+   "name": "Standing Shoulder Rolls",
+   "image": "8bae6d",
+   "duration": 15
+  },
+  "00145": {
+   "id": "00145",
+   "name": "Standing Diver",
+   "image": "iuc0ee",
+   "duration": 15
+  },
+  "00147": {
+   "id": "00147",
+   "name": "Standing Cactus Arms",
+   "image": "vinxxp",
+   "duration": 15
+  },
+  "00154": {
+   "id": "00154",
+   "name": "Neck Extension",
+   "image": "9iww9m",
+   "duration": 30
+  },
+  "00155": {
+   "id": "00155",
+   "name": "Neck Flexion",
+   "image": "jj6m1d",
+   "duration": 30
+  },
+  "00153": {
+   "id": "00153",
+   "name": "Ear-to-Shoulder",
+   "image": "24di1z",
+   "duration": 30
+  },
+  "00140": {
+   "id": "00140",
+   "name": "Scalene Stretch",
+   "image": "ovqb82",
+   "duration": 30
+  },
+  "00156": {
+   "id": "00156",
+   "name": "Neck Rotation",
+   "image": "m3f5yt",
+   "duration": 30
+  },
+  "00157": {
+   "id": "00157",
+   "name": "Straight Arm Wall Stretch",
+   "image": "6z2xue",
+   "duration": 60
+  },
+  "00150": {
+   "id": "00150",
+   "name": "Bear Hug",
+   "image": "f1ok3t",
+   "duration": 30
+  },
+  "00139": {
+   "id": "00139",
+   "name": "Scapula Stretch",
+   "image": "qqtxot",
+   "duration": 60
+  },
+  "00148": {
+   "id": "00148",
+   "name": "Cross Leg Forward Fold",
+   "image": "0ffxfq",
+   "duration": 60
+  },
+  "00134": {
+   "id": "00134",
+   "name": "90/90 Back Leg",
+   "image": "qedp1h",
+   "duration": 60
+  },
+  "00136": {
+   "id": "00136",
+   "name": "Seated Figure Four",
+   "image": "hh1mg3",
+   "duration": 60
+  },
+  "00152": {
+   "id": "00152",
+   "name": "Eagle Arms",
+   "image": "irqfge",
+   "duration": 30
+  },
+  "00151": {
+   "id": "00151",
+   "name": "Cow Face Arms",
+   "image": "y204i2",
+   "duration": 30
+  },
+  "00160a": {
+   "id": "00160a",
+   "name": "Dynamic Thread the Needle",
+   "image": "r2kdq5",
+   "duration": 60
+  },
+  "00166": {
+   "id": "00166",
+   "name": "Camel Pose",
+   "image": "h7459a",
+   "duration": 30
+  },
+  "00129": {
+   "id": "00129",
+   "name": "Seated Chest Opener",
+   "image": "j8wejr",
+   "duration": 30
+  },
+  "00163": {
+   "id": "00163",
+   "name": "Half Bow Pose",
+   "image": "ojv1ar",
+   "duration": 60
+  },
+  "00164": {
+   "id": "00164",
+   "name": "Bow Pose",
+   "image": "xaupaa",
+   "duration": 15
+  },
+  "00146": {
+   "id": "00146",
+   "name": "Standing Side Bend",
+   "image": "njthlj",
+   "duration": 30
+  },
+  "00161": {
+   "id": "00161",
+   "name": "Reverse Prayer Pose",
+   "image": "l336r8",
+   "duration": 30
+  },
+  "00141": {
+   "id": "00141",
+   "name": "Half Seated Spinal Twist",
+   "image": "85gpqr",
+   "duration": 60
+  },
+  "00135": {
+   "id": "00135",
+   "name": "Lying Figure Four Twist",
+   "image": "4i0v3s",
+   "duration": 60
+  },
+  "00169": {
+   "id": "00169",
+   "name": "Single Leg Hamstring Stretch",
+   "image": "yqwmmn",
+   "duration": 60
+  },
+  "00183": {
+   "id": "00183",
+   "name": "Deep Split Squat",
+   "image": "ozvrh6",
+   "duration": 60
+  },
+  "00059a": {
+   "id": "00059a",
+   "name": "Forward Leg Swings",
+   "image": "2kwm6x",
+   "duration": 30
+  },
+  "00228b": {
+   "id": "00228b",
+   "name": "Dynamic Wide Leg Forward Fold",
+   "image": "pyi6lk",
+   "duration": 30
+  },
+  "00190c": {
+   "id": "00190c",
+   "name": "Gate Openers",
+   "image": "q0fkiq",
+   "duration": 30
+  },
+  "00221b": {
+   "id": "00221b",
+   "name": "Hamstring Scoops",
+   "image": "j38cj4",
+   "duration": 30
+  },
+  "00189a": {
+   "id": "00189a",
+   "name": "Side Leg Swings",
+   "image": "65stci",
+   "duration": 30
+  },
+  "00237a": {
+   "id": "00237a",
+   "name": "Zombie Walks",
+   "image": "8anhj9",
+   "duration": 30
+  },
+  "00224b": {
+   "id": "00224b",
+   "name": "Dynamic Quad Stretch",
+   "image": "fvax9o",
+   "duration": 30
+  },
+  "00229c": {
+   "id": "00229c",
+   "name": "Wide Leg Toe Touches",
+   "image": "zw81uo",
+   "duration": 30
+  },
+  "00255c": {
+   "id": "00255c",
+   "name": "Kneeling Hip Circles",
+   "image": "533vfj",
+   "duration": 30
+  },
+  "00242c": {
+   "id": "00242c",
+   "name": "90/90 Hip Switch",
+   "image": "jotzmr",
+   "duration": 30
+  },
+  "00253a": {
+   "id": "00253a",
+   "name": "90/90 Hip Switch (No Hands)",
+   "image": "53fsfu",
+   "duration": 30
+  },
+  "00186": {
+   "id": "00186",
+   "name": "Single Leg Deadlift Stretch",
+   "image": "8b9zt1",
+   "duration": 30
+  },
+  "00223b": {
+   "id": "00223b",
+   "name": "Split Squats",
+   "image": "fwhoaf",
+   "duration": 30
+  },
+  "00233c": {
+   "id": "00233c",
+   "name": "Runner's Lunge Twist",
+   "image": "n4t02h",
+   "duration": 30
+  },
+  "00254a": {
+   "id": "00254a",
+   "name": "90/90 Hip Switch Extension",
+   "image": "9wva0y",
+   "duration": 30
+  },
+  "00238b": {
+   "id": "00238b",
+   "name": "Single Leg Hip Bridges",
+   "image": "fpjnws",
+   "duration": 30
+  },
+  "00226a": {
+   "id": "00226a",
+   "name": "Dynamic Side Bend",
+   "image": "yaudpw",
+   "duration": 30
+  },
+  "00227b": {
+   "id": "00227b",
+   "name": "Good Mornings",
+   "image": "1i7gdv",
+   "duration": 30
+  },
+  "00225a": {
+   "id": "00225a",
+   "name": "Hip Circles",
+   "image": "v1y9x0",
+   "duration": 30
+  },
+  "00222b": {
+   "id": "00222b",
+   "name": "Wide Leg Trunk Circles",
+   "image": "pzg6qi",
+   "duration": 30
+  },
+  "00236a": {
+   "id": "00236a",
+   "name": "High Knee Twists",
+   "image": "137eor",
+   "duration": 30
+  },
+  "00218": {
+   "id": "00218",
+   "name": "Ankle Circles",
+   "image": "bylhp6",
+   "duration": 30
+  },
+  "00207": {
+   "id": "00207",
+   "name": "Wrist Circles",
+   "image": "en0mlw",
+   "duration": 30
+  },
+  "00174": {
+   "id": "00174",
+   "name": "Single Leg Stand",
+   "image": "oed164",
+   "duration": 30
+  },
+  "00219c": {
+   "id": "00219c",
+   "name": "Heel-to-Toe Rocks",
+   "image": "g4kjsk",
+   "duration": 30
+  },
+  "00220a": {
+   "id": "00220a",
+   "name": "Side Foot Rocks",
+   "image": "3xv96k",
+   "duration": 30
+  },
+  "00172": {
+   "id": "00172",
+   "name": "Soleus Stretch",
+   "image": "88uw84",
+   "duration": 60
+  },
+  "00168": {
+   "id": "00168",
+   "name": "Toe-to-Wall",
+   "image": "5ir0yg",
+   "duration": 60
+  },
+  "00176": {
+   "id": "00176",
+   "name": "Single Leg Calf Stretch",
+   "image": "inptnn",
+   "duration": 60
+  },
+  "00175": {
+   "id": "00175",
+   "name": "Single Leg Shin Stretch",
+   "image": "u5ze5h",
+   "duration": 60
+  },
+  "00170": {
+   "id": "00170",
+   "name": "Kneeling Toe Stretch",
+   "image": "8bccz0",
+   "duration": 60
+  },
+  "00173": {
+   "id": "00173",
+   "name": "Calf Raise Hold",
+   "image": "u0d2yb",
+   "duration": 30
+  },
+  "00171": {
+   "id": "00171",
+   "name": "Toe Raise Hold",
+   "image": "4m08b7",
+   "duration": 30
+  },
+  "00178": {
+   "id": "00178",
+   "name": "Knee-to-Wall",
+   "image": "vgtlcn",
+   "duration": 60
+  },
+  "00177": {
+   "id": "00177",
+   "name": "Lying Ankle Circles",
+   "image": "vkp2mk",
+   "duration": 30
+  },
+  "00201": {
+   "id": "00201",
+   "name": "Wide Leg Side Bend",
+   "image": "m80fdv",
+   "duration": 60
+  },
+  "00245a": {
+   "id": "00245a",
+   "name": "High Knees",
+   "image": "9p9uvg",
+   "duration": 15
+  },
+  "00246a": {
+   "id": "00246a",
+   "name": "Butt Kicks",
+   "image": "yow13y",
+   "duration": 15
+  },
+  "00184": {
+   "id": "00184",
+   "name": "Upward Frog",
+   "image": "vdyp81",
+   "duration": 60
+  }
+ }
+}
