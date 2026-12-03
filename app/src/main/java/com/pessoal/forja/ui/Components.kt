@@ -55,7 +55,9 @@ import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.pessoal.forja.data.ExerciseEntity
+import com.pessoal.forja.data.StretchEntity
 import com.pessoal.forja.media.ExerciseMedia
+import com.pessoal.forja.media.StretchMedia
 
 @Composable
 fun DumbbellMark(
@@ -316,6 +318,174 @@ fun ExerciseThumbFor(
 
     if (showDemo) {
         ExerciseMediaDialog(exercise = exercise, onDismiss = { showDemo = false })
+    }
+}
+
+@Composable
+fun StretchThumbFor(
+    stretch: StretchEntity,
+    modifier: Modifier = Modifier
+) {
+    val model = StretchMedia.imageModel(stretch)
+    var showDemo by remember(stretch.id) { mutableStateOf(false) }
+    val thumbModifier = modifier
+        .clip(RoundedCornerShape(14.dp))
+        .clickable(onClickLabel = "Ver demonstração de ${stretch.name}") { showDemo = true }
+
+    if (model == null) {
+        ExerciseThumbPlaceholder(thumbModifier)
+    } else {
+        SubcomposeAsyncImage(
+            model = model,
+            contentDescription = "Demonstração: ${stretch.name}",
+            contentScale = ContentScale.Crop,
+            modifier = thumbModifier
+        ) {
+            when (painter.state) {
+                is AsyncImagePainter.State.Error,
+                is AsyncImagePainter.State.Empty -> ExerciseThumbPlaceholder(Modifier.fillMaxSize())
+                is AsyncImagePainter.State.Loading -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp
+                    )
+                }
+                else -> SubcomposeAsyncImageContent()
+            }
+        }
+    }
+
+    if (showDemo) {
+        StretchMediaDialog(stretch = stretch, onDismiss = { showDemo = false })
+    }
+}
+
+@OptIn(UnstableApi::class)
+@Composable
+fun StretchMediaPanel(
+    stretch: StretchEntity,
+    modifier: Modifier = Modifier
+) {
+    val videoUri = StretchMedia.videoUri(stretch)
+    val imageModel = StretchMedia.imageModel(stretch)
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        if (videoUri != null) {
+            ExerciseVideoPlayer(uri = videoUri, modifier = Modifier.fillMaxSize())
+        } else if (imageModel != null) {
+            SubcomposeAsyncImage(
+                model = imageModel,
+                contentDescription = "Demonstração: ${stretch.name}",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
+            ) {
+                SubcomposeAsyncImageContent()
+            }
+        } else {
+            ExerciseThumbPlaceholder(Modifier.fillMaxSize())
+        }
+    }
+}
+
+@Composable
+fun StretchMediaDialog(
+    stretch: StretchEntity,
+    onDismiss: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.96f))
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp)
+            ) {
+                Spacer(Modifier.height(64.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                        .clip(RoundedCornerShape(24.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    StretchMediaPanel(stretch = stretch, modifier = Modifier.fillMaxSize())
+                }
+                Spacer(Modifier.height(12.dp))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    Text(
+                        text = "${stretch.area} • ${kindLabel(stretch.kind)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    stretch.instructions.split("\n")
+                        .filter { it.isNotBlank() }
+                        .forEachIndexed { index, step ->
+                            Text(
+                                text = "${index + 1}. $step",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White
+                            )
+                            Spacer(Modifier.height(6.dp))
+                        }
+                    if (stretch.tips.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "Dicas: ${stretch.tips}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.72f)
+                        )
+                    }
+                    if (stretch.modifications.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = stretch.modifications,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.72f)
+                        )
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stretch.name,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 12.dp),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = "Fechar demonstração",
+                        tint = Color.White
+                    )
+                }
+            }
+        }
     }
 }
 

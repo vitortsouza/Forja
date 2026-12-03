@@ -93,7 +93,12 @@ class RestTimerService : Service() {
                 )
                 updateNotification(0, totalSeconds, true)
                 notifyFinished()
-                delay(1500)
+                // Keep the finished notification visible for 30 seconds. It is
+                // replaced by the next rest or removed early by skip/dismiss.
+                delay(FINISHED_NOTIFICATION_MILLIS)
+                _state.value = RestTimerState()
+                NotificationManagerCompat.from(this@RestTimerService)
+                    .cancel(NOTIFICATION_ID)
                 ServiceCompat.stopForeground(this@RestTimerService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
             }
@@ -145,15 +150,16 @@ class RestTimerService : Service() {
             .setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .addAction(0, actionLabel, actionIntent)
 
         if (finished) {
             builder
                 .setOngoing(false)
                 .setAutoCancel(true)
                 .setShowWhen(false)
+                .setTimeoutAfter(FINISHED_NOTIFICATION_MILLIS)
         } else {
             builder
+                .addAction(0, actionLabel, actionIntent)
                 .setOngoing(true)
                 .setAutoCancel(false)
                 .setShowWhen(false)
@@ -232,6 +238,7 @@ class RestTimerService : Service() {
         private const val ACTION_SKIP = "com.pessoal.forja.REST_SKIP"
         private const val ACTION_DISMISS = "com.pessoal.forja.REST_DISMISS"
         private const val EXTRA_SECONDS = "seconds"
+        private const val FINISHED_NOTIFICATION_MILLIS = 30_000L
 
         private val _state = MutableStateFlow(RestTimerState())
         val state: StateFlow<RestTimerState> = _state.asStateFlow()

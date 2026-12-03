@@ -86,12 +86,14 @@ data class StretchSessionUi(
     val routineTitle: String,
     val stretches: List<StretchEntity>,
     val holdSeconds: Int,
+    val durations: List<Int> = emptyList(),
     val index: Int = 0,
     val remainingSeconds: Int = 30,
     val running: Boolean = true,
     val completedCount: Int = 0
 ) {
     val current: StretchEntity? get() = stretches.getOrNull(index)
+    val currentSeconds: Int get() = durations.getOrElse(index) { holdSeconds }
     val isLast: Boolean get() = index >= stretches.lastIndex
 }
 
@@ -620,11 +622,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startStretchSession(routine: StretchRoutineEntity) {
         viewModelScope.launch {
-            val stretches = repository.routineStretches(routine)
-            if (stretches.isEmpty()) {
+            val steps = repository.routineSteps(routine)
+            if (steps.isEmpty()) {
                 _uiState.update { it.copy(message = "Rotina sem exercícios.") }
                 return@launch
             }
+            val stretches = steps.map { it.stretch }
+            val durations = steps.map { it.seconds }
             val sessionId = repository.startStretchSession(routine, stretches.size)
             _uiState.update {
                 it.copy(
@@ -633,7 +637,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         routineTitle = routine.title,
                         stretches = stretches,
                         holdSeconds = routine.holdSeconds,
-                        remainingSeconds = routine.holdSeconds
+                        durations = durations,
+                        remainingSeconds = durations.firstOrNull() ?: routine.holdSeconds
                     )
                 )
             }
@@ -665,9 +670,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             finishStretchSession(completed)
         } else {
             updateStretchSession {
+                val nextIndex = it.index + 1
+                val defaultSeconds = it.holdSeconds
                 it.copy(
-                    index = it.index + 1,
-                    remainingSeconds = it.holdSeconds,
+                    index = nextIndex,
+                    remainingSeconds = it.durations.getOrElse(nextIndex) { defaultSeconds },
                     completedCount = completed,
                     running = true
                 )
@@ -682,9 +689,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun previousStretch() {
         updateStretchSession {
+            val newIndex = (it.index - 1).coerceAtLeast(0)
+            val defaultSeconds = it.holdSeconds
             it.copy(
-                index = (it.index - 1).coerceAtLeast(0),
-                remainingSeconds = it.holdSeconds
+                index = newIndex,
+                remainingSeconds = it.durations.getOrElse(newIndex) { defaultSeconds }
             )
         }
     }

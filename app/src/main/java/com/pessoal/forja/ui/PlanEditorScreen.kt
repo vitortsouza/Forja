@@ -62,7 +62,7 @@ fun PlanEditorScreen(
     onReplace: (Long, Long) -> Unit,
     onAdd: (Long) -> Unit
 ) {
-    var replaceId by remember { mutableStateOf<Long?>(null) }
+    var replaceRow by remember { mutableStateOf<PlanExerciseRow?>(null) }
     var addMode by remember { mutableStateOf(false) }
 
     BackHandler { onBack() }
@@ -107,7 +107,7 @@ fun PlanEditorScreen(
                     libraryExercise = library.firstOrNull { it.id == row.exerciseId },
                     onUpdate = onUpdate,
                     onRemove = { onRemove(row.planExerciseId) },
-                    onSwap = { replaceId = row.planExerciseId }
+                    onSwap = { replaceRow = row }
                 )
             }
 
@@ -136,15 +136,18 @@ fun PlanEditorScreen(
         }
     }
 
-    if (replaceId != null) {
+    val replacing = replaceRow
+    if (replacing != null) {
         ExercisePickerDialog(
             title = "Trocar exercício",
             exercises = library,
-            onDismiss = { replaceId = null },
+            priorityMuscleGroup = replacing.muscleGroup,
+            priorityBodyPart = library.firstOrNull { it.id == replacing.exerciseId }?.bodyPart,
+            onDismiss = { replaceRow = null },
             onPick = { exercise ->
-                val id = replaceId
-                replaceId = null
-                if (id != null) onReplace(id, exercise.id)
+                val planExerciseId = replacing.planExerciseId
+                replaceRow = null
+                onReplace(planExerciseId, exercise.id)
             }
         )
     }
@@ -276,6 +279,8 @@ private fun PlanExerciseEditorCard(
 fun ExercisePickerDialog(
     title: String,
     exercises: List<ExerciseEntity>,
+    priorityMuscleGroup: String? = null,
+    priorityBodyPart: String? = null,
     onDismiss: () -> Unit,
     onPick: (ExerciseEntity) -> Unit
 ) {
@@ -287,7 +292,15 @@ fun ExercisePickerDialog(
                 it.muscleGroup.contains(query, ignoreCase = true) ||
                 it.equipment.contains(query, ignoreCase = true)
         }
-        .sortedBy { it.name.lowercase() }
+        .sortedWith(
+            compareBy<ExerciseEntity> {
+                val sameMuscle = priorityMuscleGroup != null &&
+                    it.muscleGroup.equals(priorityMuscleGroup, ignoreCase = true)
+                val sameBodyPart = priorityBodyPart != null &&
+                    it.bodyPart.equals(priorityBodyPart, ignoreCase = true)
+                if (sameMuscle || sameBodyPart) 0 else 1
+            }.thenBy { it.name.lowercase() }
+        )
 
     AlertDialog(
         onDismissRequest = onDismiss,

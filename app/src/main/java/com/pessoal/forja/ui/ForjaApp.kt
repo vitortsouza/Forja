@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.SelfImprovement
@@ -43,13 +42,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pessoal.forja.MainViewModel
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.media.ExerciseMedia
-import com.pessoal.forja.media.StretchMedia
 
 private enum class AppScreen {
     HOME,
     LIBRARY,
     PROGRESS,
-    HISTORY,
     SETTINGS,
     WORKOUT,
     DETAIL,
@@ -180,7 +177,6 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     stretches = ui.stretches,
                     sessions = ui.stretchSessions,
                     streak = ui.stretchStreak,
-                    library = ui.library,
                     onStartRoutine = { routine ->
                         vm.startStretchSession(routine)
                         screen = AppScreen.STRETCH_SESSION
@@ -192,7 +188,6 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     if (session != null) {
                         StretchSessionScreen(
                             session = session,
-                            demo = session.current?.let { StretchMedia.match(it, ui.library) },
                             onSkip = vm::skipStretch,
                             onPrevious = vm::previousStretch,
                             onTogglePause = vm::toggleStretchPause,
@@ -249,7 +244,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                         vm.startWorkout()
                         screen = AppScreen.WORKOUT
                     },
-                    onOpenHistory = { screen = AppScreen.HISTORY },
+                    onOpenHistory = { screen = AppScreen.PROGRESS },
                     onEditPlan = { dayId ->
                         vm.openPlanEditor(dayId)
                         screen = AppScreen.PLAN_EDITOR
@@ -267,14 +262,22 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onToggleFavorite = vm::toggleFavorite
                 )
 
-                AppScreen.PROGRESS -> ProgressScreen(progress = ui.progress)
-
-                AppScreen.HISTORY -> HistoryScreen(
-                    history = ui.history,
-                    sessionDetail = ui.sessionDetail,
-                    onOpenSession = vm::openSession,
-                    onCloseSession = vm::closeSession
-                )
+                AppScreen.PROGRESS -> {
+                    if (ui.sessionDetail != null) {
+                        HistoryScreen(
+                            history = ui.history,
+                            sessionDetail = ui.sessionDetail,
+                            onOpenSession = vm::openSession,
+                            onCloseSession = vm::closeSession
+                        )
+                    } else {
+                        ProgressScreen(
+                            progress = ui.progress,
+                            history = ui.history,
+                            onOpenSession = vm::openSession
+                        )
+                    }
+                }
 
                 AppScreen.SETTINGS -> SettingsScreen(
                     settings = ui.settings,
@@ -432,21 +435,16 @@ private fun AppBottomBar(current: AppScreen, onSelect: (AppScreen) -> Unit) {
             selected = current == AppScreen.PROGRESS,
             onClick = { onSelect(AppScreen.PROGRESS) },
             icon = { Icon(Icons.Filled.BarChart, contentDescription = null) },
-            label = { Text("Progresso") },
+            label = { Text("Progresso", maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+            alwaysShowLabel = true,
             colors = navColors()
         )
         NavigationBarItem(
             selected = current == AppScreen.STRETCH,
             onClick = { onSelect(AppScreen.STRETCH) },
             icon = { Icon(Icons.Filled.SelfImprovement, contentDescription = null) },
-            label = { Text("Alongar") },
-            colors = navColors()
-        )
-        NavigationBarItem(
-            selected = current == AppScreen.HISTORY,
-            onClick = { onSelect(AppScreen.HISTORY) },
-            icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
-            label = { Text("Histórico") },
+            label = { Text("Alongar", maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+            alwaysShowLabel = true,
             colors = navColors()
         )
         NavigationBarItem(

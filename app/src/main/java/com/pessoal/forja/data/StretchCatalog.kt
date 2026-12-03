@@ -7,7 +7,13 @@ import org.json.JSONObject
 
 class StretchCatalog(private val context: Context) {
 
-    private fun load(): Pair<List<StretchEntity>, List<StretchRoutineEntity>> {
+    private data class CatalogData(
+        val version: Int,
+        val stretches: List<StretchEntity>,
+        val routines: List<StretchRoutineEntity>
+    )
+
+    private fun load(): CatalogData {
         val text = context.assets.open("stretches/stretches.json")
             .bufferedReader()
             .use { it.readText() }
@@ -27,7 +33,11 @@ class StretchCatalog(private val context: Context) {
                     areaKey = item.getString("areaKey"),
                     kind = item.optString("kind", "static"),
                     tips = item.optString("tips"),
-                    modifications = item.optString("modifications")
+                    modifications = item.optString("modifications"),
+                    instructions = item.optString("instructions"),
+                    bendId = item.optString("bendId"),
+                    imageAsset = item.optString("imageAsset").takeIf { it.isNotBlank() },
+                    videoAsset = item.optString("videoAsset").takeIf { it.isNotBlank() }
                 )
             )
         }
@@ -49,17 +59,35 @@ class StretchCatalog(private val context: Context) {
                     areaKey = item.getString("areaKey"),
                     holdSeconds = item.optInt("holdSeconds", 30),
                     stretchIds = idList.joinToString(","),
-                    isCustom = false
+                    isCustom = false,
+                    stepsJson = item.optJSONArray("steps")?.toString().orEmpty()
                 )
             )
         }
-        return stretches to routines
+        return CatalogData(root.optInt("version", 1), stretches, routines)
     }
 
     suspend fun ensureLoaded(dao: StretchDao) = withContext(Dispatchers.IO) {
-        if (dao.count() > 0) return@withContext
-        val (stretches, routines) = load()
-        dao.insertStretches(stretches)
-        dao.insertRoutines(routines)
+        val catalog = load()
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val installedVersion = prefs.getInt(KEY_VERSION, 0)
+        if (dao.count() > 0 && installedVersion == catalog.version) return@withContext
+
+        val stretchIds = catalog.stretches.map { it.id }
+        val routineIds = catalog.routines.map { it.id }
+        if (stretchIds.isNotEmpty()) {
+            dao.deleteStretchesNotIn(stretchIds)
+        }
+        dao.insertStretches(catalog.stretches)
+        dao.insertRoutines(catalog.routines)
+        if (routineIds.isNotEmpty()) {
+            dao.deleteBuiltInRoutinesNotIn(routineIds)
+        }
+        prefs.edit().putInt(KEY_VERSION, catalog.version).apply()
+    }
+
+    private companion object {
+        const val PREFS = "stretch_catalog"
+        const val KEY_VERSION = "version"
     }
 }

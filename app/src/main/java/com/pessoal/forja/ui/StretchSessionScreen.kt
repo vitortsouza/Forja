@@ -4,10 +4,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,13 +32,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pessoal.forja.StretchSessionUi
-import com.pessoal.forja.data.ExerciseEntity
 import java.util.Locale
 
 @Composable
 fun StretchSessionScreen(
     session: StretchSessionUi,
-    demo: ExerciseEntity?,
     onSkip: () -> Unit,
     onPrevious: () -> Unit,
     onTogglePause: () -> Unit,
@@ -88,21 +86,13 @@ fun StretchSessionScreen(
 
         Spacer(Modifier.weight(1f))
         if (current != null) {
-            if (demo != null) {
-                ExerciseThumbFor(
-                    exercise = demo,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp)
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "Toque na imagem para ver o vídeo",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-            }
+            StretchMediaPanel(
+                stretch = current,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(150.dp)
+            )
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = current.name,
                 style = MaterialTheme.typography.headlineSmall,
@@ -138,7 +128,7 @@ fun StretchSessionScreen(
         Spacer(Modifier.height(24.dp))
         Box(contentAlignment = Alignment.Center) {
             CircularProgressIndicator(
-                progress = session.remainingSeconds.toFloat() / session.holdSeconds.coerceAtLeast(1),
+                progress = session.remainingSeconds.toFloat() / session.currentSeconds.coerceAtLeast(1),
                 modifier = Modifier.size(200.dp),
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,

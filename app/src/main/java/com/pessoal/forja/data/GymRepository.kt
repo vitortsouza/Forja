@@ -476,10 +476,36 @@ class GymRepository(context: Context) {
     suspend fun loadStretchRoutines(): List<StretchRoutineEntity> = stretchDao.getRoutines()
 
     suspend fun routineStretches(routine: StretchRoutineEntity): List<StretchEntity> {
-        val ids = routine.stretchIds.split(",").mapNotNull { it.trim().toIntOrNull() }
-        if (ids.isEmpty()) return emptyList()
-        val byId = stretchDao.getStretchesByIds(ids).associateBy { it.id }
-        return ids.mapNotNull { byId[it] }
+        return routineSteps(routine).map { it.stretch }
+    }
+
+    suspend fun routineSteps(routine: StretchRoutineEntity): List<StretchStep> {
+        val entries = ArrayList<Pair<Int, Int>>()
+        if (routine.stepsJson.isNotBlank()) {
+            try {
+                val array = org.json.JSONArray(routine.stepsJson)
+                for (i in 0 until array.length()) {
+                    val item = array.getJSONObject(i)
+                    val id = item.optInt("stretchId", -1)
+                    if (id >= 0) {
+                        entries.add(id to item.optInt("seconds", routine.holdSeconds))
+                    }
+                }
+            } catch (_: Throwable) {
+                entries.clear()
+            }
+        }
+        if (entries.isEmpty()) {
+            routine.stretchIds.split(",").forEach { raw ->
+                raw.trim().toIntOrNull()?.let { entries.add(it to routine.holdSeconds) }
+            }
+        }
+        if (entries.isEmpty()) return emptyList()
+        val byId = stretchDao.getStretchesByIds(entries.map { it.first }.distinct())
+            .associateBy { it.id }
+        return entries.mapNotNull { (id, seconds) ->
+            byId[id]?.let { StretchStep(it, seconds.coerceIn(5, 300)) }
+        }
     }
 
     suspend fun startStretchSession(routine: StretchRoutineEntity, total: Int): Long {

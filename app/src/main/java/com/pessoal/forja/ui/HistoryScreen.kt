@@ -258,7 +258,7 @@ private fun StatCard(value: String, label: String, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun HistoryCard(session: WorkoutSessionEntity, onClick: () -> Unit) {
+internal fun HistoryCard(session: WorkoutSessionEntity, onClick: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()

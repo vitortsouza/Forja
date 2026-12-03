@@ -166,7 +166,11 @@ data class StretchEntity(
     val areaKey: String,
     val kind: String = "static",
     val tips: String = "",
-    val modifications: String = ""
+    val modifications: String = "",
+    val instructions: String = "",
+    val bendId: String = "",
+    val imageAsset: String? = null,
+    val videoAsset: String? = null
 )
 
 @Entity(tableName = "stretch_routines")
@@ -179,7 +183,13 @@ data class StretchRoutineEntity(
     val areaKey: String,
     val holdSeconds: Int = 30,
     val stretchIds: String = "",
-    val isCustom: Boolean = false
+    val isCustom: Boolean = false,
+    val stepsJson: String = ""
+)
+
+data class StretchStep(
+    val stretch: StretchEntity,
+    val seconds: Int
 )
 
 @Entity(tableName = "stretch_sessions")

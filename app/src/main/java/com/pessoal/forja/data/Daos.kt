@@ -263,6 +263,12 @@ interface StretchDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRoutines(items: List<StretchRoutineEntity>)
 
+    @Query("DELETE FROM stretches WHERE id NOT IN (:ids)")
+    suspend fun deleteStretchesNotIn(ids: List<Int>)
+
+    @Query("DELETE FROM stretch_routines WHERE isCustom = 0 AND id NOT IN (:ids)")
+    suspend fun deleteBuiltInRoutinesNotIn(ids: List<String>)
+
     @Query("SELECT * FROM stretches ORDER BY name")
     suspend fun getStretches(): List<StretchEntity>
 

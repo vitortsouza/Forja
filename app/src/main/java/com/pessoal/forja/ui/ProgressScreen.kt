@@ -27,10 +27,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pessoal.forja.data.ProgressData
+import com.pessoal.forja.data.WorkoutSessionEntity
 import java.util.Locale
 
 @Composable
-fun ProgressScreen(progress: ProgressData) {
+fun ProgressScreen(
+    progress: ProgressData,
+    history: List<WorkoutSessionEntity>,
+    onOpenSession: (Long) -> Unit
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 28.dp),
@@ -187,6 +192,35 @@ fun ProgressScreen(progress: ProgressData) {
                         }
                     }
                 }
+            }
+        }
+
+        item {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "HISTÓRICO",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        if (history.isEmpty()) {
+            item {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surface
+                ) {
+                    Text(
+                        text = "Nenhum treino concluído ainda.",
+                        modifier = Modifier.padding(20.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        } else {
+            items(history, key = { "history:${it.id}" }) { session ->
+                HistoryCard(session = session, onClick = { onOpenSession(session.id) })
             }
         }
     }
