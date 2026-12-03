@@ -22,8 +22,10 @@ import com.pessoal.forja.data.WorkoutSessionEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 import com.pessoal.forja.media.MediaDownloadState
 import com.pessoal.forja.reminder.ReminderScheduler
+import com.pessoal.forja.service.StretchTimerService
 import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
+import com.pessoal.forja.widget.ForjaWidgetProvider
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -204,6 +206,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun saveManualWorkout(title: String, completedAt: Long, durationMinutes: Int) {
+        viewModelScope.launch {
+            repository.saveManualWorkout(title, completedAt, durationMinutes)
+            val data = repository.loadDashboard()
+            val progress = repository.loadProgress()
+            _uiState.update {
+                it.copy(
+                    history = data.history,
+                    progress = progress,
+                    message = "Treino manual registrado."
+                )
+            }
+            ForjaWidgetProvider.refresh(getApplication())
+        }
+    }
+
     fun saveCardio(item: CardioSessionEntity) {
         viewModelScope.launch {
             repository.saveCardio(item)
@@ -297,6 +315,61 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         letter = day.letter,
                         title = day.title,
                         tip = day.tip,
+                        week = state.week,
+                        cycle = state.cycle,
+                        startedAt = System.currentTimeMillis(),
+                        exercises = exercises
+                    ),
+                    rest = RestUi(),
+                    message = null
+                )
+            }
+        }
+    }
+
+    fun startQuickWorkout(exerciseIds: List<Long>) {
+        val state = _uiState.value
+        val selected = exerciseIds.distinct().mapNotNull { id ->
+            state.library.firstOrNull { it.id == id }
+        }
+        if (selected.isEmpty()) {
+            _uiState.update { it.copy(message = "Escolha ao menos um exercício.") }
+            return
+        }
+        viewModelScope.launch {
+            val defaultRest = state.settings.defaultRestSeconds
+            val exercises = selected.mapIndexed { index, exercise ->
+                val last = repository.lastSetForExercise(exercise.id)
+                val defaultWeight = last?.weightKg?.takeIf { it > 0.0 }?.let(::formatWeight) ?: ""
+                val defaultReps = last?.reps?.takeIf { it > 0 }?.toString() ?: exercise.defaultReps
+                val sets = exercise.defaultSets.coerceIn(1, 10)
+                ActiveExercise(
+                    planExerciseId = -(index + 1L),
+                    exerciseId = exercise.id,
+                    name = exercise.name,
+                    muscleGroup = exercise.muscleGroup,
+                    equipment = exercise.equipment,
+                    sets = sets,
+                    reps = defaultReps,
+                    isCardio = exercise.isCardio,
+                    measureMode = exercise.measureMode,
+                    restSeconds = exercise.defaultRestSeconds.coerceIn(5, 600)
+                        .takeIf { it != 60 } ?: defaultRest,
+                    setsData = (1..sets).map { number ->
+                        SetEntry(number = number, weight = defaultWeight, reps = defaultReps)
+                    }
+                )
+            }
+            val totalSets = exercises.sumOf { it.setsData.size }
+            val sessionId = repository.startQuickSession(totalSets)
+            _uiState.update {
+                it.copy(
+                    workout = WorkoutUi(
+                        sessionId = sessionId,
+                        dayId = -1,
+                        letter = "R",
+                        title = "Treino rápido",
+                        tip = "",
                         week = state.week,
                         cycle = state.cycle,
                         startedAt = System.currentTimeMillis(),
@@ -446,11 +519,44 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val state = _uiState.value
         val workout = state.workout ?: return
         if (state.saving) return
-        val day = state.days.firstOrNull { it.id == workout.dayId } ?: return
+
+        val plannedDay = if (workout.dayId > 0) {
+            state.days.firstOrNull { it.id == workout.dayId }
+        } else {
+            null
+        }
+        if (workout.dayId > 0 && plannedDay == null) {
+            _uiState.update { it.copy(message = "Treino do plano não encontrado.") }
+            return
+        }
 
         RestTimerService.dismiss(getApplication())
         _uiState.update { it.copy(saving = true, rest = RestUi()) }
 
+        if (workout.dayId <= 0) {
+            viewModelScope.launch {
+                val result = repository.finishQuickSession(workout.sessionId)
+                val data = repository.loadDashboard()
+                val progress = repository.loadProgress()
+                _uiState.update {
+                    it.copy(
+                        saving = false,
+                        workout = null,
+                        week = data.week,
+                        cycle = data.cycle,
+                        days = data.days,
+                        completedDays = data.completedDays,
+                        history = data.history,
+                        progress = progress,
+                        message = result.message
+                    )
+                }
+                ForjaWidgetProvider.refresh(getApplication())
+            }
+            return
+        }
+
+        val day = plannedDay ?: return
         viewModelScope.launch {
             val result = repository.finishSession(
                 sessionId = workout.sessionId,
@@ -473,6 +579,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     message = result.message
                 )
             }
+            ForjaWidgetProvider.refresh(getApplication())
         }
     }
 
@@ -695,6 +802,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 )
             }
+            StretchTimerService.start(getApplication(), routine.title)
             playStretchBeep()
             runStretchTimer()
         }
@@ -758,6 +866,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun finishStretchSession(completed: Int? = null) {
         val session = _uiState.value.stretchSession ?: return
         stretchJob?.cancel()
+        StretchTimerService.stop(getApplication())
         viewModelScope.launch {
             repository.finishStretchSession(session.sessionId, completed ?: session.completedCount)
             val sessions = repository.stretchSessions()

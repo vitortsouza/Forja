@@ -35,6 +35,15 @@
                 android:value="Contagem regressiva de descanso entre séries de treino" />
         </service>
 
+        <service
+            android:name=".service.StretchTimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Contagem regressiva de rotina de alongamento" />
+        </service>
+
         <receiver
             android:name=".widget.ForjaWidgetProvider"
             android:exported="false"

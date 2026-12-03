@@ -65,7 +65,10 @@ data class ProgressData(
     val totalSets: Int,
     val totalVolume: Double,
     val records: List<PersonalRecordRow>,
-    val volumeWeeks: List<VolumeWeekRow>
+    val volumeWeeks: List<VolumeWeekRow>,
+    val dailyStreak: Int = 0,
+    val totalMinutes: Int = 0,
+    val weekMinutes: Int = 0
 )
 
 data class SessionDetail(
@@ -181,6 +184,49 @@ class GymRepository(context: Context) {
                 setsTotal = day.totalSets
             )
         )
+    }
+
+    suspend fun startQuickSession(totalSets: Int): Long {
+        val now = System.currentTimeMillis()
+        return sessionDao.insertSession(
+            WorkoutSessionEntity(
+                planDayId = 0,
+                cycle = 0,
+                week = 0,
+                dayIndex = -1,
+                letter = "R",
+                title = "Treino rápido",
+                status = "in_progress",
+                startedAt = now,
+                completedAt = 0,
+                durationSeconds = 0,
+                setsCompleted = 0,
+                setsTotal = totalSets
+            )
+        )
+    }
+
+    suspend fun finishQuickSession(sessionId: Long): WorkoutResult {
+        val session = sessionDao.getById(sessionId)
+            ?: return WorkoutResult("Sessão não encontrada.", 0, 0)
+        val setsDone = sessionDao.countSets(sessionId)
+        val now = System.currentTimeMillis()
+        val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
+        val status = if (setsDone > 0) "completed" else "partial"
+        sessionDao.updateSession(
+            session.copy(
+                status = status,
+                completedAt = now,
+                durationSeconds = duration,
+                setsCompleted = setsDone
+            )
+        )
+        val message = if (setsDone > 0) {
+            "Treino rápido concluído com $setsDone séries."
+        } else {
+            "Nenhuma série concluída. Treino rápido descartado."
+        }
+        return WorkoutResult(message, 0, 0)
     }
 
     suspend fun saveSet(
@@ -314,13 +360,35 @@ class GymRepository(context: Context) {
         }
     }
 
-    suspend fun loadProgress(): ProgressData = ProgressData(
-        totalWorkouts = sessionDao.completedCount(),
-        totalSets = sessionDao.totalSets(),
-        totalVolume = sessionDao.totalVolume(),
-        records = sessionDao.personalRecords(),
-        volumeWeeks = sessionDao.volumeByWeek()
-    )
+    suspend fun loadProgress(): ProgressData {
+        val workouts = sessionDao.getAll().filter {
+            it.status == "completed" && it.completedAt > 0
+        }
+        val cardio = cardioDao.getAll()
+        val stretchDays = stretchDao.completedTimestamps()
+        val timestamps = workouts.map { it.completedAt } +
+            cardio.map { it.performedAt } +
+            stretchDays
+        val weekStart = currentWeekStart()
+        val workoutMinutes = workouts.sumOf { it.durationSeconds } / 60
+        val cardioMinutes = cardio.sumOf { it.durationSeconds } / 60
+        val weekWorkoutMinutes = workouts
+            .filter { it.completedAt >= weekStart }
+            .sumOf { it.durationSeconds } / 60
+        val weekCardioMinutes = cardio
+            .filter { it.performedAt >= weekStart }
+            .sumOf { it.durationSeconds } / 60
+        return ProgressData(
+            totalWorkouts = sessionDao.completedCount(),
+            totalSets = sessionDao.totalSets(),
+            totalVolume = sessionDao.totalVolume(),
+            records = sessionDao.personalRecords(),
+            volumeWeeks = sessionDao.volumeByWeek(),
+            dailyStreak = streakFrom(timestamps),
+            totalMinutes = workoutMinutes + cardioMinutes,
+            weekMinutes = weekWorkoutMinutes + weekCardioMinutes
+        )
+    }
 
     suspend fun loadSettings(): SettingsData {
         val state = stateDao.get() ?: AppStateEntity().also { stateDao.upsert(it) }
@@ -503,6 +571,26 @@ class GymRepository(context: Context) {
 
     suspend fun deleteCardio(id: Long) = cardioDao.delete(id)
 
+    suspend fun saveManualWorkout(title: String, completedAt: Long, durationMinutes: Int) {
+        sessionDao.insertSession(
+            WorkoutSessionEntity(
+                planDayId = 0,
+                cycle = 0,
+                week = 0,
+                dayIndex = -1,
+                letter = "M",
+                title = title.ifBlank { "Treino manual" },
+                status = "completed",
+                startedAt = completedAt,
+                completedAt = completedAt,
+                durationSeconds = (durationMinutes.coerceIn(1, 600)) * 60,
+                setsCompleted = 0,
+                setsTotal = 0,
+                notes = "Registro manual"
+            )
+        )
+    }
+
     suspend fun loadStretches(): List<StretchEntity> = stretchDao.getStretches()
 
     suspend fun loadStretchRoutines(): List<StretchRoutineEntity> = stretchDao.getRoutines()
@@ -563,32 +651,7 @@ class GymRepository(context: Context) {
 
     suspend fun stretchSessions(): List<StretchSessionEntity> = stretchDao.getSessions()
 
-    suspend fun stretchStreak(): Int {
-        val days = stretchDao.completedTimestamps()
-            .map { dayKey(it) }
-            .distinct()
-            .sortedDescending()
-        if (days.isEmpty()) return 0
-        var streak = 0
-        var expected = dayKey(System.currentTimeMillis())
-        for (day in days) {
-            if (day == expected) {
-                streak++
-                expected = previousDay(expected)
-            } else if (streak == 0) {
-                expected = previousDay(expected)
-                if (day == expected) {
-                    streak++
-                    expected = previousDay(expected)
-                } else {
-                    break
-                }
-            } else {
-                break
-            }
-        }
-        return streak
-    }
+    suspend fun stretchStreak(): Int = streakFrom(stretchDao.completedTimestamps())
 
     suspend fun saveCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
         val id = "custom-${System.currentTimeMillis()}"
@@ -658,6 +721,45 @@ class GymRepository(context: Context) {
         if (timestamp <= 0) return ""
         return java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
             .format(java.util.Date(timestamp))
+    }
+
+    private fun streakFrom(timestamps: List<Long>): Int {
+        val days = timestamps
+            .filter { it > 0 }
+            .map { dayKey(it) }
+            .distinct()
+            .sortedDescending()
+        if (days.isEmpty()) return 0
+        var streak = 0
+        var expected = dayKey(System.currentTimeMillis())
+        for (day in days) {
+            if (day == expected) {
+                streak++
+                expected = previousDay(expected)
+            } else if (streak == 0) {
+                expected = previousDay(expected)
+                if (day == expected) {
+                    streak++
+                    expected = previousDay(expected)
+                } else {
+                    break
+                }
+            } else {
+                break
+            }
+        }
+        return streak
+    }
+
+    private fun currentWeekStart(): Long {
+        val calendar = java.util.Calendar.getInstance()
+        calendar.set(java.util.Calendar.HOUR_OF_DAY, 0)
+        calendar.set(java.util.Calendar.MINUTE, 0)
+        calendar.set(java.util.Calendar.SECOND, 0)
+        calendar.set(java.util.Calendar.MILLISECOND, 0)
+        val daysFromMonday = (calendar.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7
+        calendar.add(java.util.Calendar.DAY_OF_MONTH, -daysFromMonday)
+        return calendar.timeInMillis
     }
 
     private fun dayKey(timestamp: Long): String {

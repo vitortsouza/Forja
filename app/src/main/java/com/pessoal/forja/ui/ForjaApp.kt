@@ -55,7 +55,8 @@ private enum class AppScreen {
     STATS,
     STRETCH,
     STRETCH_SESSION,
-    CARDIO
+    CARDIO,
+    QUICK_WORKOUT
 }
 
 @Composable
@@ -122,6 +123,16 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         screen = AppScreen.HOME
     }
 
+    BackHandler(enabled = screen == AppScreen.QUICK_WORKOUT) {
+        screen = AppScreen.HOME
+    }
+
+    LaunchedEffect(ui.workout?.sessionId) {
+        if (screen == AppScreen.QUICK_WORKOUT && ui.workout != null) {
+            screen = AppScreen.WORKOUT
+        }
+    }
+
     if (ui.loading && ui.days.isEmpty()) {
         LoadingScreen()
         return
@@ -160,7 +171,8 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         bottomBar = {
             if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL &&
                 screen != AppScreen.PLAN_EDITOR && screen != AppScreen.STATS &&
-                screen != AppScreen.STRETCH_SESSION && screen != AppScreen.CARDIO
+                screen != AppScreen.STRETCH_SESSION && screen != AppScreen.CARDIO &&
+                screen != AppScreen.QUICK_WORKOUT
             ) {
                 AppBottomBar(
                     current = screen,
@@ -177,6 +189,12 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
             when (screen) {
                 AppScreen.ONBOARDING -> Unit
 
+                AppScreen.QUICK_WORKOUT -> QuickWorkoutScreen(
+                    library = ui.library,
+                    onBack = { screen = AppScreen.HOME },
+                    onStart = vm::startQuickWorkout
+                )
+
                 AppScreen.CARDIO -> CardioScreen(
                     sessions = ui.cardio,
                     onSave = vm::saveCardio,
@@ -192,7 +210,9 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onStartRoutine = { routine ->
                         vm.startStretchSession(routine)
                         screen = AppScreen.STRETCH_SESSION
-                    }
+                    },
+                    onCreateRoutine = vm::createCustomRoutine,
+                    onDeleteRoutine = vm::deleteStretchRoutine
                 )
 
                 AppScreen.STRETCH_SESSION -> {
@@ -258,6 +278,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     },
                     onOpenHistory = { screen = AppScreen.PROGRESS },
                     onOpenCardio = { screen = AppScreen.CARDIO },
+                    onOpenQuickWorkout = { screen = AppScreen.QUICK_WORKOUT },
                     onEditPlan = { dayId ->
                         vm.openPlanEditor(dayId)
                         screen = AppScreen.PLAN_EDITOR
@@ -288,7 +309,8 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                             progress = ui.progress,
                             history = ui.history,
                             cardio = ui.cardio,
-                            onOpenSession = vm::openSession
+                            onOpenSession = vm::openSession,
+                            onSaveManual = vm::saveManualWorkout
                         )
                     }
                 }

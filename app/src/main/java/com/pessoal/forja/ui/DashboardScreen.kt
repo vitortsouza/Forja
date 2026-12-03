@@ -54,6 +54,7 @@ fun DashboardScreen(
     onStartWorkout: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenCardio: () -> Unit,
+    onOpenQuickWorkout: () -> Unit,
     onEditPlan: (Long) -> Unit,
     onRefresh: () -> Unit
 ) {
@@ -90,6 +91,8 @@ fun DashboardScreen(
         }
 
         Spacer(Modifier.height(14.dp))
+        QuickWorkoutShortcutCard(onOpenQuickWorkout)
+        Spacer(Modifier.height(10.dp))
         CardioShortcutCard(onOpenCardio)
         Spacer(Modifier.height(14.dp))
         SetupCard()
@@ -405,6 +408,35 @@ private fun EmptyPlanCard(onRefresh: () -> Unit) {
                 )
                 Spacer(Modifier.width(8.dp))
                 Text("Atualizar plano")
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuickWorkoutShortcutCard(onOpen: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "TREINO RÁPIDO",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "Monte uma sessão sem mudar o plano",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            TextButton(onClick = onOpen) {
+                Text("Montar")
             }
         }
     }

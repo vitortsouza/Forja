@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
@@ -59,11 +60,18 @@ fun StretchHomeScreen(
     stretches: List<StretchEntity>,
     sessions: List<StretchSessionEntity>,
     streak: Int,
-    onStartRoutine: (StretchRoutineEntity) -> Unit
+    onStartRoutine: (StretchRoutineEntity) -> Unit,
+    onCreateRoutine: (String, List<Int>, Int) -> Unit,
+    onDeleteRoutine: (String) -> Unit
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf("Todos") }
     var selectedStretch by remember { mutableStateOf<StretchEntity?>(null) }
+    var showCreate by remember { mutableStateOf(false) }
+    var newTitle by remember { mutableStateOf("") }
+    var newQuery by remember { mutableStateOf("") }
+    var newHold by remember { mutableStateOf(30) }
+    var selectedIds by remember { mutableStateOf<Set<Int>>(emptySet()) }
     val areas = listOf("Todos") + routines.map { it.area }.distinct().sorted()
     val filteredRoutines = routines.filter { filter == "Todos" || it.area == filter }
     val filteredStretches = stretches.filter {
@@ -118,12 +126,24 @@ fun StretchHomeScreen(
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(
-                text = "ROTINAS",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "ROTINAS",
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                TextButton(onClick = {
+                    newTitle = ""
+                    newQuery = ""
+                    newHold = 30
+                    selectedIds = emptySet()
+                    showCreate = true
+                }) {
+                    Text("Criar rotina")
+                }
+            }
+            Spacer(Modifier.height(2.dp))
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -139,7 +159,11 @@ fun StretchHomeScreen(
         }
 
         items(filteredRoutines.take(30), key = { it.id }) { routine ->
-            RoutineCard(routine = routine, onStart = { onStartRoutine(routine) })
+            RoutineCard(
+                routine = routine,
+                onStart = { onStartRoutine(routine) },
+                onDelete = if (routine.isCustom) ({ onDeleteRoutine(routine.id) }) else null
+            )
         }
 
         item {
@@ -248,6 +272,93 @@ fun StretchHomeScreen(
         }
     }
 
+    if (showCreate) {
+        val options = stretches.filter {
+            newQuery.isBlank() || it.name.contains(newQuery, ignoreCase = true)
+        }.take(80)
+        AlertDialog(
+            onDismissRequest = { showCreate = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Nova rotina") },
+            text = {
+                Column(
+                    modifier = Modifier.height(430.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    OutlinedTextField(
+                        value = newTitle,
+                        onValueChange = { newTitle = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Nome da rotina") },
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = newQuery,
+                        onValueChange = { newQuery = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Buscar alongamento") },
+                        singleLine = true
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(15, 30, 45, 60).forEach { seconds ->
+                            FilterChip(
+                                selected = newHold == seconds,
+                                onClick = { newHold = seconds },
+                                label = { Text("${seconds}s") }
+                            )
+                        }
+                    }
+                    Text(
+                        text = "${selectedIds.size} selecionados",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    LazyColumn(modifier = Modifier.weight(1f)) {
+                        items(options, key = { it.id }) { item ->
+                            val selected = item.id in selectedIds
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 2.dp)
+                                    .clickable {
+                                        selectedIds = if (selected) {
+                                            selectedIds - item.id
+                                        } else {
+                                            selectedIds + item.id
+                                        }
+                                    },
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceVariant
+                                }
+                            ) {
+                                Text(
+                                    text = item.name,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = newTitle.isNotBlank() && selectedIds.isNotEmpty(),
+                    onClick = {
+                        onCreateRoutine(newTitle, selectedIds.sorted(), newHold)
+                        showCreate = false
+                    }
+                ) { Text("Criar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreate = false }) { Text("Cancelar") }
+            }
+        )
+    }
+
     val stretch = selectedStretch
     if (stretch != null) {
         AlertDialog(
@@ -292,7 +403,8 @@ fun StretchHomeScreen(
 @Composable
 private fun RoutineCard(
     routine: StretchRoutineEntity,
-    onStart: () -> Unit
+    onStart: () -> Unit,
+    onDelete: (() -> Unit)? = null
 ) {
     val count = routine.stretchIds.split(",").filter { it.isNotBlank() }.size
     Surface(
@@ -313,6 +425,11 @@ private fun RoutineCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+                if (onDelete != null) {
+                    IconButton(onClick = onDelete) {
+                        Icon(Icons.Filled.Delete, contentDescription = "Excluir rotina")
+                    }
                 }
                 Button(onClick = onStart) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)

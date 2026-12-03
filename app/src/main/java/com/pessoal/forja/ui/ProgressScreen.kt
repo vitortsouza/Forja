@@ -1,5 +1,6 @@
 package com.pessoal.forja.ui
 
+import android.app.DatePickerDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,12 +17,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.pessoal.forja.data.CardioSessionEntity
 import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.WorkoutSessionEntity
+import java.util.Calendar
 import java.util.Locale
 
 @Composable
@@ -36,8 +47,15 @@ fun ProgressScreen(
     progress: ProgressData,
     history: List<WorkoutSessionEntity>,
     cardio: List<CardioSessionEntity>,
-    onOpenSession: (Long) -> Unit
+    onOpenSession: (Long) -> Unit,
+    onSaveManual: (String, Long, Int) -> Unit
 ) {
+    var showManual by remember { mutableStateOf(false) }
+    var manualTitle by remember { mutableStateOf("") }
+    var manualMinutes by remember { mutableStateOf("45") }
+    var manualDate by remember { mutableStateOf(System.currentTimeMillis()) }
+    val context = LocalContext.current
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 28.dp),
@@ -60,6 +78,37 @@ fun ProgressScreen(
                 ProgressStat("${progress.totalWorkouts}", "treinos", Modifier.weight(1f))
                 ProgressStat("${progress.totalSets}", "séries", Modifier.weight(1f))
                 ProgressStat(formatVolume(progress.totalVolume), "kg volume", Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ProgressStat("${progress.dailyStreak}", "dias seguidos", Modifier.weight(1f))
+                ProgressStat("${progress.weekMinutes}", "min na semana", Modifier.weight(1f))
+                ProgressStat("${progress.totalMinutes}", "min no total", Modifier.weight(1f))
+            }
+        }
+
+        item {
+            Surface(
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.surface
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "TREINO MANUAL",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Registre um treino feito em outro lugar ou uma data passada.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = { showManual = true }) {
+                        Text("Registrar treino manual")
+                    }
+                }
             }
         }
 
@@ -265,6 +314,70 @@ fun ProgressScreen(
                 HistoryCard(session = session, onClick = { onOpenSession(session.id) })
             }
         }
+    }
+
+    if (showManual) {
+        val date = Calendar.getInstance().apply { timeInMillis = manualDate }
+        val dateText = String.format(
+            Locale.US,
+            "%02d/%02d/%04d",
+            date.get(Calendar.DAY_OF_MONTH),
+            date.get(Calendar.MONTH) + 1,
+            date.get(Calendar.YEAR)
+        )
+        AlertDialog(
+            onDismissRequest = { showManual = false },
+            title = { Text("Treino manual") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = manualTitle,
+                        onValueChange = { manualTitle = it },
+                        label = { Text("Título") },
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = manualMinutes,
+                        onValueChange = { manualMinutes = it },
+                        label = { Text("Duração (min)") },
+                        singleLine = true
+                    )
+                    TextButton(onClick = {
+                        val picked = Calendar.getInstance().apply { timeInMillis = manualDate }
+                        DatePickerDialog(
+                            context,
+                            { _, year, month, dayOfMonth ->
+                                manualDate = Calendar.getInstance().apply {
+                                    set(Calendar.YEAR, year)
+                                    set(Calendar.MONTH, month)
+                                    set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                                    set(Calendar.HOUR_OF_DAY, 12)
+                                    set(Calendar.MINUTE, 0)
+                                }.timeInMillis
+                            },
+                            picked.get(Calendar.YEAR),
+                            picked.get(Calendar.MONTH),
+                            picked.get(Calendar.DAY_OF_MONTH)
+                        ).show()
+                    }) {
+                        Text("Data: $dateText")
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onSaveManual(
+                        manualTitle,
+                        manualDate,
+                        manualMinutes.toIntOrNull() ?: 45
+                    )
+                    showManual = false
+                }) { Text("Salvar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showManual = false }) { Text("Cancelar") }
+            }
+        )
     }
 }
 
