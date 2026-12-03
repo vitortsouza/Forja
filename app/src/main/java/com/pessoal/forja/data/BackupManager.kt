@@ -16,10 +16,11 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
     private val stateDao = db.stateDao()
     private val sessionDao = db.sessionDao()
     private val profileDao = db.userProfileDao()
+    private val cardioDao = db.cardioDao()
 
     suspend fun export(uri: Uri): Int = withContext(Dispatchers.IO) {
         val root = JSONObject()
-        root.put("version", 2)
+        root.put("version", 3)
         root.put("exportedAt", System.currentTimeMillis())
         root.put("exercises", exercisesJson(exerciseDao.getAll()))
         root.put("planDays", planDaysJson(planDao.getAllDays()))
@@ -29,6 +30,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         root.put("setRecords", setRecordsJson(db.querySetRecords()))
         root.put("favorites", JSONArray(favoriteDao.getAllIds()))
         profileDao.get()?.let { root.put("profile", profileJson(it)) }
+        root.put("cardio", cardioJson(cardioDao.getAll()))
 
         context.contentResolver.openOutputStream(uri)?.use { output ->
             output.write(root.toString(2).toByteArray(Charsets.UTF_8))
@@ -53,6 +55,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         val favorites = parseFavorites(root.optJSONArray("favorites"))
         val appState = root.optJSONObject("appState")?.let(::parseAppState)
         val profile = root.optJSONObject("profile")?.let(::parseProfile)
+        val cardio = parseCardio(root.optJSONArray("cardio"))
 
         db.withTransaction {
             exerciseDao.deleteAll()
@@ -63,6 +66,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             sessionDao.deleteAllSets()
             sessionDao.deleteAllSessions()
             profileDao.deleteAll()
+            cardioDao.deleteAll()
 
             if (exercises.isNotEmpty()) exerciseDao.insertAll(exercises)
             planDays.forEach { planDao.insertDay(it) }
@@ -72,6 +76,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             if (setRecords.isNotEmpty()) sessionDao.insertSetRecords(setRecords)
             if (favorites.isNotEmpty()) favoriteDao.addAll(favorites)
             profile?.let { profileDao.upsert(it) }
+            cardio.forEach { cardioDao.insert(it) }
         }
         setRecords.size
     }
@@ -209,6 +214,40 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         put("heightCm", item.heightCm)
         put("weightKg", item.weightKg)
         put("unit", item.unit)
+    }
+
+    private fun cardioJson(items: List<CardioSessionEntity>): JSONArray {
+        val array = JSONArray()
+        items.forEach { item ->
+            array.put(JSONObject().apply {
+                put("id", item.id)
+                put("activity", item.activity)
+                put("performedAt", item.performedAt)
+                put("durationSeconds", item.durationSeconds)
+                put("distanceMeters", item.distanceMeters)
+                put("inclinePercent", item.inclinePercent)
+                put("calories", item.calories)
+                put("notes", item.notes)
+            })
+        }
+        return array
+    }
+
+    private fun parseCardio(array: JSONArray?): List<CardioSessionEntity> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).map { index ->
+            val item = array.getJSONObject(index)
+            CardioSessionEntity(
+                id = item.optLong("id"),
+                activity = item.optString("activity", "Cardio"),
+                performedAt = item.optLong("performedAt", System.currentTimeMillis()),
+                durationSeconds = item.optInt("durationSeconds", 60),
+                distanceMeters = item.optInt("distanceMeters"),
+                inclinePercent = item.optDouble("inclinePercent"),
+                calories = item.optInt("calories"),
+                notes = item.optString("notes")
+            )
+        }
     }
 
     private fun parseExercises(array: JSONArray?): List<ExerciseEntity> {

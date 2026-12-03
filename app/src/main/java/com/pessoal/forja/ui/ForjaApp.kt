@@ -54,7 +54,8 @@ private enum class AppScreen {
     PLAN_EDITOR,
     STATS,
     STRETCH,
-    STRETCH_SESSION
+    STRETCH_SESSION,
+    CARDIO
 }
 
 @Composable
@@ -117,6 +118,10 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         screen = AppScreen.STRETCH
     }
 
+    BackHandler(enabled = screen == AppScreen.CARDIO) {
+        screen = AppScreen.HOME
+    }
+
     if (ui.loading && ui.days.isEmpty()) {
         LoadingScreen()
         return
@@ -155,7 +160,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         bottomBar = {
             if (screen != AppScreen.WORKOUT && screen != AppScreen.DETAIL &&
                 screen != AppScreen.PLAN_EDITOR && screen != AppScreen.STATS &&
-                screen != AppScreen.STRETCH_SESSION
+                screen != AppScreen.STRETCH_SESSION && screen != AppScreen.CARDIO
             ) {
                 AppBottomBar(
                     current = screen,
@@ -171,6 +176,13 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         ) {
             when (screen) {
                 AppScreen.ONBOARDING -> Unit
+
+                AppScreen.CARDIO -> CardioScreen(
+                    sessions = ui.cardio,
+                    onSave = vm::saveCardio,
+                    onDelete = vm::deleteCardio,
+                    onBack = { screen = AppScreen.HOME }
+                )
 
                 AppScreen.STRETCH -> StretchHomeScreen(
                     routines = ui.stretchRoutines,
@@ -245,6 +257,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                         screen = AppScreen.WORKOUT
                     },
                     onOpenHistory = { screen = AppScreen.PROGRESS },
+                    onOpenCardio = { screen = AppScreen.CARDIO },
                     onEditPlan = { dayId ->
                         vm.openPlanEditor(dayId)
                         screen = AppScreen.PLAN_EDITOR
@@ -274,6 +287,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                         ProgressScreen(
                             progress = ui.progress,
                             history = ui.history,
+                            cardio = ui.cardio,
                             onOpenSession = vm::openSession
                         )
                     }

@@ -19,9 +19,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         UserProfileEntity::class,
         StretchEntity::class,
         StretchRoutineEntity::class,
-        StretchSessionEntity::class
+        StretchSessionEntity::class,
+        CardioSessionEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -32,6 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun sessionDao(): SessionDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun stretchDao(): StretchDao
+    abstract fun cardioDao(): CardioDao
 
     companion object {
         @Volatile
@@ -135,6 +137,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS cardio_sessions (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "activity TEXT NOT NULL, performedAt INTEGER NOT NULL, " +
+                        "durationSeconds INTEGER NOT NULL, distanceMeters INTEGER NOT NULL DEFAULT 0, " +
+                        "inclinePercent REAL NOT NULL DEFAULT 0, calories INTEGER NOT NULL DEFAULT 0, " +
+                        "notes TEXT NOT NULL DEFAULT '')"
+                )
+            }
+        }
+
         fun get(context: Context): AppDatabase {
             return instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
@@ -142,7 +157,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "forja.db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                     .also { instance = it }
             }

@@ -6,6 +6,7 @@ import android.media.ToneGenerator
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.pessoal.forja.data.CardioSessionEntity
 import com.pessoal.forja.data.DaySummary
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.GymRepository
@@ -123,7 +124,8 @@ data class AppUiState(
     val stretchRoutines: List<StretchRoutineEntity> = emptyList(),
     val stretchSessions: List<StretchSessionEntity> = emptyList(),
     val stretchStreak: Int = 0,
-    val stretchSession: StretchSessionUi? = null
+    val stretchSession: StretchSessionUi? = null,
+    val cardio: List<CardioSessionEntity> = emptyList()
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -172,6 +174,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val routines = repository.loadStretchRoutines()
             val stretchSessions = repository.stretchSessions()
             val streak = repository.stretchStreak()
+            val cardio = repository.loadCardio()
             val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
             val restored = active?.let(::buildRestoredWorkout)
             _uiState.update {
@@ -192,9 +195,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     stretches = stretches,
                     stretchRoutines = routines,
                     stretchSessions = stretchSessions,
-                    stretchStreak = streak
+                    stretchStreak = streak,
+                    cardio = cardio
                 )
             }
+        }
+    }
+
+    fun saveCardio(item: CardioSessionEntity) {
+        viewModelScope.launch {
+            repository.saveCardio(item)
+            val cardio = repository.loadCardio()
+            _uiState.update { it.copy(cardio = cardio, message = "Cardio registrado.") }
+        }
+    }
+
+    fun deleteCardio(id: Long) {
+        viewModelScope.launch {
+            repository.deleteCardio(id)
+            val cardio = repository.loadCardio()
+            _uiState.update { it.copy(cardio = cardio) }
         }
     }
 

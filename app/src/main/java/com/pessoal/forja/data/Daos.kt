@@ -301,6 +301,24 @@ interface StretchDao {
 }
 
 @Dao
+interface CardioDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: CardioSessionEntity): Long
+
+    @Update
+    suspend fun update(item: CardioSessionEntity)
+
+    @Query("DELETE FROM cardio_sessions WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("SELECT * FROM cardio_sessions ORDER BY performedAt DESC")
+    suspend fun getAll(): List<CardioSessionEntity>
+
+    @Query("DELETE FROM cardio_sessions")
+    suspend fun deleteAll()
+}
+
+@Dao
 interface UserProfileDao {
     @Query("SELECT * FROM user_profile WHERE id = 1")
     suspend fun get(): UserProfileEntity?

@@ -82,6 +82,7 @@ class GymRepository(context: Context) {
     private val catalog = ExerciseCatalog(appContext)
     private val stretchCatalog = StretchCatalog(appContext)
     private val stretchDao = db.stretchDao()
+    private val cardioDao = db.cardioDao()
     private val backupManager = BackupManager(appContext, db)
 
     suspend fun loadDashboard(): DashboardData {
@@ -471,6 +472,12 @@ class GymRepository(context: Context) {
         }
     }
 
+    suspend fun loadCardio(): List<CardioSessionEntity> = cardioDao.getAll()
+
+    suspend fun saveCardio(item: CardioSessionEntity): Long = cardioDao.insert(item)
+
+    suspend fun deleteCardio(id: Long) = cardioDao.delete(id)
+
     suspend fun loadStretches(): List<StretchEntity> = stretchDao.getStretches()
 
     suspend fun loadStretchRoutines(): List<StretchRoutineEntity> = stretchDao.getRoutines()
@@ -581,19 +588,23 @@ class GymRepository(context: Context) {
     suspend fun exportCsv(uri: Uri): Int = withContext(Dispatchers.IO) {
         val sessions = sessionDao.getAll()
         val lines = ArrayList<String>()
-        lines.add("tipo;data;treino;status;exercicio;serie;carga_kg;reps;volume_kg;duracao_s")
+        lines.add(
+            "tipo;data;treino;status;exercicio;serie;carga_kg;reps;volume_kg;duracao_s;" +
+                "distancia_m;inclinacao_pct;calorias"
+        )
         sessions.forEach { session ->
             val sets = sessionDao.getSetsForSession(session.id)
             if (sets.isEmpty()) {
                 lines.add(
-                    "treino;${csvDate(session.completedAt)};${csv(session.title)};${session.status};;;;;;${session.durationSeconds}"
+                    "treino;${csvDate(session.completedAt)};${csv(session.title)};${session.status}" +
+                        ";;;;;;${session.durationSeconds};;;"
                 )
             } else {
                 sets.forEach { set ->
                     lines.add(
                         "treino;${csvDate(set.completedAt)};${csv(session.title)};${session.status};" +
                             "${csv(set.exerciseName)};${set.setNumber};${set.weightKg};${set.reps};" +
-                            "${set.weightKg * set.reps};${session.durationSeconds}"
+                            "${set.weightKg * set.reps};${session.durationSeconds};;;"
                     )
                 }
             }
@@ -601,13 +612,19 @@ class GymRepository(context: Context) {
         stretchDao.getSessions().forEach { session ->
             lines.add(
                 "alongamento;${csvDate(session.completedAt)};${csv(session.title)};${session.status};" +
-                    ";;${session.completedStretches};;;${session.totalStretches}"
+                    ";;${session.completedStretches};;;${session.totalStretches};;;"
+            )
+        }
+        cardioDao.getAll().forEach { item ->
+            lines.add(
+                "cardio;${csvDate(item.performedAt)};${csv(item.activity)};completed;;" +
+                    ";;;${item.durationSeconds};${item.distanceMeters};${item.inclinePercent};${item.calories}"
             )
         }
         appContext.contentResolver.openOutputStream(uri)?.use { output ->
             output.write(lines.joinToString("\n").toByteArray(Charsets.UTF_8))
         } ?: error("Não foi possível abrir o arquivo de destino.")
-        sessions.size
+        sessions.size + cardioDao.getAll().size
     }
 
     private fun csv(value: String): String = value.replace(";", ",").replace("\n", " ")

@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pessoal.forja.data.CardioSessionEntity
 import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.WorkoutSessionEntity
 import java.util.Locale
@@ -34,6 +35,7 @@ import java.util.Locale
 fun ProgressScreen(
     progress: ProgressData,
     history: List<WorkoutSessionEntity>,
+    cardio: List<CardioSessionEntity>,
     onOpenSession: (Long) -> Unit
 ) {
     LazyColumn(
@@ -58,6 +60,46 @@ fun ProgressScreen(
                 ProgressStat("${progress.totalWorkouts}", "treinos", Modifier.weight(1f))
                 ProgressStat("${progress.totalSets}", "séries", Modifier.weight(1f))
                 ProgressStat(formatVolume(progress.totalVolume), "kg volume", Modifier.weight(1f))
+            }
+        }
+
+        item {
+            Surface(
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.surface
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "CARDIO",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    if (cardio.isEmpty()) {
+                        Text(
+                            text = "Nenhum cardio registrado.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        val minutes = cardio.sumOf { it.durationSeconds } / 60
+                        val km = cardio.sumOf { it.distanceMeters } / 1000.0
+                        Text(
+                            text = "${cardio.size} sessões • $minutes min • " +
+                                String.format(Locale.US, "%.1f km", km),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        cardio.take(3).forEach { item ->
+                            Text(
+                                text = "${item.activity} • ${item.durationSeconds / 60} min",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
             }
         }
 

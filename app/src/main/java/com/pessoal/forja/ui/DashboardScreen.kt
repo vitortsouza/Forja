@@ -53,6 +53,7 @@ fun DashboardScreen(
     ui: AppUiState,
     onStartWorkout: () -> Unit,
     onOpenHistory: () -> Unit,
+    onOpenCardio: () -> Unit,
     onEditPlan: (Long) -> Unit,
     onRefresh: () -> Unit
 ) {
@@ -88,7 +89,9 @@ fun DashboardScreen(
             EmptyPlanCard(onRefresh = onRefresh)
         }
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
+        CardioShortcutCard(onOpenCardio)
+        Spacer(Modifier.height(14.dp))
         SetupCard()
         Spacer(Modifier.height(14.dp))
         Text(
@@ -402,6 +405,35 @@ private fun EmptyPlanCard(onRefresh: () -> Unit) {
                 )
                 Spacer(Modifier.width(8.dp))
                 Text("Atualizar plano")
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardioShortcutCard(onOpen: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "CARDIO",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "Registrar corrida, bike ou esteira",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            TextButton(onClick = onOpen) {
+                Text("Abrir")
             }
         }
     }

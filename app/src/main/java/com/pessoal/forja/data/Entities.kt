@@ -192,6 +192,18 @@ data class StretchStep(
     val seconds: Int
 )
 
+@Entity(tableName = "cardio_sessions")
+data class CardioSessionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val activity: String,
+    val performedAt: Long,
+    val durationSeconds: Int,
+    val distanceMeters: Int = 0,
+    val inclinePercent: Double = 0.0,
+    val calories: Int = 0,
+    val notes: String = ""
+)
+
 @Entity(tableName = "stretch_sessions")
 data class StretchSessionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
