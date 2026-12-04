@@ -61,6 +61,7 @@ Depois da troca:
 - `video_00003.mp4` recebeu o conteúdo de cachorro olhando para cima.
 - `video_00004.mp4` recebeu o conteúdo de cachorro olhando para baixo.
 - Os nomes dos arquivos e as referências do JSON foram preservados.
+- A mesma troca foi aplicada em `tools/bend_data/media/videos`, para que uma futura regeneração do catálogo não reintroduza o erro.
 - Quadros extraídos em 7 s e 8 s confirmaram as posições corretas.
 
 ## Fase 3 — BeFit e referências
