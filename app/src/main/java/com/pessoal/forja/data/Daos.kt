@@ -105,7 +105,8 @@ interface PlanDao {
                pe.position AS position,
                pe.sets AS sets,
                pe.reps AS reps,
-               pe.restSeconds AS restSeconds
+               pe.restSeconds AS restSeconds,
+               pe.warmupSets AS warmupSets
         FROM plan_exercises pe
         INNER JOIN exercises e ON e.id = pe.exerciseId
         WHERE pe.planDayId = :dayId
@@ -114,7 +115,7 @@ interface PlanDao {
     )
     suspend fun getPlanExercises(dayId: Long): List<PlanExerciseRow>
 
-    @Query("SELECT COALESCE(SUM(sets), 0) FROM plan_exercises WHERE planDayId = :dayId")
+    @Query("SELECT COALESCE(SUM(sets + warmupSets), 0) FROM plan_exercises WHERE planDayId = :dayId")
     suspend fun totalSets(dayId: Long): Int
 
     @Query("DELETE FROM plan_exercises WHERE planDayId IN (SELECT id FROM plan_days WHERE cycle = :cycle)")
@@ -183,10 +184,10 @@ interface SessionDao {
     @Query("SELECT * FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber LIMIT 1")
     suspend fun getSet(sessionId: Long, exerciseId: Long, setNumber: Int): SetRecordEntity?
 
-    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt ASC")
+    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 AND setType != 'aquecimento' ORDER BY completedAt ASC")
     suspend fun setsForExercise(exerciseId: Long): List<SetRecordEntity>
 
-    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt DESC LIMIT 1")
+    @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 AND setType != 'aquecimento' ORDER BY completedAt DESC LIMIT 1")
     suspend fun lastSetForExercise(exerciseId: Long): SetRecordEntity?
 
     @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId AND completedAt > 0")
@@ -195,7 +196,7 @@ interface SessionDao {
     @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId")
     suspend fun countAllSets(sessionId: Long): Int
 
-    @Query("SELECT COALESCE(SUM(weightKg * reps), 0.0) FROM set_records WHERE completedAt > 0")
+    @Query("SELECT COALESCE(SUM(weightKg * reps), 0.0) FROM set_records WHERE completedAt > 0 AND setType != 'aquecimento'")
     suspend fun totalVolume(): Double
 
     @Query("SELECT COUNT(*) FROM set_records WHERE completedAt > 0")
@@ -210,7 +211,7 @@ interface SessionDao {
                MAX(weightKg * reps) AS maxSetVolume,
                MAX(completedAt) AS lastAt
         FROM set_records
-        WHERE completedAt > 0
+        WHERE completedAt > 0 AND setType != 'aquecimento'
         GROUP BY exerciseId, exerciseName
         ORDER BY maxWeight DESC, maxSetVolume DESC
         """
@@ -224,7 +225,7 @@ interface SessionDao {
                SUM(s.weightKg * s.reps) AS volume
         FROM set_records s
         INNER JOIN workout_sessions w ON w.id = s.sessionId
-        WHERE s.completedAt > 0 AND w.status = 'completed'
+        WHERE s.completedAt > 0 AND w.status = 'completed' AND s.setType != 'aquecimento'
         GROUP BY w.cycle, w.week
         ORDER BY w.cycle, w.week
         """

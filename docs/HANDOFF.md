@@ -2,9 +2,9 @@
 
 ## Estado atual
 
-Versão 1.6.1 (`versionCode = 8`, `versionName = "1.6.1"`) concluída em 2026-12-04. As fases P4.1 a P6 e o hotfix 1.6.1 estão implementados. O APK debug foi gerado com sucesso.
+Versão 1.7.0 (`versionCode = 9`, `versionName = "1.7.0"`) concluída em 2026-12-04. As fases P4.1 a P6, o hotfix 1.6.1 e o ciclo 1.7 estão implementados. O APK debug foi gerado com sucesso.
 
-Banco Room na versão 6, com migrações encadeadas de v1 até v6. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
+Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
 ## Hotfix 1.6.1 concluído
 
@@ -20,41 +20,29 @@ Correções aplicadas:
 
 A validação automatizada passou. A validação manual em aparelho ainda deve cobrir os cenários de mídia, tela pequena, regeneração e restauração.
 
-## Ciclo 1.7 em andamento
+## Ciclo 1.7 concluído
 
 Plano completo em `docs/PLANO_MIDIAS_E_TREINOS.md`.
 
-Concluído nesta etapa:
+Entregue nesta etapa:
 
 1. Inventário de mídias em `docs/inventario_midias.csv`, com 552 linhas: 295 exercícios e 257 alongamentos. Script em `tools/export_media_inventory.py`.
 2. Vídeos do par `Cachorro olhando para cima/baixo` trocados no código-fonte. As imagens já estavam corretas.
 3. Template de correções em `docs/correcoes_midias.csv`.
-
-Situação atual:
-
-- Nenhum APK novo foi gerado.
-- O APK 1.6.1 instalado ainda mostra os vídeos antigos do par cachorro.
-- O gerador de planos e o aquecimento ainda não foram alterados.
-- A próxima etapa depende da validação do CSV pelo usuário.
-
-Depois da validação do CSV:
-
-1. Aplicar as correções de mídia.
-2. Ampliar o conjunto de exercícios elegíveis e corrigir a semântica de nível.
-3. Refatorar `PlanGenerator` para variar divisão, exercícios, volume e descanso por nível, objetivo e quantidade de dias.
-4. Implementar aquecimento obrigatório do primeiro exercício com `warmupSets` e migração do Room para a versão 7.
-5. Executar testes, lint, build, gerar APK, atualizar documentação e criar backup.
+4. `PlanGenerator` reescrito com divisões por objetivo, nível e 3 a 6 dias. O gerador usa os 295 exercícios e mantém o filtro estrito de equipamentos.
+5. Aquecimento obrigatório do primeiro exercício implementado com `warmupSets`, Room v7, numeração 1 para aquecimento e 2..(séries+1) para trabalho.
+6. Aquecimento excluído de volume, recordes e 1RM, mas presente no histórico e no progresso de séries. Treino Rápido também recebe aquecimento.
+7. Selo de aquecimento no editor de plano e campo `warmupSets` no backup JSON.
 
 ## Verificação executada
 
-- `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 5 testes do gerador de plano.
+- `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 8 testes do gerador de plano.
 - `./gradlew lintDebug`: BUILD SUCCESSFUL, sem erros bloqueantes.
 - `./gradlew assembleDebug`: BUILD SUCCESSFUL.
 - Testes instrumentados ainda não existem.
 - APK final: `app/build/outputs/apk/debug/app-debug.apk`.
-- Tamanho: 52.345.345 bytes.
-- SHA-256: `32e66a07d7005c1e2ab3dfe283da6425bae655a97619ca801f6e5b9d03295346`.
-- `unzip -t`: sem erros.
+- Tamanho: 52.186.460 bytes.
+- SHA-256: `51a49619efd98daea8c38d74f40327e60f52910b892449755f707aa700c2118f`.
 - O APK contém 396 arquivos em `assets/stretches/media/`, totalizando 31.255.739 bytes não comprimidos.
 - Validação manual em aparelho ainda pendente para os cenários listados em `docs/HOTFIX_1_6_1.md`.
 
@@ -83,16 +71,17 @@ Depois da validação do CSV:
 
 ## Instalação e atualização
 
-Instale o APK 1.6.1 por cima da instalação antiga. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
+Instale o APK 1.7.0 por cima da instalação antiga. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se quiser preservar dados e depois use **Configurações do Android > Apps > Forja > Armazenamento > Limpar dados**, abrindo o app em seguida. Como alternativa, desinstale e reinstale o APK.
 
 ## Pontos de atenção
 
-- A validação manual da 1.6.1 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
-- O ciclo 1.7 está em andamento; consulte `docs/PLANO_MIDIAS_E_TREINOS.md` antes de alterar o gerador ou o aquecimento.
+- A validação manual da 1.7.0 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
+- O gerador usa todo o catálogo e mantém o filtro estrito de equipamentos. Não reintroduza `isPlanEligible` como fonte única do plano.
+- O aquecimento usa `setType = "aquecimento"` e `warmupSets` no plano. As consultas de volume, PRs e 1RM excluem esse tipo; a contagem de séries e o histórico mantêm.
 - O par de vídeos do cachorro está corrigido no código-fonte, mas a pasta `app/src/main/assets/stretches/media/` está no `.gitignore`; a correção existe no diretório local e no backup, não no commit do Git.
-- O par de vídeos do cachorro ainda não está no APK 1.6.1 instalado.
+- O novo APK 1.7.0 já contém os vídeos corrigidos do par cachorro.
 - `GymRepository.activeWorkout()` reconstrói Treino Rápido a partir de `set_records`; não volte a exigir um dia do plano para sessões com `planDayId <= 0`.
 - Testes instrumentados ainda não existem; os testes atuais cobrem apenas o gerador de plano.
 - O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.

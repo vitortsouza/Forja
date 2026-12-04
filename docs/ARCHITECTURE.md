@@ -103,6 +103,7 @@ Migrações:
 - 3 → 4: campos do catálogo Bend (`instructions`, `bendId`, `imageAsset`, `videoAsset`, `stepsJson`).
 - 4 → 5: tabela `cardio_sessions`.
 - 5 → 6: campos de lembretes em `app_state`.
+- 6 → 7: coluna `warmupSets` em `plan_exercises`.
 
 ## Alongamento
 
@@ -116,19 +117,11 @@ Na 1.6.1, a sessão mantém os controles fora da área rolável e limita o texto
 
 ## Geração de plano
 
-`PlanGenerator.build(cycle, exercises, profile)` usa exercícios elegíveis, filtra por equipamento e nível, agrupa por `muscleGroup`, rotaciona por ciclo e monta de 3 a 6 dias conforme `daysPerWeek`. O descanso padrão substitui o valor genérico de 60 segundos quando aplicável.
+`PlanGenerator.build(cycle, exercises, profile)` recebe os 295 exercícios, filtra por equipamento e nível, classifica cada item por padrão de movimento e monta de 3 a 6 dias conforme `daysPerWeek`. Cada objetivo tem um conjunto de templates: hipertrofia usa divisão empurrar/puxar/pernas; força prioriza compostos; emagrecimento monta circuitos com cardio; saúde usa corpo inteiro equilibrado. A rotação por ciclo muda a seleção de exercícios. O descanso padrão substitui o valor genérico de 60 segundos quando aplicável.
 
-Na 1.6.1, a edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados, permite fallback somente de nível e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. Detalhes em `docs/HOTFIX_1_6_1.md`.
+O primeiro exercício de cada dia recebe `warmupSets = 1`. A série de aquecimento usa número 1, `setType = "aquecimento"`, carga em torno de 40% e 12 repetições. As séries de trabalho usam números 2..(séries+1). O mesmo vale para o Treino Rápido. As consultas de volume, PRs e 1RM excluem `setType = "aquecimento"`; a contagem de séries e o histórico mantêm.
 
-Limitações identificadas para o ciclo 1.7:
-
-- `daysPerWeek` apenas corta a lista fixa A–F; a divisão não muda conforme a quantidade de dias.
-- `matchesLevel` permite exercícios intermediários para iniciantes e não prioriza exercícios avançados para avançados.
-- Apenas 57 exercícios têm `isPlanEligible = true`; o pool é pequeno para variar por nível e objetivo.
-- O objetivo altera apenas séries e repetições.
-- Não há aquecimento na geração.
-
-O plano de correção está em `docs/PLANO_MIDIAS_E_TREINOS.md`.
+A edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. O editor de plano preserva `warmupSets` ao alterar séries, repetições ou descanso.
 
 ## Inventário de mídias
 

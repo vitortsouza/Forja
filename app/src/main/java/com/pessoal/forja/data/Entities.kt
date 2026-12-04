@@ -56,7 +56,8 @@ data class PlanExerciseEntity(
     val position: Int,
     val sets: Int,
     val reps: String,
-    val restSeconds: Int = 60
+    val restSeconds: Int = 60,
+    val warmupSets: Int = 0
 )
 
 @Entity(tableName = "app_state")
@@ -142,7 +143,8 @@ data class PlanExerciseRow(
     val position: Int,
     val sets: Int,
     val reps: String,
-    val restSeconds: Int
+    val restSeconds: Int,
+    val warmupSets: Int
 )
 
 data class PersonalRecordRow(

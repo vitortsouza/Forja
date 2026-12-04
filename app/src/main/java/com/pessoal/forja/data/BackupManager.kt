@@ -143,6 +143,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
                 put("sets", item.sets)
                 put("reps", item.reps)
                 put("restSeconds", item.restSeconds)
+                put("warmupSets", item.warmupSets)
             })
         }
         return array
@@ -316,7 +317,8 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
                 position = item.optInt("position"),
                 sets = item.optInt("sets"),
                 reps = item.optString("reps"),
-                restSeconds = item.optInt("restSeconds", 60)
+                restSeconds = item.optInt("restSeconds", 60),
+                warmupSets = item.optInt("warmupSets", 0)
             )
         }
     }

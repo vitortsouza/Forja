@@ -6,11 +6,11 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 
 - Biblioteca com 295 exercícios (PT-BR), busca por nome, músculo ou equipamento, filtros por grupo e favoritos.
 - Detalhe do exercício com instruções passo a passo, dicas, músculos trabalhados, exercícios similares e vídeo local.
-- Plano automático de 6 semanas com divisão por grupo muscular, progressão de ciclo e opção de 3 a 6 dias por semana.
+- Plano automático de 6 semanas com divisões por objetivo (hipertrofia, força, emagrecimento e saúde), nível e 3 a 6 dias por semana.
 - Onboarding com perfil: objetivo, nível, dias por semana, equipamentos, foco e lesões; o plano é gerado com base neles.
 - Editor de plano: alterar séries, reps e descanso, trocar, remover ou adicionar exercícios (da biblioteca ou do detalhe).
 - Evolução por exercício: melhor carga, 1RM estimado (Epley), volume total, gráfico por sessão e séries recentes.
-- Registro por série: carga (kg), repetições ou tempo, tipo de série (normal, aquecimento, drop, falha), RPE e observações.
+- Registro por série: carga (kg), repetições ou tempo, tipo de série (normal, aquecimento, drop, falha), RPE e observações. O primeiro exercício do dia já vem com 1 série de aquecimento.
 - Botão **+ Série** durante o treino, Treino Rápido avulso e registro manual com data retroativa.
 - Pré-preenchimento de carga e repetições com base na última série do mesmo exercício.
 - Timer de descanso configurável (30/60/90/120 s) com serviço em primeiro plano, notificação e alerta sonoro/vibração.
@@ -40,7 +40,7 @@ APK gerado em `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Dados e mídia
 
-O catálogo fica em `app/src/main/assets/exercises/exercises.json`. Ele combina os 57 exercícios locais originais (elegíveis ao gerador de plano) com metadados do BeFit (248 exercícios), mantendo o gerador de plano atual.
+O catálogo fica em `app/src/main/assets/exercises/exercises.json`. Ele reúne os 295 exercícios disponíveis. O gerador usa todo o catálogo e filtra por equipamento, nível, objetivo e dias por semana.
 
 As imagens e vídeos da biblioteca de força são remotos. Em **Ajustes > Biblioteca offline**, o app baixa tudo uma vez para `filesDir/exercise_media`. O download usa WorkManager, exige rede e pode ser cancelado. Depois disso, a biblioteca funciona sem internet.
 
@@ -58,9 +58,16 @@ O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso
 
 ## Instalação/atualização
 
-Para atualizar uma instalação existente, instale o APK 1.6.1 por cima. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
+Para atualizar uma instalação existente, instale o APK 1.7.0 por cima. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
+
+## Correções da 1.7.0
+
+- O gerador varia divisão, exercícios, volume, repetições e descanso por objetivo, nível e quantidade de dias.
+- Todo treino começa com 1 série de aquecimento no primeiro exercício. O aquecimento não distorce volume nem recordes.
+- O gerador usa os 295 exercícios do catálogo e mantém o filtro estrito de equipamentos. Sem equipamentos selecionados, o plano usa somente peso corporal.
+- Vídeos dos alongamentos `Cachorro olhando para cima` e `Cachorro olhando para baixo` foram corrigidos.
 
 ## Correções da 1.6.1
 

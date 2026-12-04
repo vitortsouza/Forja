@@ -201,7 +201,8 @@ class GymRepository(context: Context) {
                 position = index,
                 sets = records.maxOf { it.setNumber }.coerceAtLeast(1),
                 reps = exercise?.defaultReps.orEmpty(),
-                restSeconds = exercise?.defaultRestSeconds?.coerceIn(5, 600) ?: 60
+                restSeconds = exercise?.defaultRestSeconds?.coerceIn(5, 600) ?: 60,
+                warmupSets = 0
             )
         }
         return DaySummary(
@@ -638,7 +639,7 @@ class GymRepository(context: Context) {
 
     private suspend fun generatePlan(cycle: Int) {
         val profile = loadProfile()
-        val generated = PlanGenerator.build(cycle, exerciseDao.getPlanEligible(), profile)
+        val generated = PlanGenerator.build(cycle, exerciseDao.getAll(), profile)
         val defaultRest = stateDao.get()?.defaultRestSeconds ?: 60
 
         db.withTransaction {
@@ -663,11 +664,12 @@ class GymRepository(context: Context) {
                             position = index,
                             sets = pick.sets,
                             reps = pick.reps,
-                            restSeconds = if (pick.exercise.defaultRestSeconds == 60) {
+                            restSeconds = if (pick.restSeconds == 60) {
                                 defaultRest
                             } else {
-                                pick.exercise.defaultRestSeconds
-                            }
+                                pick.restSeconds
+                            },
+                            warmupSets = pick.warmupSets
                         )
                     }
                 )

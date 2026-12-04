@@ -2,6 +2,7 @@ package com.pessoal.forja.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -84,6 +85,44 @@ class PlanGeneratorTest {
             profile = profile(goal = "emagrecimento")
         ).flatMap { it.exercises }
         assertTrue(weightLoss.all { it.reps == "12-15" })
+    }
+
+    @Test
+    fun warmupOnlyOnFirstExerciseOfEachDay() {
+        val plan = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(days = 4)
+        )
+        plan.forEach { day ->
+            assertEquals(1, day.exercises.first().warmupSets)
+            assertTrue(day.exercises.drop(1).all { it.warmupSets == 0 })
+        }
+    }
+
+    @Test
+    fun cycleRotationChangesSelectedExercises() {
+        val first = PlanGenerator.build(1, fixture(), profile(days = 5))
+            .flatMap { it.exercises }.map { it.exercise.id }
+        val second = PlanGenerator.build(2, fixture(), profile(days = 5))
+            .flatMap { it.exercises }.map { it.exercise.id }
+        assertNotEquals(first, second)
+    }
+
+    @Test
+    fun everyGoalProducesNonEmptyDaysForAllFrequencies() {
+        for (goal in listOf("hipertrofia", "forca", "emagrecimento", "saude")) {
+            for (days in 3..6) {
+                val plan = PlanGenerator.build(
+                    cycle = 1,
+                    exercises = fixture(),
+                    profile = profile(days = days, goal = goal)
+                )
+                assertEquals(days, plan.size)
+                assertTrue(plan.all { it.exercises.isNotEmpty() })
+                assertTrue(plan.all { it.exercises.first().warmupSets == 1 })
+            }
+        }
     }
 
     private fun profile(

@@ -1,20 +1,35 @@
 # Changelog
 
-## Não lançado
+## [1.7.0] - 2026-12-04
 
 ### Adicionado
 
+- Gerador de planos reescrito com divisões por objetivo (hipertrofia, força, emagrecimento e saúde), nível e 3 a 6 dias por semana.
+- Seleção por padrões de movimento (agachamento, dobradiça, empurrar, puxar, core e cardio), com rotação por ciclo para variar os exercícios.
+- Série de aquecimento automática no primeiro exercício de cada dia do plano e do Treino Rápido, com carga em torno de 40% e 12 repetições.
+- Campo `warmupSets` em `plan_exercises` e migração do Room v6 para v7.
+- Selo de aquecimento no editor de plano e suporte ao campo no backup JSON.
 - Inventário de mídias em `docs/inventario_midias.csv`, com 295 exercícios e 257 alongamentos, gerado por `tools/export_media_inventory.py`.
 - Template de correções de mídia em `docs/correcoes_midias.csv`.
 - Plano do ciclo 1.7 em `docs/PLANO_MIDIAS_E_TREINOS.md`.
 
+### Alterado
+
+- O gerador usa os 295 exercícios do catálogo e mantém o filtro estrito de equipamentos. Equipamentos não marcados continuam excluídos.
+- Volume, repetições e descanso variam por objetivo. Força usa 4 a 6 repetições em compostos com 5 séries; emagrecimento usa 12 a 15 repetições e descanso curto.
+- O aquecimento não conta em volume, recordes ou 1RM, mas aparece no histórico e no progresso de séries.
+
 ### Corrigido
 
-- Vídeos dos alongamentos `Cachorro olhando para cima` e `Cachorro olhando para baixo` foram trocados no código-fonte. As imagens já estavam corretas.
+- Vídeos dos alongamentos `Cachorro olhando para cima` e `Cachorro olhando para baixo` foram trocados. As imagens já estavam corretas.
 
-### Observação
+### Verificação
 
-- Nenhum APK novo foi gerado. O APK 1.6.1 instalado ainda contém os vídeos antigos.
+- 8 testes unitários do gerador de plano aprovados.
+- Lint sem erros bloqueantes.
+- APK debug 1.7.0 gerado, com Room v7 e catálogo de alongamentos v2.
+- Tamanho do APK: 52.186.460 bytes.
+- SHA-256: `51a49619efd98daea8c38d74f40327e60f52910b892449755f707aa700c2118f`.
 
 ## [1.6.1] - 2026-12-04
 

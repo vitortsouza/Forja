@@ -246,7 +246,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val session = data.session
         val exercises = data.day.exercises.map { row ->
             val saved = data.sets.filter { it.exerciseId == row.exerciseId }
-            val numbers = ((1..row.sets).toList() + saved.map { it.setNumber })
+            val warmup = row.warmupSets.coerceAtLeast(0)
+            val expected = (1..warmup).toList() +
+                (1..row.sets).map { it + warmup }
+            val numbers = (expected + saved.map { it.setNumber })
                 .filter { it > 0 }
                 .distinct()
                 .sorted()
@@ -263,11 +266,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 restSeconds = row.restSeconds,
                 setsData = numbers.map { number ->
                     val savedSet = saved.firstOrNull { it.setNumber == number }
+                    val isWarmup = number <= warmup
                     SetEntry(
                         number = number,
                         weight = savedSet?.weightKg?.takeIf { it > 0.0 }?.let(::formatWeight) ?: "",
-                        reps = savedSet?.reps?.toString() ?: defaultRepsFor(row),
-                        setType = savedSet?.setType ?: "normal",
+                        reps = savedSet?.reps?.toString()
+                            ?: if (isWarmup && row.measureMode != "time") "12" else defaultRepsFor(row),
+                        setType = savedSet?.setType ?: if (isWarmup) "aquecimento" else "normal",
                         completed = savedSet != null && savedSet.completedAt > 0
                     )
                 }
@@ -306,13 +311,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     isCardio = row.isCardio,
                     measureMode = row.measureMode,
                     restSeconds = row.restSeconds,
-                    setsData = (1..row.sets).map { number ->
-                        SetEntry(
-                            number = number,
-                            weight = defaultWeight,
-                            reps = defaultReps
-                        )
-                    }
+                    setsData = buildSetEntries(
+                        workSets = row.sets,
+                        warmupSets = row.warmupSets,
+                        weight = defaultWeight,
+                        workReps = defaultReps,
+                        measureMode = row.measureMode,
+                        baseWeight = last?.weightKg ?: 0.0
+                    )
                 )
             }
             _uiState.update {
@@ -351,6 +357,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val defaultWeight = last?.weightKg?.takeIf { it > 0.0 }?.let(::formatWeight) ?: ""
                 val defaultReps = last?.reps?.takeIf { it > 0 }?.toString() ?: exercise.defaultReps
                 val sets = exercise.defaultSets.coerceIn(1, 10)
+                val warmup = if (index == 0) 1 else 0
                 ActiveExercise(
                     planExerciseId = -(index + 1L),
                     exerciseId = exercise.id,
@@ -363,9 +370,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     measureMode = exercise.measureMode,
                     restSeconds = exercise.defaultRestSeconds.coerceIn(5, 600)
                         .takeIf { it != 60 } ?: defaultRest,
-                    setsData = (1..sets).map { number ->
-                        SetEntry(number = number, weight = defaultWeight, reps = defaultReps)
-                    }
+                    setsData = buildSetEntries(
+                        workSets = sets,
+                        warmupSets = warmup,
+                        weight = defaultWeight,
+                        workReps = defaultReps,
+                        measureMode = exercise.measureMode,
+                        baseWeight = last?.weightKg ?: 0.0
+                    )
                 )
             }
             val totalSets = exercises.sumOf { it.setsData.size }
@@ -381,6 +393,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             setNumber = set.number,
                             weightKg = parseWeight(set.weight),
                             reps = parseReps(set.reps),
+                            setType = set.setType,
                             completedAt = 0
                         )
                     }
@@ -1001,6 +1014,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (row.measureMode == "time") return "30"
         return Regex("\\d+").find(row.reps)?.value ?: "10"
     }
+
+    private fun buildSetEntries(
+        workSets: Int,
+        warmupSets: Int,
+        weight: String,
+        workReps: String,
+        measureMode: String,
+        baseWeight: Double
+    ): List<SetEntry> {
+        val warmups = warmupSets.coerceAtLeast(0)
+        val total = workSets.coerceAtLeast(0) + warmups
+        return (1..total).map { number ->
+            val warmup = number <= warmups
+            SetEntry(
+                number = number,
+                weight = if (warmup) warmupWeight(baseWeight) else weight,
+                reps = if (warmup) {
+                    if (measureMode == "time") workReps else "12"
+                } else {
+                    workReps
+                },
+                setType = if (warmup) "aquecimento" else "normal"
+            )
+        }
+    }
+
+    private fun warmupWeight(baseWeight: Double): String =
+        if (baseWeight > 0.0) formatWeight(baseWeight * 0.4) else ""
 
     private fun parseWeight(value: String): Double {
         val normalized = value.replace(",", ".").trim()

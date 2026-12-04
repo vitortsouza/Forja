@@ -202,6 +202,13 @@ private fun PlanExerciseEditorCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    if (row.warmupSets > 0) {
+                        Text(
+                            text = "Aquecimento: ${row.warmupSets} série",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
                 IconButton(onClick = onSwap) {
                     Icon(

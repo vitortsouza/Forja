@@ -16,7 +16,7 @@ A validação após instalação limpa identificou três bloqueadores, todos cor
 
 Também foram corrigidos a restauração de Treino Rápido e a persistência de séries extras. Testes unitários do gerador, lint e build passaram. Detalhes em `docs/HOTFIX_1_6_1.md`.
 
-## Ciclo 1.7 — mídias e variabilidade de treinos (em andamento)
+## Ciclo 1.7 — mídias e variabilidade de treinos (concluído)
 
 Plano completo em `docs/PLANO_MIDIAS_E_TREINOS.md`.
 
@@ -24,10 +24,10 @@ Status:
 
 1. Inventário de mídias concluído em `docs/inventario_midias.csv`, gerado por `tools/export_media_inventory.py`. O arquivo tem 552 linhas: 295 exercícios e 257 alongamentos.
 2. Vídeos do par `Cachorro olhando para cima/baixo` corrigidos no código-fonte. As imagens já estavam corretas.
-3. Aguardando a validação do CSV pelo usuário e o envio de correções em `docs/correcoes_midias.csv`.
-4. Próxima etapa: ampliar os exercícios elegíveis e refatorar `PlanGenerator` para variar divisão, exercícios, volume e descanso por nível, objetivo e quantidade de dias.
-5. Depois: implementar aquecimento obrigatório do primeiro exercício, com persistência e restauração.
-6. O próximo APK só será gerado após essas etapas.
+3. `PlanGenerator` reescrito com divisões por objetivo, nível e 3 a 6 dias. O gerador usa os 295 exercícios e mantém o filtro estrito de equipamentos.
+4. Aquecimento obrigatório do primeiro exercício implementado com `warmupSets`, Room v7, numeração 1 para aquecimento e 2..(séries+1) para trabalho.
+5. Aquecimento excluído de volume, recordes e 1RM, mas presente no histórico e no progresso de séries. Treino Rápido também recebe aquecimento.
+6. APK 1.7.0 gerado. Testes unitários, lint e build aprovados.
 
 O BeFit foi usado apenas como referência estrutural por extração estática. O fallback aprovado é usar referências públicas de treino, sem copiar conteúdo pago e sem acessar credenciais.
 

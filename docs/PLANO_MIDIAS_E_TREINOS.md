@@ -2,12 +2,14 @@
 
 ## Estado em 2026-12-04
 
-Fases 1 e 2 concluídas. Fases 3 a 5 planejadas e aguardando a validação do CSV pelo usuário.
+Fases 1 a 5 concluídas. O APK 1.7.0 foi gerado com o gerador reescrito e o aquecimento automático.
 
-- Nenhum APK novo foi gerado.
-- Nenhuma alteração foi feita no gerador de planos ou no aquecimento.
-- O código do app não foi alterado.
-- O APK 1.6.1 instalado ainda contém os vídeos antigos do par cachorro; a correção está no código-fonte e entra no próximo build.
+- O inventário de mídias está em `docs/inventario_midias.csv`.
+- Os vídeos do par cachorro foram corrigidos no código-fonte e entram no APK 1.7.0.
+- O gerador usa os 295 exercícios e varia divisão, exercícios, volume, repetições e descanso por objetivo, nível e dias.
+- Todo treino inicia com 1 série de aquecimento no primeiro exercício. O aquecimento não conta em volume, PRs ou 1RM.
+- Testes unitários, lint e build passaram.
+- Correções de mídia ainda podem ser registradas em `docs/correcoes_midias.csv` para uma próxima etapa.
 
 ## Fase 1 — Inventário de mídias
 
@@ -45,7 +47,7 @@ id;tipo;nome;campo;valor_atual;valor_correto;observacao
 
 O CSV de inventário não deve ser editado à mão. Correções entram no arquivo de correções e depois são aplicadas ao catálogo ou aos arquivos de mídia.
 
-Observação de versionamento: `app/src/main/assets/stretches/media/` está no `.gitignore`. Os arquivos de vídeo e imagem não entram no commit normal do Git. A correção dos vídeos do cachorro existe no diretório local e no backup `.tar.gz`, mas não aparece em `git status`. O próximo build usa os arquivos locais.
+Observação de versionamento: `app/src/main/assets/stretches/media/` está no `.gitignore`. Os arquivos de vídeo e imagem não entram no commit normal do Git. A correção dos vídeos do cachorro existe no diretório local e no backup `.tar.gz`, mas não aparece em `git status`. O APK 1.7.0 inclui os arquivos locais corrigidos.
 
 ## Fase 2 — Vídeos do cachorro
 
