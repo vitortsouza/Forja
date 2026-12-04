@@ -160,6 +160,11 @@ class GymRepository(context: Context) {
 
     suspend fun activeWorkout(): ActiveWorkoutData? {
         val session = sessionDao.getInProgress().maxByOrNull { it.startedAt } ?: return null
+        val sets = sessionDao.getSetsForSession(session.id)
+        if (session.planDayId <= 0) {
+            val summary = quickWorkoutSummary(session, sets) ?: return null
+            return ActiveWorkoutData(session, summary, sets)
+        }
         val day = planDao.getDay(session.planDayId) ?: return null
         val summary = DaySummary(
             id = day.id,
@@ -170,7 +175,44 @@ class GymRepository(context: Context) {
             totalSets = planDao.totalSets(day.id),
             exercises = planDao.getPlanExercises(day.id)
         )
-        return ActiveWorkoutData(session, summary, sessionDao.getSetsForSession(session.id))
+        return ActiveWorkoutData(session, summary, sets)
+    }
+
+    private suspend fun quickWorkoutSummary(
+        session: WorkoutSessionEntity,
+        sets: List<SetRecordEntity>
+    ): DaySummary? {
+        val groups = sets
+            .filter { it.exerciseId > 0 }
+            .groupBy { it.exerciseId }
+        if (groups.isEmpty()) return null
+        val rows = groups.entries.mapIndexed { index, (exerciseId, records) ->
+            val exercise = exerciseDao.getById(exerciseId)
+            val first = records.minByOrNull { it.id } ?: records.first()
+            PlanExerciseRow(
+                planExerciseId = -(index + 1L),
+                exerciseId = exerciseId,
+                exerciseName = exercise?.name ?: first.exerciseName,
+                exerciseSlug = exercise?.slug.orEmpty(),
+                muscleGroup = exercise?.muscleGroup.orEmpty(),
+                equipment = exercise?.equipment.orEmpty(),
+                isCardio = exercise?.isCardio ?: false,
+                measureMode = exercise?.measureMode ?: "reps_weight",
+                position = index,
+                sets = records.maxOf { it.setNumber }.coerceAtLeast(1),
+                reps = exercise?.defaultReps.orEmpty(),
+                restSeconds = exercise?.defaultRestSeconds?.coerceIn(5, 600) ?: 60
+            )
+        }
+        return DaySummary(
+            id = -1,
+            dayIndex = -1,
+            letter = "R",
+            title = session.title.ifBlank { "Treino rápido" },
+            tip = "",
+            totalSets = rows.sumOf { it.sets },
+            exercises = rows
+        )
     }
 
     suspend fun startSession(day: DaySummary, week: Int, cycle: Int): Long {
@@ -213,10 +255,54 @@ class GymRepository(context: Context) {
         )
     }
 
+    suspend fun seedSessionSets(sessionId: Long, records: List<SetRecordEntity>) {
+        if (records.isEmpty()) return
+        db.withTransaction {
+            sessionDao.insertSetRecords(records.map { it.copy(sessionId = sessionId) })
+            val session = sessionDao.getById(sessionId) ?: return@withTransaction
+            sessionDao.updateSession(
+                session.copy(setsTotal = sessionDao.countAllSets(sessionId))
+            )
+        }
+    }
+
+    suspend fun addSetPlaceholder(
+        sessionId: Long,
+        exerciseId: Long,
+        exerciseName: String,
+        setNumber: Int,
+        weightKg: Double,
+        reps: Int
+    ) {
+        db.withTransaction {
+            val existing = sessionDao.getSet(sessionId, exerciseId, setNumber)
+            if (existing == null) {
+                sessionDao.insertSetRecords(
+                    listOf(
+                        SetRecordEntity(
+                            sessionId = sessionId,
+                            exerciseId = exerciseId,
+                            exerciseName = exerciseName,
+                            setNumber = setNumber,
+                            weightKg = weightKg,
+                            reps = reps,
+                            completedAt = 0
+                        )
+                    )
+                )
+            }
+            val session = sessionDao.getById(sessionId) ?: return@withTransaction
+            sessionDao.updateSession(
+                session.copy(setsTotal = sessionDao.countAllSets(sessionId))
+            )
+        }
+    }
+
     suspend fun finishQuickSession(sessionId: Long): WorkoutResult {
         val session = sessionDao.getById(sessionId)
             ?: return WorkoutResult("Sessão não encontrada.", 0, 0)
         val setsDone = sessionDao.countSets(sessionId)
+        val setsTotal = maxOf(session.setsTotal, sessionDao.countAllSets(sessionId))
         val now = System.currentTimeMillis()
         val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
         val status = if (setsDone > 0) "completed" else "partial"
@@ -225,7 +311,8 @@ class GymRepository(context: Context) {
                 status = status,
                 completedAt = now,
                 durationSeconds = duration,
-                setsCompleted = setsDone
+                setsCompleted = setsDone,
+                setsTotal = setsTotal
             )
         )
         val message = if (setsDone > 0) {
@@ -247,24 +334,26 @@ class GymRepository(context: Context) {
         rpe: Double?,
         notes: String
     ) {
-        sessionDao.deleteSet(sessionId, exerciseId, setNumber)
-        sessionDao.insertSetRecords(
-            listOf(
-                SetRecordEntity(
-                    sessionId = sessionId,
-                    exerciseId = exerciseId,
-                    exerciseName = exerciseName,
-                    setNumber = setNumber,
-                    weightKg = weightKg,
-                    reps = reps,
-                    rpe = rpe,
-                    setType = setType,
-                    notes = notes,
-                    completedAt = System.currentTimeMillis()
+        db.withTransaction {
+            sessionDao.deleteSet(sessionId, exerciseId, setNumber)
+            sessionDao.insertSetRecords(
+                listOf(
+                    SetRecordEntity(
+                        sessionId = sessionId,
+                        exerciseId = exerciseId,
+                        exerciseName = exerciseName,
+                        setNumber = setNumber,
+                        weightKg = weightKg,
+                        reps = reps,
+                        rpe = rpe,
+                        setType = setType,
+                        notes = notes,
+                        completedAt = System.currentTimeMillis()
+                    )
                 )
             )
-        )
-        updateSessionProgress(sessionId)
+            updateSessionProgress(sessionId)
+        }
     }
 
     suspend fun removeSet(sessionId: Long, exerciseId: Long, setNumber: Int) {
@@ -293,7 +382,7 @@ class GymRepository(context: Context) {
         val session = sessionDao.getById(sessionId) ?: return WorkoutResult("Sessão não encontrada.", week, cycle)
         val now = System.currentTimeMillis()
         val setsDone = sessionDao.countSets(sessionId)
-        val setsTotal = day.totalSets
+        val setsTotal = maxOf(day.totalSets, session.setsTotal, setsDone)
         val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
         val threshold = (setsTotal * 0.8).toInt().coerceAtLeast(1)
         val completed = setsDone >= threshold

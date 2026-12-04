@@ -246,18 +246,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val session = data.session
         val exercises = data.day.exercises.map { row ->
             val saved = data.sets.filter { it.exerciseId == row.exerciseId }
+            val numbers = ((1..row.sets).toList() + saved.map { it.setNumber })
+                .filter { it > 0 }
+                .distinct()
+                .sorted()
             ActiveExercise(
                 planExerciseId = row.planExerciseId,
                 exerciseId = row.exerciseId,
                 name = row.exerciseName,
                 muscleGroup = row.muscleGroup,
                 equipment = row.equipment,
-                sets = row.sets,
+                sets = numbers.size,
                 reps = row.reps,
                 isCardio = row.isCardio,
                 measureMode = row.measureMode,
                 restSeconds = row.restSeconds,
-                setsData = (1..row.sets).map { number ->
+                setsData = numbers.map { number ->
                     val savedSet = saved.firstOrNull { it.setNumber == number }
                     SetEntry(
                         number = number,
@@ -366,6 +370,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             val totalSets = exercises.sumOf { it.setsData.size }
             val sessionId = repository.startQuickSession(totalSets)
+            repository.seedSessionSets(
+                sessionId = sessionId,
+                records = exercises.flatMap { exercise ->
+                    exercise.setsData.map { set ->
+                        SetRecordEntity(
+                            sessionId = sessionId,
+                            exerciseId = exercise.exerciseId,
+                            exerciseName = exercise.name,
+                            setNumber = set.number,
+                            weightKg = parseWeight(set.weight),
+                            reps = parseReps(set.reps),
+                            completedAt = 0
+                        )
+                    }
+                }
+            )
             _uiState.update {
                 it.copy(
                     workout = WorkoutUi(
@@ -417,23 +437,38 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun addSet(planExerciseId: Long) {
-        updateWorkout { workout ->
-            workout.copy(
-                exercises = workout.exercises.map { exercise ->
-                    if (exercise.planExerciseId != planExerciseId) exercise
-                    else {
-                        val last = exercise.setsData.lastOrNull()
-                        val number = (exercise.setsData.maxOfOrNull { it.number } ?: 0) + 1
-                        exercise.copy(
-                            sets = exercise.sets + 1,
-                            setsData = exercise.setsData + SetEntry(
-                                number = number,
-                                weight = last?.weight.orEmpty(),
-                                reps = last?.reps.orEmpty()
-                            )
+        val workout = _uiState.value.workout ?: return
+        val exercise = workout.exercises.firstOrNull {
+            it.planExerciseId == planExerciseId
+        } ?: return
+        val last = exercise.setsData.lastOrNull()
+        val number = (exercise.setsData.maxOfOrNull { it.number } ?: 0) + 1
+        val weight = last?.weight.orEmpty()
+        val reps = last?.reps.orEmpty()
+
+        updateWorkout { current ->
+            current.copy(
+                exercises = current.exercises.map { item ->
+                    if (item.planExerciseId != planExerciseId) item
+                    else item.copy(
+                        sets = item.sets + 1,
+                        setsData = item.setsData + SetEntry(
+                            number = number,
+                            weight = weight,
+                            reps = reps
                         )
-                    }
+                    )
                 }
+            )
+        }
+        viewModelScope.launch {
+            repository.addSetPlaceholder(
+                sessionId = workout.sessionId,
+                exerciseId = exercise.exerciseId,
+                exerciseName = exercise.name,
+                setNumber = number,
+                weightKg = parseWeight(weight),
+                reps = parseReps(reps)
             )
         }
     }

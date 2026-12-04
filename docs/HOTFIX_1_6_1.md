@@ -1,179 +1,94 @@
-# Plano de correção 1.6.1
+# Correções da versão 1.6.1
 
-## Contexto para continuidade
+## Estado
 
-Este documento registra os defeitos confirmados após a instalação limpa da versão 1.6.0 e o plano aprovado para investigação e correção. Nenhuma correção de código deste plano foi iniciada. A versão atual continua sendo `versionCode = 7` e `versionName = "1.6.0"`, com Room v6.
+A versão 1.6.1 está implementada com `versionCode = 8` e `versionName = "1.6.1"`. O banco continua na versão 6, sem migração nova. O catálogo de alongamentos permanece na versão 2 e não foi alterado.
 
-As fases originais P4, P5 e P6 estão implementadas. O APK 1.6.0 foi compilado, passou no lint e está documentado em `docs/HANDOFF.md`. O usuário limpou os dados, desinstalou e reinstalou o aplicativo; os três defeitos abaixo continuaram presentes. Portanto, uma nova limpeza de dados não é a solução.
+A validação automatizada passou. A validação manual em aparelho ainda é necessária para os cenários de mídia descritos abaixo.
 
-O trabalho deve começar por `git status`, seguido do backup obrigatório definido no `AGENTS.md`. Não alterar o catálogo Bend nem gerar outra versão de catálogo para corrigir estes defeitos. O problema está na apresentação, no ciclo de vida do player e na geração do plano.
+## Contexto
 
-## Prioridade 1 — Controles e textos da sessão de alongamento
+A instalação limpa da 1.6.0 confirmou três defeitos de código:
 
-### Sintoma
+1. Textos longos empurravam os controles da sessão de alongamento para fora da tela.
+2. O vídeo ficava preso no primeiro passo da rotina Acorda.
+3. Salvar o perfil em Ajustes não regenerava o plano e o gerador podia readmitir equipamentos desmarcados.
 
-Em exercícios com muito texto, o botão **Pular exercício** e os demais controles ficam fora da área visível. A tela principal não permite alcançá-los por rolagem.
+Limpar dados não corrigia esses problemas porque as causas estavam no código. A nova atualização não exige limpeza de dados.
 
-### Causa confirmada
+## Correções aplicadas
 
-Em `app/src/main/java/com/pessoal/forja/ui/StretchSessionScreen.kt`:
+### Sessão de alongamento
 
-- Os campos `modifications` e `tips` são renderizados integralmente.
-- Os textos do catálogo possuem vários blocos separados por linhas vazias.
-- Há espaçadores com peso antes e depois do conteúdo.
-- O timer circular ocupa 200 dp.
-- Não existe rolagem na estrutura principal da sessão.
+Arquivo: `app/src/main/java/com/pessoal/forja/ui/StretchSessionScreen.kt`.
 
-O botão existe no código, mas o layout o empurra para fora da tela.
+- Cabeçalho e progresso ficam fixos no topo.
+- Apenas o conteúdo central rola, com `weight(1f)` e `verticalScroll`.
+- Os controles inferiores ficam fixos e visíveis: Anterior, Pausar/Continuar e Pular exercício/Concluir rotina.
+- Removidos os espaçadores elásticos que empurravam os controles.
+- A mídia usa 128 dp e o timer circular usa 144 dp.
+- Nome do alongamento usa no máximo duas linhas.
+- Adaptações e dicas são normalizadas apenas para exibição, com no máximo três linhas cada.
+- O botão **Ver instruções completas** abre o diálogo com o texto integral.
+- Nenhum texto do catálogo foi alterado.
 
-### Correção planejada
+### Player de vídeo
 
-1. Manter uma coluna externa com altura da tela.
-2. Colocar somente o conteúdo central em uma área com `weight(1f)` e `verticalScroll`.
-3. Manter os controles inferiores fora da área rolável e sempre visíveis.
-4. Remover os espaçadores elásticos que empurram os controles.
-5. Reduzir mídia e timer em telas de pouca altura, sem remover as informações essenciais.
-6. Separar os blocos de `tips` e `modifications` em tópicos na apresentação.
-7. Remover linhas vazias duplicadas somente na UI; não modificar os textos-fonte do catálogo.
-8. Mostrar um resumo curto durante a sessão e disponibilizar o texto integral por **Ver detalhes**.
-9. Preservar instruções e alertas de segurança no detalhe acessível.
+Arquivo: `app/src/main/java/com/pessoal/forja/ui/Components.kt`.
 
-### Critérios de aceite
+- O bloco `update` do `AndroidView` agora atribui o player atual à `PlayerView`.
+- Ao trocar a URI, o player anterior é removido da view antes da nova atribuição.
+- O player continua sendo liberado no `DisposableEffect`.
+- `Player.Listener.onPlayerError` aciona o fallback.
+- `StretchMediaPanel` usa estado por alongamento e exibe a ilustração quando o vídeo falha.
+- O vídeo do passo anterior não permanece visível após erro.
 
-- **Pular exercício**, pausa e navegação permanecem visíveis sem depender do comprimento do texto.
-- O conteúdo longo pode ser lido por rolagem ou pelo diálogo de detalhes.
-- A tela funciona em aparelho pequeno e em orientação horizontal.
-- Avançar e voltar não perde o estado da sessão.
-- Não há alteração no JSON, nas durações ou nas regras da rotina.
+O catálogo já estava correto. A rotina Acorda possui vídeos distintos por passo; 197 valores de `videoAsset` são únicos, nenhum arquivo está ausente e os alongamentos 00126 e 00127 usam imagem.
 
-## Prioridade 2 — Vídeo preso no primeiro exercício
+### Regeneração do plano
 
-### Sintoma
+Arquivo: `app/src/main/java/com/pessoal/forja/ui/OnboardingScreen.kt`.
 
-Na rotina **Acorda**, o vídeo continua mostrando o primeiro exercício quando a sessão avança para os demais passos.
+- O botão final chama `onSave(profile, true)` no onboarding inicial.
+- Na edição, abre o diálogo **Regenerar treinos?**.
+- O diálogo avisa que o perfil será salvo e os treinos A–F serão recriados, substituindo edições manuais.
+- A confirmação chama `onSave(profile, true)`.
+- O rótulo antigo da bicicleta é normalizado para o valor atual.
 
-### Causa confirmada
+Arquivo: `app/src/main/java/com/pessoal/forja/data/PlanGenerator.kt`.
 
-Em `app/src/main/java/com/pessoal/forja/ui/Components.kt`, `ExerciseVideoPlayer` cria um novo `ExoPlayer` por meio de `remember(uri)`, mas o `AndroidView` só possui `factory`. A `PlayerView` existente não recebe o novo player quando a URI muda.
+- Removido o fallback para o catálogo completo quando não há exercício compatível.
+- O fallback de nível ocorre apenas dentro do conjunto permitido por equipamento.
+- Dias vazios recebem um exercício compatível, mantendo planos de 3 a 6 dias preenchidos.
+- Seleção vazia significa somente peso corporal.
+- Peso corporal continua permitido junto com outros equipamentos.
+- O mapeamento cobre halteres, banco, barra/anilha, elásticos, máquinas, kettlebell, esteira, bicicleta e corda.
+- Equipamentos não mapeados são excluídos.
+- O valor padrão de equipamentos em `UserProfileEntity` passou para `"Halteres,Banco,Esteira,Bicicleta,Corda"`.
 
-A troca de URI, portanto, cria outro player sem atualizar a view que continua exibindo o player anterior.
+### Séries extras e Treino Rápido
 
-O catálogo não é a causa:
+Arquivos: `MainViewModel.kt`, `data/Daos.kt` e `data/GymRepository.kt`.
 
-- A rotina Acorda usa os bendIds `00000`, `00001`, `00002`, `00003`, `00014`, `00004`, `00026` e repete `00000` no último passo.
-- Cada passo distinto possui seu próprio vídeo.
-- Existem 197 valores de `videoAsset`, todos únicos.
-- Nenhum arquivo referenciado está ausente dos assets.
-- Os alongamentos `00126` e `00127` não possuem vídeo e devem usar a ilustração.
+- `+ Série` agora persiste um placeholder em `set_records`; a série extra sobrevive ao fechamento do app.
+- `countSets` conta somente séries concluídas; `countAllSets` conta placeholders e concluídas.
+- A finalização usa o maior total entre plano, sessão e séries registradas.
+- `activeWorkout()` reconstrói Treino Rápido a partir de `workout_sessions` e `set_records`, sem exigir um dia do plano.
+- A restauração combina séries planejadas e séries salvas, preservando extras e numeração.
 
-### Correção planejada
+## Testes
 
-1. Adicionar o callback `update` do `AndroidView` e atribuir o player atual à `PlayerView`.
-2. Garantir que a mudança de URI reinicie a mídia no início e respeite o estado de reprodução esperado.
-3. Manter a liberação do player anterior no `DisposableEffect`, sem reutilizar instâncias liberadas.
-4. Associar o conteúdo ao identificador do alongamento atual quando necessário para impedir estado visual residual.
-5. Exibir carregamento enquanto o vídeo não estiver pronto.
-6. Tratar `Player.Listener.onPlayerError` e apresentar a ilustração em caso de falha.
-7. Nunca manter o frame ou o vídeo do passo anterior após uma falha de carregamento.
+Arquivo novo: `app/src/test/java/com/pessoal/forja/data/PlanGeneratorTest.kt`.
 
-### Critérios de aceite
+Cobertura atual:
 
-- Percorrer todos os passos de Acorda e conferir imagem/vídeo correspondente a cada nome.
-- Avançar e voltar várias vezes sem vídeo congelado ou URI anterior.
-- Testar pausa, retomada, segundo plano e mudança de orientação.
-- Verificar fallback visual de `00126` e `00127`.
-- Simular falha de mídia e confirmar que a ilustração aparece.
-- Não criar vazamento de players nem manter áudio após sair da sessão.
+- Geração de 3, 4, 5 e 6 dias sem dias vazios.
+- Equipamento removido não retorna por fallback.
+- Seleção vazia usa somente peso corporal.
+- Rótulo legado de bicicleta continua aceito.
+- Objetivo altera séries e repetições.
 
-## Prioridade 3 — Perfil salvo sem regenerar o plano
-
-### Sintoma
-
-Ao editar perfil ou equipamentos em Ajustes, o treino da Home não muda. O botão informa **Salvar e regenerar plano**, mas o plano permanece igual.
-
-### Causa confirmada
-
-Em `app/src/main/java/com/pessoal/forja/ui/OnboardingScreen.kt`, o botão final chama:
-
-```kotlin
-onSave(profile, !editing)
-```
-
-Durante a edição em Ajustes, `editing` é `true`; assim, `regeneratePlan` chega como `false`. `GymRepository.saveProfile` salva o perfil, mas não regenera o plano. O recarregamento do Dashboard no `MainViewModel` está correto quando a regeneração realmente ocorre.
-
-Existe uma segunda falha em `app/src/main/java/com/pessoal/forja/data/PlanGenerator.kt`:
-
-- `allowed.ifEmpty { exercises }` readmite o catálogo completo quando não há opção compatível.
-- `fallbackByGroup` também usa o catálogo completo.
-- `matchesEquipment` libera todos os exercícios quando a seleção está vazia.
-- Equipamentos não classificados podem passar pelo filtro.
-
-Objetivo altera séries e repetições. Nível e equipamentos devem alterar os exercícios escolhidos.
-
-### Correção planejada
-
-1. Fazer o fluxo de edição enviar `regeneratePlan = true`.
-2. Atualizar o Dashboard somente depois que a regeneração terminar.
-3. Remover fallbacks que violem os equipamentos selecionados.
-4. Permitir fallback de nível somente dentro do conjunto compatível com os equipamentos.
-5. Quando faltar exercício de um grupo, preencher com grupos compatíveis ou reduzir a seleção; nunca usar equipamento desmarcado.
-6. Definir seleção vazia como somente exercícios de peso corporal/sem equipamento.
-7. Revisar o mapeamento dos equipamentos desconhecidos antes de torná-los elegíveis.
-8. Exibir confirmação antes de substituir edições manuais do plano atual.
-9. Impedir que a regeneração deixe uma sessão em andamento órfã; bloquear com orientação ou exigir confirmação explícita.
-
-### Critérios de aceite
-
-- Remover banco ou máquina do perfil elimina esses equipamentos do novo plano.
-- Alterar nível muda a seleção dentro das opções compatíveis.
-- Alterar objetivo muda séries/repetições conforme as regras existentes.
-- Planos de 3, 4, 5 e 6 dias continuam completos.
-- A Home mostra o novo plano após salvar em Ajustes.
-- O onboarding inicial continua gerando o primeiro plano.
-- O usuário é avisado antes de perder edições manuais.
-
-## Dívida técnica relacionada
-
-### Restauração de Treino Rápido
-
-`GymRepository.activeWorkout()` retorna `null` quando `planDao.getDay(session.planDayId)` não encontra um dia. Treino Rápido usa `planDayId = 0`; portanto, uma sessão rápida em andamento não é restaurável após reabrir o app.
-
-Depois dos três bloqueadores, revisar a restauração para reconstruir sessões rápidas a partir de `workout_sessions` e `set_records`, sem exigir `plan_days`. Adicionar teste de reabertura e preservar o comportamento atual das sessões do plano.
-
-### Testes e validação
-
-Não existem fontes em `app/src/test` ou `app/src/androidTest`. O lint 1.6.0 terminou com 20 avisos não bloqueantes. Esses avisos não precisam ser misturados ao hotfix, salvo quando afetarem diretamente os arquivos alterados.
-
-## Testes a adicionar
-
-### Testes unitários do gerador
-
-Criar uma matriz cobrindo:
-
-- Cada equipamento removido nunca reaparece por fallback.
-- Seleção vazia usa somente peso corporal/sem equipamento.
-- Níveis iniciante, intermediário e avançado.
-- Objetivos e suas séries/repetições.
-- Geração de 3, 4, 5 e 6 dias.
-- Conjuntos pequenos de exercícios sem violação dos filtros.
-
-### Testes de integração e aparelho
-
-- Editar perfil em Ajustes regenera o plano persistido e atualiza a Home.
-- Uma sessão ativa não é perdida silenciosamente pela regeneração.
-- Treino Rápido é restaurado após reabertura quando essa dívida for corrigida.
-- Rotina Acorda troca de mídia em todos os passos, inclusive ao voltar.
-- Controles de alongamento permanecem acessíveis com texto longo e tela pequena.
-
-## Sequência de entrega
-
-1. Criar backup/commit antes das alterações de código.
-2. Corrigir o layout da sessão de alongamento e compilar.
-3. Corrigir o player e validar Acorda em aparelho.
-4. Corrigir regeneração e filtros do plano, com testes.
-5. Revisar a restauração de Treino Rápido.
-6. Atualizar para `versionCode = 8` e `versionName = "1.6.1"` somente após as correções.
-7. Executar:
+Comandos executados:
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -181,19 +96,51 @@ Criar uma matriz cobrindo:
 ./gradlew assembleDebug
 ```
 
-8. Validar o APK e registrar caminho, tamanho e SHA-256 no handoff.
-9. Atualizar `README.md`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` e `docs/HANDOFF.md`.
-10. Criar commit das correções e backup compactado fora do projeto; sincronizar o backup com `gdrive:Projetos/MeuHomeGym` conforme o `AGENTS.md`.
-11. Instalar a atualização por cima com `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Não limpar dados para estas correções.
+Resultados:
+
+- Testes unitários: 5 testes, BUILD SUCCESSFUL.
+- Lint: BUILD SUCCESSFUL, sem erros bloqueantes.
+- Build: BUILD SUCCESSFUL.
+- APK: `app/build/outputs/apk/debug/app-debug.apk`.
+- Tamanho: 52.345.345 bytes.
+- SHA-256: `32e66a07d7005c1e2ab3dfe283da6425bae655a97619ca801f6e5b9d03295346`.
+- `unzip -t`: sem erros.
+- O APK contém 396 arquivos em `assets/stretches/media/`.
+
+## Validação manual pendente
+
+Executar em aparelho:
+
+1. Abrir a rotina Acorda e percorrer todos os passos, avançando e voltando.
+2. Confirmar que cada passo mostra o vídeo correspondente.
+3. Testar pausa, retomada, segundo plano e mudança de orientação.
+4. Testar os alongamentos 00126 e 00127, que usam imagem.
+5. Simular falha de mídia e confirmar o fallback para ilustração.
+6. Abrir um alongamento com texto longo em tela pequena e confirmar que os controles permanecem acessíveis.
+7. Editar o perfil em Ajustes, remover um equipamento e confirmar a regeneração e a atualização da Home.
+8. Confirmar que o equipamento removido não aparece no plano novo.
+9. Iniciar Treino Rápido, fechar o app e confirmar a restauração.
+10. Adicionar uma série extra, fechar o app e confirmar que a série permanece.
+
+## Instalação
+
+Instalar por cima da versão anterior:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Não é necessário limpar dados, desinstalar ou reinstalar para estas correções.
+
+Se o catálogo de alongamentos estiver vazio ou antigo, exporte um backup e use **Configurações do Android > Apps > Forja > Armazenamento > Limpar dados**, abrindo o app em seguida. Essa limpeza é independente das correções da 1.6.1.
 
 ## Referências
 
 - `app/src/main/java/com/pessoal/forja/ui/StretchSessionScreen.kt`
 - `app/src/main/java/com/pessoal/forja/ui/Components.kt`
 - `app/src/main/java/com/pessoal/forja/ui/OnboardingScreen.kt`
-- `app/src/main/java/com/pessoal/forja/ui/ForjaApp.kt`
 - `app/src/main/java/com/pessoal/forja/MainViewModel.kt`
 - `app/src/main/java/com/pessoal/forja/data/PlanGenerator.kt`
 - `app/src/main/java/com/pessoal/forja/data/GymRepository.kt`
-- `app/src/main/java/com/pessoal/forja/media/StretchMedia.kt`
+- `app/src/main/java/com/pessoal/forja/data/Daos.kt`
 - `app/src/main/assets/stretches/stretches.json`

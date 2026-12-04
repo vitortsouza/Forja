@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -28,6 +29,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,7 +63,13 @@ fun OnboardingScreen(
     var days by rememberSaveable { mutableStateOf(initial.daysPerWeek.coerceIn(3, 6)) }
     var duration by rememberSaveable { mutableStateOf(initial.durationMinutes) }
     var equipment by rememberSaveable {
-        mutableStateOf(initial.equipmentCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet())
+        mutableStateOf(
+            initial.equipmentCsv.split(",")
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .map { if (it == "Bicicleta Ergométrica") "Bicicleta" else it }
+                .toSet()
+        )
     }
     var focus by rememberSaveable {
         mutableStateOf(initial.focusCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet())
@@ -73,6 +81,7 @@ fun OnboardingScreen(
     var weight by rememberSaveable {
         mutableStateOf(if (initial.weightKg > 0.0) formatWeight(initial.weightKg) else "")
     }
+    var showRegenerateConfirm by rememberSaveable { mutableStateOf(false) }
 
     val profile = initial.copy(
         goal = goal,
@@ -274,10 +283,10 @@ fun OnboardingScreen(
             }
             Button(
                 onClick = {
-                    if (step < 2) {
-                        step++
-                    } else {
-                        onSave(profile, !editing)
+                    when {
+                        step < 2 -> step++
+                        editing -> showRegenerateConfirm = true
+                        else -> onSave(profile, true)
                     }
                 },
                 modifier = Modifier
@@ -304,6 +313,31 @@ fun OnboardingScreen(
             }
         }
         Spacer(Modifier.height(24.dp))
+    }
+
+    if (showRegenerateConfirm) {
+        AlertDialog(
+            onDismissRequest = { showRegenerateConfirm = false },
+            title = { Text("Regenerar treinos?") },
+            text = {
+                Text(
+                    "Seu perfil será salvo e os treinos de A a F serão recriados " +
+                        "com os equipamentos e o nível escolhidos. Alterações manuais " +
+                        "feitas no plano serão substituídas."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showRegenerateConfirm = false
+                    onSave(profile, true)
+                }) { Text("Salvar e regenerar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRegenerateConfirm = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 

@@ -22,15 +22,11 @@ object PlanGenerator {
         profile: UserProfileEntity = UserProfileEntity()
     ): List<GeneratedDay> {
         val allowed = exercises.filter { matchesEquipment(it, profile.equipmentCsv) }
-        val source = allowed.ifEmpty { exercises }
-        val byGroup = source.sortedBy { it.id }.groupBy { it.muscleGroup }
-        val fallbackByGroup = exercises.sortedBy { it.id }.groupBy { it.muscleGroup }
+        val byGroup = allowed.sortedBy { it.id }.groupBy { it.muscleGroup }
         fun group(name: String): List<ExerciseEntity> {
             val filtered = byGroup[name].orEmpty().filter { matchesLevel(it, profile.level) }
             if (filtered.isNotEmpty()) return filtered
-            val relaxed = byGroup[name].orEmpty()
-            if (relaxed.isNotEmpty()) return relaxed
-            return fallbackByGroup[name].orEmpty()
+            return byGroup[name].orEmpty()
         }
 
         val shift = (cycle - 1) * 3
@@ -133,8 +129,17 @@ object PlanGenerator {
         )
 
         val count = profile.daysPerWeek.coerceIn(3, 6)
+        val fallback = allowed
+            .filter { matchesLevel(it, profile.level) }
+            .ifEmpty { allowed }
         return all.take(count).mapIndexed { index, day ->
-            day.copy(dayIndex = index, letter = ('A' + index).toString())
+            val filled = if (day.exercises.isEmpty() && fallback.isNotEmpty()) {
+                val exercise = rotate(fallback, 1, shift + index).first()
+                day.copy(exercises = listOf(p(exercise)))
+            } else {
+                day
+            }
+            filled.copy(dayIndex = index, letter = ('A' + index).toString())
         }
     }
 
@@ -154,26 +159,73 @@ object PlanGenerator {
     }
 
     private fun matchesEquipment(exercise: ExerciseEntity, equipmentCsv: String): Boolean {
-        val selected = equipmentCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        if (selected.isEmpty()) return true
-        val equipment = exercise.equipment
-        fun has(option: String) = selected.any { it.equals(option, ignoreCase = true) }
+        val required = requiredEquipment(exercise)
+        if (required.isEmpty()) return false
+        if (required == setOf(EquipNeed.BODYWEIGHT)) return true
+        val selected = selectedEquipment(equipmentCsv)
+        return selected.containsAll(required)
+    }
 
-        if (equipment.contains("Halter", ignoreCase = true) && !has("Halteres")) return false
-        if (equipment.contains("Kettlebell", ignoreCase = true) && !has("Kettlebell")) return false
-        if (equipment.contains("Banco", ignoreCase = true) && !has("Banco")) return false
-        if (equipment.contains("Barra", ignoreCase = true) && !has("Barra")) return false
-        if (equipment.contains("Faixa elástica", ignoreCase = true) && !has("Elásticos")) return false
-        if (equipment.contains("Esteira", ignoreCase = true) && !has("Esteira")) return false
-        if (equipment.contains("Bicicleta", ignoreCase = true) && !has("Bicicleta")) return false
-        if (equipment.contains("Corda", ignoreCase = true) && !has("Corda")) return false
-        if (equipment == "Nenhum" || equipment == "Peso corporal") return true
+    private fun selectedEquipment(equipmentCsv: String): Set<EquipNeed> =
+        equipmentCsv.split(",").mapNotNull { raw ->
+            when (raw.trim().lowercase()) {
+                "halteres", "halter" -> EquipNeed.DUMBBELL
+                "banco" -> EquipNeed.BENCH
+                "barra" -> EquipNeed.BARBELL
+                "elásticos", "elasticos" -> EquipNeed.BAND
+                "máquinas", "maquinas" -> EquipNeed.MACHINE
+                "kettlebell" -> EquipNeed.KETTLEBELL
+                "esteira" -> EquipNeed.TREADMILL
+                "bicicleta", "bicicleta ergométrica", "bicicleta ergometrica" ->
+                    EquipNeed.BIKE
+                "corda" -> EquipNeed.ROPE
+                "peso corporal" -> EquipNeed.BODYWEIGHT
+                else -> null
+            }
+        }.toSet()
+
+    private fun requiredEquipment(exercise: ExerciseEntity): Set<EquipNeed> {
+        val name = exercise.equipment.lowercase()
+        if (
+            name == "nenhum" ||
+            name.contains("peso corporal") ||
+            name.contains("elevação pélvica") ||
+            name.contains("elevacao pelvica")
+        ) {
+            return setOf(EquipNeed.BODYWEIGHT)
+        }
+
+        val required = mutableSetOf<EquipNeed>()
+        if (name.contains("halter")) required += EquipNeed.DUMBBELL
+        if (name.contains("banco")) required += EquipNeed.BENCH
+        if (name.contains("barra") || name.contains("anilha")) required += EquipNeed.BARBELL
+        if (name.contains("faixa elástica") || name.contains("faixa elastica")) {
+            required += EquipNeed.BAND
+        }
+        if (name.contains("kettlebell")) required += EquipNeed.KETTLEBELL
+        if (name.contains("esteira")) required += EquipNeed.TREADMILL
+        if (name.contains("bicicleta")) required += EquipNeed.BIKE
+        if (name == "corda" || name.contains("corda naval")) required += EquipNeed.ROPE
         val machine = listOf(
-            "Máquina", "Cadeira", "Pulley", "Crossover", "Smith", "Leg Press",
-            "Hack", "Peck", "Gráviton"
-        ).any { equipment.contains(it, ignoreCase = true) }
-        if (machine && !has("Máquinas")) return false
-        return true
+            "máquina", "maquina", "cadeira", "pulley", "crossover", "smith",
+            "leg press", "hack", "peck", "gráviton", "graviton", "remada baixa",
+            "gaiola"
+        ).any { name.contains(it) }
+        if (machine) required += EquipNeed.MACHINE
+        return required
+    }
+
+    private enum class EquipNeed {
+        DUMBBELL,
+        BENCH,
+        BARBELL,
+        BAND,
+        MACHINE,
+        KETTLEBELL,
+        TREADMILL,
+        BIKE,
+        ROPE,
+        BODYWEIGHT
     }
 
     private fun rotate(list: List<ExerciseEntity>, count: Int, offset: Int): List<ExerciseEntity> {

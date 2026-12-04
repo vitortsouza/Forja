@@ -189,8 +189,11 @@ interface SessionDao {
     @Query("SELECT * FROM set_records WHERE exerciseId = :exerciseId AND completedAt > 0 ORDER BY completedAt DESC LIMIT 1")
     suspend fun lastSetForExercise(exerciseId: Long): SetRecordEntity?
 
-    @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId")
+    @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId AND completedAt > 0")
     suspend fun countSets(sessionId: Long): Int
+
+    @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId")
+    suspend fun countAllSets(sessionId: Long): Int
 
     @Query("SELECT COALESCE(SUM(weightKg * reps), 0.0) FROM set_records WHERE completedAt > 0")
     suspend fun totalVolume(): Double

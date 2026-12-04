@@ -58,13 +58,19 @@ O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso
 
 ## Instalação/atualização
 
-Para atualizar uma instalação existente, instale o APK 1.6.0 por cima. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`.
+Para atualizar uma instalação existente, instale o APK 1.6.1 por cima. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
 
-## Defeitos conhecidos na 1.6.0
+## Correções da 1.6.1
 
-A instalação limpa confirmou problemas de layout em alongamentos com texto longo, troca de vídeo entre passos e regeneração do plano após editar o perfil. Limpar dados novamente não corrige esses problemas. O hotfix 1.6.1 está planejado em `docs/HOTFIX_1_6_1.md`; nenhuma correção de código desse plano foi iniciada.
+- A sessão de alongamento mantém os controles fixos. Textos longos ficam resumidos, com acesso ao conteúdo completo.
+- Cada passo da rotina troca o vídeo corretamente. Uma falha de mídia exibe a ilustração e não mantém o vídeo anterior.
+- Salvar o perfil em Ajustes regenera o plano e atualiza a Home.
+- O gerador não readmite equipamentos desmarcados. Sem equipamentos selecionados, o plano usa somente peso corporal.
+- Treino Rápido e séries extras são restaurados após fechar e abrir o app.
+
+A validação em aparelho ainda deve cobrir a rotina **Acorda**, telas pequenas e a regeneração do plano. Consulte `docs/HOTFIX_1_6_1.md`.
 
 ## Estrutura
 

@@ -1,0 +1,133 @@
+package com.pessoal.forja.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PlanGeneratorTest {
+
+    @Test
+    fun generatesRequestedNumberOfDays() {
+        for (days in 3..6) {
+            val plan = PlanGenerator.build(
+                cycle = 1,
+                exercises = fixture(),
+                profile = profile(days = days)
+            )
+            assertEquals(days, plan.size)
+            assertTrue(plan.all { it.exercises.isNotEmpty() })
+        }
+    }
+
+    @Test
+    fun removedEquipmentNeverComesBackThroughFallback() {
+        val plan = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(equipment = "Halteres,Peso corporal")
+        )
+        val picked = plan.flatMap { it.exercises }.map { it.exercise }
+        assertTrue(picked.isNotEmpty())
+        assertTrue(
+            picked.all {
+                it.equipment == "Halteres" ||
+                    it.equipment == "Peso corporal" ||
+                    it.equipment == "Nenhum"
+            }
+        )
+        assertFalse(picked.any { it.equipment.contains("Máquina") })
+        assertFalse(picked.any { it.equipment.contains("Barra") })
+        assertFalse(picked.any { it.equipment.contains("Banco") })
+    }
+
+    @Test
+    fun emptyEquipmentSelectionUsesBodyweightOnly() {
+        val plan = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(equipment = "")
+        )
+        val picked = plan.flatMap { it.exercises }.map { it.exercise }
+        assertTrue(picked.isNotEmpty())
+        assertTrue(
+            picked.all {
+                it.equipment == "Peso corporal" || it.equipment == "Nenhum"
+            }
+        )
+    }
+
+    @Test
+    fun legacyBikeLabelStillSelectsBikeExercises() {
+        val plan = PlanGenerator.build(
+            cycle = 2,
+            exercises = fixture(),
+            profile = profile(equipment = "Bicicleta Ergométrica")
+        )
+        val picked = plan.flatMap { it.exercises }.map { it.exercise }
+        assertTrue(picked.any { it.equipment == "Bicicleta Ergométrica" })
+    }
+
+    @Test
+    fun goalChangesSetsAndReps() {
+        val strength = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(goal = "forca")
+        ).flatMap { it.exercises }
+        assertTrue(strength.any { it.sets >= 4 })
+        assertTrue(strength.all { it.reps == "4-6" })
+
+        val weightLoss = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(goal = "emagrecimento")
+        ).flatMap { it.exercises }
+        assertTrue(weightLoss.all { it.reps == "12-15" })
+    }
+
+    private fun profile(
+        days: Int = 5,
+        equipment: String = "Halteres,Banco,Barra,Máquinas,Esteira,Bicicleta,Corda,Peso corporal",
+        goal: String = "hipertrofia"
+    ) = UserProfileEntity(
+        goal = goal,
+        daysPerWeek = days,
+        equipmentCsv = equipment
+    )
+
+    private fun fixture(): List<ExerciseEntity> {
+        var id = 1L
+        fun add(
+            name: String,
+            group: String,
+            equipment: String
+        ) = ExerciseEntity(
+            id = id++,
+            name = name,
+            muscleGroup = group,
+            equipment = equipment,
+            defaultSets = 3,
+            defaultReps = "10-12"
+        )
+
+        val exercises = mutableListOf<ExerciseEntity>()
+        listOf("Peito", "Tríceps", "Costas", "Bíceps", "Pernas", "Ombros", "Abdômen")
+            .forEach { group ->
+                exercises += add("$group halteres 1", group, "Halteres")
+                exercises += add("$group halteres 2", group, "Halteres")
+                exercises += add("$group banco", group, "Halteres + Banco")
+                exercises += add("$group máquina", group, "Máquina de Supino")
+                exercises += add("$group barra", group, "Barra olímpica")
+                exercises += add("$group corpo", group, "Peso corporal")
+                exercises += add("$group livre", group, "Nenhum")
+            }
+        exercises += add("Esteira leve", "Cardio", "Esteira")
+        exercises += add("Esteira forte", "Cardio", "Esteira")
+        exercises += add("Bicicleta leve", "Cardio", "Bicicleta Ergométrica")
+        exercises += add("Bicicleta forte", "Cardio", "Bicicleta Ergométrica")
+        exercises += add("Corda leve", "Cardio", "Corda")
+        exercises += add("Corda forte", "Cardio", "Corda")
+        return exercises
+    }
+}

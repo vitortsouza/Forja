@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.6.1] - 2026-12-04
+
+### Corrigido
+
+- Controles da sessão de alongamento permanecem visíveis com textos longos.
+- Textos de adaptações e dicas usam resumo com acesso ao conteúdo completo.
+- Vídeo de alongamento troca corretamente entre os passos da rotina.
+- Falha de vídeo usa a ilustração sem manter o quadro anterior.
+- Salvar o perfil em Ajustes regenera o plano após confirmação.
+- O gerador respeita os equipamentos marcados e não readmite itens removidos.
+- Seleção vazia de equipamentos usa somente peso corporal.
+- Treino Rápido é restaurado após fechar e abrir o app.
+- Séries extras são persistidas e restauradas.
+
+### Verificação
+
+- 5 testes unitários do gerador de plano aprovados.
+- Lint sem erros bloqueantes.
+- APK debug gerado; banco Room permanece na versão 6 e o catálogo de alongamentos na versão 2.
+
+## [1.6.0] - 2026-12-03
+
+### Adicionado
+
+- Fases P4.1 a P6 do roadmap concluídas.
+- Cardio separado, lembretes semanais, seis dias por semana e série extra.
+- Treino Rápido, treino manual retroativo, widget dinâmico e rotinas personalizadas.
+- Catálogo real do Bend com mídia embarcada.
+
 ## [1.5.0] - 2026-12-02
 
 ### Adicionado

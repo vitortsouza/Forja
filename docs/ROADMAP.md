@@ -6,15 +6,15 @@ Base: análise do BeFit (app.befit, v1.1.40) via adb + feedback do usuário (P3 
 
 Revisão de 2026-12-03: `docs/ROADMAP_REVIEW.md` (critérios de aceite e riscos). Plano de migração dos alongamentos: `docs/BEND_MIGRATION.md`.
 
-## Hotfix 1.6.1 — planejado, código não iniciado
+## Hotfix 1.6.1 — concluído
 
-A validação em aparelho após instalação limpa identificou três bloqueadores:
+A validação após instalação limpa identificou três bloqueadores, todos corrigidos:
 
-1. Controles fora da tela em sessões de alongamento com textos longos.
-2. Vídeo preso no primeiro exercício da rotina Acorda por atualização ausente da `PlayerView`.
-3. Perfil editado em Ajustes sem regeneração do plano e fallbacks que podem violar o filtro de equipamentos.
+1. Controles fixos na sessão de alongamento; textos longos usam resumo e diálogo completo.
+2. `ExerciseVideoPlayer` atualiza a `PlayerView` quando a URI muda; falhas usam a ilustração.
+3. Perfil editado em Ajustes regenera o plano; o gerador respeita os equipamentos selecionados.
 
-O plano completo, as causas e os critérios de aceite estão em `docs/HOTFIX_1_6_1.md`. A restauração de Treino Rápido após reabrir o app está registrada como dívida técnica no mesmo documento.
+Também foram corrigidos a restauração de Treino Rápido e a persistência de séries extras. Testes unitários do gerador, lint e build passaram. A validação manual em aparelho permanece recomendada. Detalhes em `docs/HOTFIX_1_6_1.md`.
 
 ## P4 — Correções rápidas de UX (próxima fase, prioridade alta)
 

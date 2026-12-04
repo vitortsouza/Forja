@@ -2,32 +2,36 @@
 
 ## Estado atual
 
-Versão 1.6.0 (`versionCode = 7`, `versionName = "1.6.0"`) concluída em 2026-12-03. Todas as fases P4.1 a P6 do `docs/ROADMAP.md` foram implementadas e o APK debug foi gerado com sucesso.
+Versão 1.6.1 (`versionCode = 8`, `versionName = "1.6.1"`) concluída em 2026-12-04. As fases P4.1 a P6 e o hotfix 1.6.1 estão implementados. O APK debug foi gerado com sucesso.
 
 Banco Room na versão 6, com migrações encadeadas de v1 até v6. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
-## Próxima sessão: hotfix 1.6.1
+## Hotfix 1.6.1 concluído
 
-**Começar por `docs/HOTFIX_1_6_1.md`.** Esse arquivo contém causas confirmadas, arquivos afetados, critérios de aceite, testes e sequência de entrega.
+Detalhes completos em `docs/HOTFIX_1_6_1.md`.
 
-Após limpeza de dados e reinstalação da 1.6.0, o usuário confirmou três defeitos de código:
+Correções aplicadas:
 
-1. Textos longos empurram os controles da sessão de alongamento para fora da tela.
-2. O vídeo fica preso no primeiro exercício da rotina Acorda porque a `PlayerView` não recebe o novo player quando a URI muda.
-3. A edição do perfil em Ajustes salva sem regenerar o plano; os fallbacks do gerador também podem readmitir equipamentos desmarcados.
+1. A sessão de alongamento mantém os controles fixos; o conteúdo central rola e os textos longos usam resumo com acesso ao diálogo completo.
+2. `ExerciseVideoPlayer` atualiza a `PlayerView` quando a URI muda, libera o player anterior e usa a ilustração quando a mídia falha.
+3. Salvar o perfil em Ajustes regenera o plano após confirmação. O gerador usa somente equipamentos marcados e trata seleção vazia como peso corporal.
+4. Treino Rápido é restaurado após reabrir o app.
+5. Séries extras são persistidas em `set_records` e restauradas.
 
-Nenhuma correção desse plano foi iniciada. Não limpar dados novamente e não alterar o catálogo Bend para esses defeitos. Há ainda uma dívida registrada para restaurar Treino Rápido após reabrir o app.
+A validação automatizada passou. A validação manual em aparelho ainda deve cobrir os cenários de mídia, tela pequena, regeneração e restauração.
 
 ## Verificação executada
 
-- `./gradlew testDebugUnitTest assembleDebug`: BUILD SUCCESSFUL, 40 tasks.
-- `./gradlew lintDebug`: BUILD SUCCESSFUL, apenas 20 avisos (API alvo antiga, versões de dependências, atributos de widget em API 31+, strings hardcoded do widget e recursos não usados). Os 5 erros iniciais de `UnsafeOptInUsageError` em `ui/Components.kt` foram corrigidos com `@androidx.annotation.OptIn(UnstableApi::class)`.
-- Não existem testes unitários ou instrumentados (`app/src/test` e `app/src/androidTest` sem fontes).
+- `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 5 testes do gerador de plano.
+- `./gradlew lintDebug`: BUILD SUCCESSFUL, sem erros bloqueantes.
+- `./gradlew assembleDebug`: BUILD SUCCESSFUL.
+- Testes instrumentados ainda não existem.
 - APK final: `app/build/outputs/apk/debug/app-debug.apk`.
-- Tamanho: 52.581.872 bytes.
-- SHA-256: `e30a7103eafdc061799c1569d62e06587cba8cc716929b96f49086280ccc36da`.
+- Tamanho: 52.345.345 bytes.
+- SHA-256: `32e66a07d7005c1e2ab3dfe283da6425bae655a97619ca801f6e5b9d03295346`.
 - `unzip -t`: sem erros.
 - O APK contém 396 arquivos em `assets/stretches/media/`, totalizando 31.255.739 bytes não comprimidos.
+- Validação manual em aparelho ainda pendente para os cenários listados em `docs/HOTFIX_1_6_1.md`.
 
 ## P4 entregue
 
@@ -39,13 +43,13 @@ Nenhuma correção desse plano foi iniciada. Não limpar dados novamente e não 
 ## P5 entregue
 
 1. Seis dias por semana: dia F `Pernas e Core`, `coerceIn(3, 6)` no gerador e chips 3 a 6 no onboarding.
-2. Série extra durante o treino: botão `+ Série` anexa uma série copiando carga e repetições da última.
+2. Série extra durante o treino: botão `+ Série` anexa uma série copiando carga e repetições da última, persistindo um placeholder em `set_records`.
 3. Cardio: tabela `cardio_sessions` (Room v5), CRUD, edição, exclusão, CSV, backup, tela dedicada, atalho no dashboard e resumo no progresso.
 4. Lembretes semanais: campos no `app_state` (Room v6), agendamento com WorkManager por dia da semana, worker com canal próprio, reagendamento após boot, troca de pacote, mudança de horário e fuso, e UI em Ajustes com dias e horários.
 
 ## P6 entregue
 
-1. Treino rápido avulso: seleção de exercícios da biblioteca, sessão com `dayId = -1`, séries padrão/preenchidas e finalização separada sem exigir dia do plano.
+1. Treino rápido avulso: seleção de exercícios da biblioteca, sessão com `dayId = -1`, séries padrão/preenchidas, finalização separada sem exigir dia do plano e restauração após reabrir o app.
 2. Treino manual retroativo: registro com data, título e duração na tela de progresso.
 3. Widget dinâmico: mostra `PRÓXIMO TREINO` com letra e título do próximo dia, ou `CICLO CONCLUÍDO`; é atualizado após treinos e importações.
 4. Rotinas de alongamento personalizadas: criação com título, busca, seleção múltipla e duração, além de exclusão de rotinas personalizadas.
@@ -54,14 +58,15 @@ Nenhuma correção desse plano foi iniciada. Não limpar dados novamente e não 
 
 ## Instalação e atualização
 
-Instale o APK 1.6.0 por cima da instalação antiga. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`.
+Instale o APK 1.6.1 por cima da instalação antiga. As migrações do Room sobem de v1 até v6 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se quiser preservar dados e depois use **Configurações do Android > Apps > Forja > Armazenamento > Limpar dados**, abrindo o app em seguida. Como alternativa, desinstale e reinstale o APK.
 
 ## Pontos de atenção
 
-- A versão 1.6.0 possui defeitos conhecidos na sessão de alongamento, na troca de vídeos e na regeneração do plano; consulte `docs/HOTFIX_1_6_1.md` antes de alterar código.
-- `GymRepository.activeWorkout()` depende de um dia do plano e não restaura Treino Rápido com `planDayId = 0`.
+- A validação manual da 1.6.1 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
+- `GymRepository.activeWorkout()` reconstrói Treino Rápido a partir de `set_records`; não volte a exigir um dia do plano para sessões com `planDayId <= 0`.
+- Testes instrumentados ainda não existem; os testes atuais cobrem apenas o gerador de plano.
 - O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.
 - A mídia dos alongamentos está embarcada; os arquivos fonte permanecem fora do Git em `tools/bend_data/`.
 - Os dois alongamentos sem vídeo público usam a ilustração correspondente.

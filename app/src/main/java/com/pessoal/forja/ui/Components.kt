@@ -29,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +47,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -371,9 +373,14 @@ fun StretchMediaPanel(
 ) {
     val videoUri = StretchMedia.videoUri(stretch)
     val imageModel = StretchMedia.imageModel(stretch)
+    var videoFailed by remember(stretch.id) { mutableStateOf(false) }
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        if (videoUri != null) {
-            ExerciseVideoPlayer(uri = videoUri, modifier = Modifier.fillMaxSize())
+        if (videoUri != null && !videoFailed) {
+            ExerciseVideoPlayer(
+                uri = videoUri,
+                modifier = Modifier.fillMaxSize(),
+                onError = { videoFailed = true }
+            )
         } else if (imageModel != null) {
             SubcomposeAsyncImage(
                 model = imageModel,
@@ -493,7 +500,8 @@ fun StretchMediaDialog(
 @Composable
 fun ExerciseVideoPlayer(
     uri: Uri,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onError: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val player = remember(uri) {
@@ -505,18 +513,33 @@ fun ExerciseVideoPlayer(
             prepare()
         }
     }
+    val currentOnError by rememberUpdatedState(onError)
 
     DisposableEffect(player) {
-        onDispose { player.release() }
+        val listener = object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                currentOnError?.invoke()
+            }
+        }
+        player.addListener(listener)
+        onDispose {
+            player.removeListener(listener)
+            player.release()
+        }
     }
 
     AndroidView(
         factory = { viewContext ->
             PlayerView(viewContext).apply {
-                this.player = player
                 useController = true
                 resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                 setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
+            }
+        },
+        update = { view ->
+            if (view.player !== player) {
+                view.player = null
+                view.player = player
             }
         },
         modifier = modifier
