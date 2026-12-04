@@ -2,9 +2,16 @@
 
 ## Estado atual
 
-Versão 1.7.0 (`versionCode = 9`, `versionName = "1.7.0"`) concluída em 2026-12-04. As fases P4.1 a P6, o hotfix 1.6.1 e o ciclo 1.7 estão implementados. O APK debug foi gerado com sucesso.
+Versão 1.7.1 (`versionCode = 10`, `versionName = "1.7.1"`) concluída em 2026-12-04. As fases P4.1 a P6, o hotfix 1.6.1 e os ciclos 1.7.0 e 1.7.1 estão implementados. O APK debug foi gerado com sucesso.
 
 Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
+
+## Hotfix 1.7.1 concluído
+
+1. `PlanGenerator` passou a usar `durationMinutes`. O orçamento corta acessórios e séries quando o tempo é curto e adiciona acessórios e séries quando o tempo é longo.
+2. `DaySummary.estimatedMinutes` usa 40 segundos por série, descanso configurado e aquecimento. A estimativa antiga contava 2 minutos por série e inflava o total.
+3. O editor de plano recebe `days` e `onSelectDay`, exibe chips de todos os dias do ciclo e a estimativa de duração do dia aberto.
+4. O botão do dashboard passou a "Ver e editar plano completo".
 
 ## Hotfix 1.6.1 concluído
 
@@ -36,13 +43,13 @@ Entregue nesta etapa:
 
 ## Verificação executada
 
-- `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 8 testes do gerador de plano.
+- `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 9 testes do gerador de plano.
 - `./gradlew lintDebug`: BUILD SUCCESSFUL, sem erros bloqueantes.
 - `./gradlew assembleDebug`: BUILD SUCCESSFUL.
 - Testes instrumentados ainda não existem.
 - APK final: `app/build/outputs/apk/debug/app-debug.apk`.
-- Tamanho: 52.186.460 bytes.
-- SHA-256: `51a49619efd98daea8c38d74f40327e60f52910b892449755f707aa700c2118f`.
+- Tamanho: 52.190.708 bytes.
+- SHA-256: `d9d84a942ae7daf1a007a9c16f2908341616481480b083114d8df2ec1cc95274`.
 - O APK contém 396 arquivos em `assets/stretches/media/`, totalizando 31.255.739 bytes não comprimidos.
 - Validação manual em aparelho ainda pendente para os cenários listados em `docs/HOTFIX_1_6_1.md`.
 
@@ -71,17 +78,18 @@ Entregue nesta etapa:
 
 ## Instalação e atualização
 
-Instale o APK 1.7.0 por cima da instalação antiga. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
+Instale o APK 1.7.1 por cima da instalação antiga. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se quiser preservar dados e depois use **Configurações do Android > Apps > Forja > Armazenamento > Limpar dados**, abrindo o app em seguida. Como alternativa, desinstale e reinstale o APK.
 
 ## Pontos de atenção
 
-- A validação manual da 1.7.0 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
+- A validação manual da 1.7.1 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
 - O gerador usa todo o catálogo e mantém o filtro estrito de equipamentos. Não reintroduza `isPlanEligible` como fonte única do plano.
 - O aquecimento usa `setType = "aquecimento"` e `warmupSets` no plano. As consultas de volume, PRs e 1RM excluem esse tipo; a contagem de séries e o histórico mantêm.
 - O par de vídeos do cachorro está corrigido no código-fonte, mas a pasta `app/src/main/assets/stretches/media/` está no `.gitignore`; a correção existe no diretório local e no backup, não no commit do Git.
-- O novo APK 1.7.0 já contém os vídeos corrigidos do par cachorro.
+- O APK 1.7.1 já contém os vídeos corrigidos do par cachorro.
+- Ao concluir a semana 6, o app gera um plano novo automaticamente para o ciclo seguinte. As edições manuais do plano anterior não são preservadas. Uma confirmação antes da troca e a preservação de personalizações ficam como melhoria futura.
 - `GymRepository.activeWorkout()` reconstrói Treino Rápido a partir de `set_records`; não volte a exigir um dia do plano para sessões com `planDayId <= 0`.
 - Testes instrumentados ainda não existem; os testes atuais cobrem apenas o gerador de plano.
 - O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.

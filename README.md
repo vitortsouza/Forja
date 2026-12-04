@@ -58,9 +58,15 @@ O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso
 
 ## Instalação/atualização
 
-Para atualizar uma instalação existente, instale o APK 1.7.0 por cima. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
+Para atualizar uma instalação existente, instale o APK 1.7.1 por cima. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
+
+## Correções da 1.7.1
+
+- O plano respeita a duração média do perfil. Trinta minutos geram um treino curto; 90 minutos geram mais volume.
+- A estimativa de duração por treino foi corrigida e agora inclui descanso e aquecimento.
+- O editor de plano tem seletor de dias para abrir e editar qualquer treino do ciclo, com estimativa de duração.
 
 ## Correções da 1.7.0
 

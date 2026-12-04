@@ -125,13 +125,36 @@ class PlanGeneratorTest {
         }
     }
 
+    @Test
+    fun durationChangesPlanVolumeAndStaysNearTarget() {
+        val short = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(duration = 30)
+        )
+        val long = PlanGenerator.build(
+            cycle = 1,
+            exercises = fixture(),
+            profile = profile(duration = 90)
+        )
+        assertTrue(short.all { it.exercises.isNotEmpty() })
+        assertTrue(long.all { it.exercises.isNotEmpty() })
+        assertTrue(short.all { PlanGenerator.estimateMinutes(it.exercises) <= 31 })
+        assertTrue(long.all { PlanGenerator.estimateMinutes(it.exercises) <= 91 })
+        val shortSets = short.sumOf { day -> day.exercises.sumOf { it.sets + it.warmupSets } }
+        val longSets = long.sumOf { day -> day.exercises.sumOf { it.sets + it.warmupSets } }
+        assertTrue(shortSets < longSets)
+    }
+
     private fun profile(
         days: Int = 5,
         equipment: String = "Halteres,Banco,Barra,Máquinas,Esteira,Bicicleta,Corda,Peso corporal",
-        goal: String = "hipertrofia"
+        goal: String = "hipertrofia",
+        duration: Int = 60
     ) = UserProfileEntity(
         goal = goal,
         daysPerWeek = days,
+        durationMinutes = duration,
         equipmentCsv = equipment
     )
 

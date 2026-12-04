@@ -2,12 +2,13 @@
 
 ## Estado em 2026-12-04
 
-Fases 1 a 5 concluídas. O APK 1.7.0 foi gerado com o gerador reescrito e o aquecimento automático.
+Fases 1 a 5 concluídas. Os APKs 1.7.0 e 1.7.1 foram gerados com o gerador reescrito, o aquecimento automático e a geração sensível à duração.
 
 - O inventário de mídias está em `docs/inventario_midias.csv`.
-- Os vídeos do par cachorro foram corrigidos no código-fonte e entram no APK 1.7.0.
-- O gerador usa os 295 exercícios e varia divisão, exercícios, volume, repetições e descanso por objetivo, nível e dias.
+- Os vídeos do par cachorro foram corrigidos no código-fonte e entram nos APKs 1.7.0 e 1.7.1.
+- O gerador usa os 295 exercícios e varia divisão, exercícios, volume, repetições e descanso por objetivo, nível, dias e duração escolhida.
 - Todo treino inicia com 1 série de aquecimento no primeiro exercício. O aquecimento não conta em volume, PRs ou 1RM.
+- O editor de plano permite alternar entre todos os dias do ciclo e mostra a estimativa de duração.
 - Testes unitários, lint e build passaram.
 - Correções de mídia ainda podem ser registradas em `docs/correcoes_midias.csv` para uma próxima etapa.
 
@@ -47,7 +48,7 @@ id;tipo;nome;campo;valor_atual;valor_correto;observacao
 
 O CSV de inventário não deve ser editado à mão. Correções entram no arquivo de correções e depois são aplicadas ao catálogo ou aos arquivos de mídia.
 
-Observação de versionamento: `app/src/main/assets/stretches/media/` está no `.gitignore`. Os arquivos de vídeo e imagem não entram no commit normal do Git. A correção dos vídeos do cachorro existe no diretório local e no backup `.tar.gz`, mas não aparece em `git status`. O APK 1.7.0 inclui os arquivos locais corrigidos.
+Observação de versionamento: `app/src/main/assets/stretches/media/` está no `.gitignore`. Os arquivos de vídeo e imagem não entram no commit normal do Git. A correção dos vídeos do cachorro existe no diretório local e no backup `.tar.gz`, mas não aparece em `git status`. O APK 1.7.1 inclui os arquivos locais corrigidos.
 
 ## Fase 2 — Vídeos do cachorro
 

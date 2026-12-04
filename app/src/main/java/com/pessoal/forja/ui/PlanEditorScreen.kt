@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -55,8 +56,10 @@ import com.pessoal.forja.data.PlanExerciseRow
 @Composable
 fun PlanEditorScreen(
     day: DaySummary,
+    days: List<DaySummary>,
     library: List<ExerciseEntity>,
     onBack: () -> Unit,
+    onSelectDay: (Long) -> Unit,
     onUpdate: (Long, Int, String, Int) -> Unit,
     onRemove: (Long) -> Unit,
     onReplace: (Long, Long) -> Unit,
@@ -90,10 +93,32 @@ fun PlanEditorScreen(
                 )
             }
             Text(
-                text = "${day.exerciseCount} exercícios",
+                text = "${day.exerciseCount} exercícios • ~${day.estimatedMinutes} min",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+
+        if (days.size > 1) {
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(days, key = { it.id }) { item ->
+                    FilterChip(
+                        selected = item.id == day.id,
+                        onClick = { if (item.id != day.id) onSelectDay(item.id) },
+                        label = {
+                            Text(
+                                text = "${item.letter} · ${item.title.take(18)}",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    )
+                }
+            }
         }
 
         LazyColumn(

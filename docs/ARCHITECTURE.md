@@ -119,9 +119,11 @@ Na 1.6.1, a sessão mantém os controles fora da área rolável e limita o texto
 
 `PlanGenerator.build(cycle, exercises, profile)` recebe os 295 exercícios, filtra por equipamento e nível, classifica cada item por padrão de movimento e monta de 3 a 6 dias conforme `daysPerWeek`. Cada objetivo tem um conjunto de templates: hipertrofia usa divisão empurrar/puxar/pernas; força prioriza compostos; emagrecimento monta circuitos com cardio; saúde usa corpo inteiro equilibrado. A rotação por ciclo muda a seleção de exercícios. O descanso padrão substitui o valor genérico de 60 segundos quando aplicável.
 
+A duração média do perfil limita o volume. O gerador estima cada exercício com 40 segundos por série mais o descanso configurado e aplica um orçamento entre 20 e 120 minutos. Para metas curtas, remove acessórios e reduz séries; para metas longas, adiciona acessórios e séries. O primeiro exercício sempre recebe o aquecimento antes do ajuste de tempo.
+
 O primeiro exercício de cada dia recebe `warmupSets = 1`. A série de aquecimento usa número 1, `setType = "aquecimento"`, carga em torno de 40% e 12 repetições. As séries de trabalho usam números 2..(séries+1). O mesmo vale para o Treino Rápido. As consultas de volume, PRs e 1RM excluem `setType = "aquecimento"`; a contagem de séries e o histórico mantêm.
 
-A edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. O editor de plano preserva `warmupSets` ao alterar séries, repetições ou descanso.
+A edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. O editor de plano preserva `warmupSets` ao alterar séries, repetições ou descanso. O editor recebe a lista completa de dias, permite alternar entre eles por chips e mostra a estimativa de duração de cada dia.
 
 ## Inventário de mídias
 

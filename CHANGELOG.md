@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.7.1] - 2026-12-04
+
+### Corrigido
+
+- A geração do plano agora respeita a duração média escolhida no perfil. Planos de 30 minutos recebem menos exercícios e séries; planos longos recebem mais volume.
+- A estimativa de duração por treino usa 40 segundos por série mais o descanso configurado, incluindo o aquecimento. A estimativa inflada de ~114 minutos foi corrigida.
+- O editor de plano mostra um seletor com todos os dias do ciclo. É possível abrir e editar qualquer dia, não apenas o próximo treino.
+- O editor exibe a estimativa de duração do dia selecionado.
+
+### Verificação
+
+- 9 testes unitários aprovados, incluindo duração curta versus longa.
+- Lint sem erros bloqueantes.
+- APK debug 1.7.1: 52.190.708 bytes.
+- SHA-256: `d9d84a942ae7daf1a007a9c16f2908341616481480b083114d8df2ec1cc95274`.
+
 ## [1.7.0] - 2026-12-04
 
 ### Adicionado

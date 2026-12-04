@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 data class DaySummary(
     val id: Long,
@@ -18,11 +19,18 @@ data class DaySummary(
     val exerciseCount: Int get() = exercises.size
     val estimatedMinutes: Int
         get() {
-            val cardioMinutes = exercises.filter { it.isCardio }.sumOf { parseMinutes(it.reps) }
-            val strengthSets = exercises.filterNot { it.isCardio }.sumOf { it.sets }
-            val strengthMinutes = strengthSets * 2
-            val restMinutes = exercises.sumOf { it.sets * it.restSeconds } / 60
-            return (cardioMinutes + strengthMinutes + restMinutes).coerceIn(15, 150)
+            val cardioMinutes = exercises
+                .filter { it.isCardio || it.muscleGroup == "Cardio" }
+                .sumOf { parseMinutes(it.reps) }
+            val strengthMinutes = exercises
+                .filterNot { it.isCardio || it.muscleGroup == "Cardio" }
+                .sumOf { (it.sets + it.warmupSets) * 40.0 / 60.0 }
+            val restMinutes = exercises
+                .filterNot { it.isCardio || it.muscleGroup == "Cardio" }
+                .sumOf { it.sets * it.restSeconds / 60.0 }
+            return (cardioMinutes + strengthMinutes + restMinutes)
+                .roundToInt()
+                .coerceIn(5, 240)
         }
 
     private fun parseMinutes(value: String): Int {

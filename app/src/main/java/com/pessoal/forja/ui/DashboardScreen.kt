@@ -370,7 +370,7 @@ private fun TodayWorkoutCard(
                 onClick = onEditPlan,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Editar exercícios do treino")
+                Text("Ver e editar plano completo")
             }
         }
     }

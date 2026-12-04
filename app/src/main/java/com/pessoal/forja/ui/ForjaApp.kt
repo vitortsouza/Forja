@@ -257,11 +257,13 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     } else {
                         PlanEditorScreen(
                             day = day,
+                            days = ui.days,
                             library = ui.library,
                             onBack = {
                                 vm.closePlanEditor()
                                 screen = AppScreen.HOME
                             },
+                            onSelectDay = vm::openPlanEditor,
                             onUpdate = vm::updatePlanExercise,
                             onRemove = vm::removePlanExercise,
                             onReplace = vm::replacePlanExercise,

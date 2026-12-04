@@ -1,8 +1,12 @@
 package com.pessoal.forja.data
 
 import java.text.Normalizer
+import kotlin.math.ceil
 
 object PlanGenerator {
+
+    private const val WORK_SET_SECONDS = 40.0
+    private const val MIN_EXERCISES = 3
 
     data class Pick(
         val exercise: ExerciseEntity,
@@ -54,29 +58,103 @@ object PlanGenerator {
             val used = mutableSetOf<Long>()
             val picks = mutableListOf<Pick>()
 
-            template.slots.forEachIndexed { slotIndex, slot ->
+            val slots = template.slots + extraSlots(profile.goal, profile.durationMinutes)
+            slots.forEachIndexed { slotIndex, slot ->
                 val offset = shift + dayIndex * 7 + slotIndex * 3
                 select(pool(allowed, slot.pattern, profile.level), slot.count, offset, used)
                     .forEach { exercise ->
-                        picks += makePick(exercise, profile.goal, profile.level)
+                        picks += makePick(exercise, profile.goal, profile.level, profile.durationMinutes)
                     }
             }
 
             if (picks.isEmpty()) {
                 val fallback = rotate(allowed, 1, shift + dayIndex).first()
-                picks += makePick(fallback, profile.goal, profile.level)
+                picks += makePick(fallback, profile.goal, profile.level, profile.durationMinutes)
             }
+            picks[0] = picks[0].copy(warmupSets = 1)
+            val fitted = fitToDuration(picks, profile.durationMinutes)
 
             GeneratedDay(
                 dayIndex = dayIndex,
                 letter = ('A' + dayIndex).toString(),
                 title = template.title,
                 tip = template.tip,
-                exercises = picks.mapIndexed { index, pick ->
-                    if (index == 0) pick.copy(warmupSets = 1) else pick
-                }
+                exercises = fitted
             )
         }
+    }
+
+    fun estimateMinutes(picks: List<Pick>): Int =
+        ceil(picks.sumOf { estimatePickMinutes(it) }).toInt()
+
+    private fun estimatePickMinutes(pick: Pick): Double {
+        if (patternOf(pick.exercise) == Pattern.CARDIO) {
+            return parseMinutes(pick.reps).toDouble()
+        }
+        val totalSets = pick.sets + pick.warmupSets
+        val work = totalSets * WORK_SET_SECONDS / 60.0
+        val rest = pick.sets * pick.restSeconds / 60.0
+        return work + rest
+    }
+
+    private fun parseMinutes(value: String): Int =
+        (Regex("\\d+").find(value)?.value?.toIntOrNull() ?: 10).coerceIn(1, 90)
+
+    private fun fitToDuration(picks: List<Pick>, durationMinutes: Int): List<Pick> {
+        val target = durationMinutes.coerceIn(20, 120)
+        val current = picks.toMutableList()
+
+        fun overTarget() = estimateMinutes(current) > target
+
+        // Accessories leave first; the main lifts stay.
+        while (overTarget() && current.size > MIN_EXERCISES) {
+            val index = current.indexOfLast { patternOf(it.exercise) != Pattern.CARDIO }
+            if (index < 0) break
+            current.removeAt(index)
+        }
+
+        var guard = 0
+        while (overTarget() && guard++ < 40) {
+            val index = current.indices.reversed().firstOrNull {
+                patternOf(current[it].exercise) != Pattern.CARDIO && current[it].sets > 1
+            } ?: break
+            current[index] = current[index].copy(sets = current[index].sets - 1)
+        }
+
+        while (overTarget() && current.size > 1) {
+            val index = current.indexOfLast { patternOf(it.exercise) != Pattern.CARDIO }
+            if (index < 0) break
+            current.removeAt(index)
+        }
+        return current
+    }
+
+    private fun extraSlots(goal: String, durationMinutes: Int): List<Slot> {
+        val count = when {
+            durationMinutes >= 100 -> 4
+            durationMinutes >= 75 -> 2
+            else -> 0
+        }
+        if (count == 0) return emptyList()
+        val extras = when (goal) {
+            "forca" -> listOf(
+                Slot(Pattern.HINGE, 1), Slot(Pattern.PULL_V, 1),
+                Slot(Pattern.CORE, 1), Slot(Pattern.PUSH_DIP, 1)
+            )
+            "emagrecimento" -> listOf(
+                Slot(Pattern.CARDIO, 1), Slot(Pattern.CORE, 1),
+                Slot(Pattern.CORE, 1), Slot(Pattern.GLUTE, 1)
+            )
+            "saude" -> listOf(
+                Slot(Pattern.CORE, 1), Slot(Pattern.GLUTE, 1),
+                Slot(Pattern.LATERAL, 1), Slot(Pattern.PUNHO, 1)
+            )
+            else -> listOf(
+                Slot(Pattern.CORE, 1), Slot(Pattern.BICEPS, 1),
+                Slot(Pattern.TRICEPS, 1), Slot(Pattern.LEG_ISO, 1)
+            )
+        }
+        return extras.take(count)
     }
 
     private fun templatesFor(goal: String, days: Int): List<DayTemplate> {
@@ -330,22 +408,38 @@ object PlanGenerator {
         return result
     }
 
-    private fun makePick(exercise: ExerciseEntity, goal: String, level: String): Pick {
-        val sets = setsFor(exercise, goal, level)
+    private fun makePick(
+        exercise: ExerciseEntity,
+        goal: String,
+        level: String,
+        durationMinutes: Int
+    ): Pick {
+        val sets = setsFor(exercise, goal, level, durationMinutes)
         val reps = repsFor(exercise, goal)
         val rest = restFor(exercise, goal)
         return Pick(exercise, sets, reps, rest)
     }
 
-    private fun setsFor(exercise: ExerciseEntity, goal: String, level: String): Int {
+    private fun setsFor(
+        exercise: ExerciseEntity,
+        goal: String,
+        level: String,
+        durationMinutes: Int
+    ): Int {
         val base = when (goal) {
             "forca" -> if (isCompound(exercise)) 5 else 3
             "emagrecimento" -> 3
             "saude" -> 2
             else -> exercise.defaultSets.coerceIn(2, 5)
         }
-        val bonus = if (level == "advanced" && goal != "emagrecimento") 1 else 0
-        return (base + bonus).coerceIn(1, 8)
+        val levelBonus = if (level == "advanced" && goal != "emagrecimento") 1 else 0
+        val durationBonus = when {
+            patternOf(exercise) == Pattern.CARDIO -> 0
+            durationMinutes >= 100 -> 2
+            durationMinutes >= 75 -> 1
+            else -> 0
+        }
+        return (base + levelBonus + durationBonus).coerceIn(1, 8)
     }
 
     private fun repsFor(exercise: ExerciseEntity, goal: String): String {
