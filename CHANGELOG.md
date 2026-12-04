@@ -1,5 +1,21 @@
 # Changelog
 
+## Não lançado
+
+### Adicionado
+
+- Inventário de mídias em `docs/inventario_midias.csv`, com 295 exercícios e 257 alongamentos, gerado por `tools/export_media_inventory.py`.
+- Template de correções de mídia em `docs/correcoes_midias.csv`.
+- Plano do ciclo 1.7 em `docs/PLANO_MIDIAS_E_TREINOS.md`.
+
+### Corrigido
+
+- Vídeos dos alongamentos `Cachorro olhando para cima` e `Cachorro olhando para baixo` foram trocados no código-fonte. As imagens já estavam corretas.
+
+### Observação
+
+- Nenhum APK novo foi gerado. O APK 1.6.1 instalado ainda contém os vídeos antigos.
+
 ## [1.6.1] - 2026-12-04
 
 ### Corrigido

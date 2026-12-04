@@ -14,7 +14,22 @@ A validação após instalação limpa identificou três bloqueadores, todos cor
 2. `ExerciseVideoPlayer` atualiza a `PlayerView` quando a URI muda; falhas usam a ilustração.
 3. Perfil editado em Ajustes regenera o plano; o gerador respeita os equipamentos selecionados.
 
-Também foram corrigidos a restauração de Treino Rápido e a persistência de séries extras. Testes unitários do gerador, lint e build passaram. A validação manual em aparelho permanece recomendada. Detalhes em `docs/HOTFIX_1_6_1.md`.
+Também foram corrigidos a restauração de Treino Rápido e a persistência de séries extras. Testes unitários do gerador, lint e build passaram. Detalhes em `docs/HOTFIX_1_6_1.md`.
+
+## Ciclo 1.7 — mídias e variabilidade de treinos (em andamento)
+
+Plano completo em `docs/PLANO_MIDIAS_E_TREINOS.md`.
+
+Status:
+
+1. Inventário de mídias concluído em `docs/inventario_midias.csv`, gerado por `tools/export_media_inventory.py`. O arquivo tem 552 linhas: 295 exercícios e 257 alongamentos.
+2. Vídeos do par `Cachorro olhando para cima/baixo` corrigidos no código-fonte. As imagens já estavam corretas.
+3. Aguardando a validação do CSV pelo usuário e o envio de correções em `docs/correcoes_midias.csv`.
+4. Próxima etapa: ampliar os exercícios elegíveis e refatorar `PlanGenerator` para variar divisão, exercícios, volume e descanso por nível, objetivo e quantidade de dias.
+5. Depois: implementar aquecimento obrigatório do primeiro exercício, com persistência e restauração.
+6. O próximo APK só será gerado após essas etapas.
+
+O BeFit foi usado apenas como referência estrutural por extração estática. O fallback aprovado é usar referências públicas de treino, sem copiar conteúdo pago e sem acessar credenciais.
 
 ## P4 — Correções rápidas de UX (próxima fase, prioridade alta)
 

@@ -20,6 +20,31 @@ Correções aplicadas:
 
 A validação automatizada passou. A validação manual em aparelho ainda deve cobrir os cenários de mídia, tela pequena, regeneração e restauração.
 
+## Ciclo 1.7 em andamento
+
+Plano completo em `docs/PLANO_MIDIAS_E_TREINOS.md`.
+
+Concluído nesta etapa:
+
+1. Inventário de mídias em `docs/inventario_midias.csv`, com 552 linhas: 295 exercícios e 257 alongamentos. Script em `tools/export_media_inventory.py`.
+2. Vídeos do par `Cachorro olhando para cima/baixo` trocados no código-fonte. As imagens já estavam corretas.
+3. Template de correções em `docs/correcoes_midias.csv`.
+
+Situação atual:
+
+- Nenhum APK novo foi gerado.
+- O APK 1.6.1 instalado ainda mostra os vídeos antigos do par cachorro.
+- O gerador de planos e o aquecimento ainda não foram alterados.
+- A próxima etapa depende da validação do CSV pelo usuário.
+
+Depois da validação do CSV:
+
+1. Aplicar as correções de mídia.
+2. Ampliar o conjunto de exercícios elegíveis e corrigir a semântica de nível.
+3. Refatorar `PlanGenerator` para variar divisão, exercícios, volume e descanso por nível, objetivo e quantidade de dias.
+4. Implementar aquecimento obrigatório do primeiro exercício com `warmupSets` e migração do Room para a versão 7.
+5. Executar testes, lint, build, gerar APK, atualizar documentação e criar backup.
+
 ## Verificação executada
 
 - `./gradlew testDebugUnitTest`: BUILD SUCCESSFUL, 5 testes do gerador de plano.
@@ -65,6 +90,9 @@ Se o catálogo de alongamentos continuar vazio ou antigo, exporte um backup se q
 ## Pontos de atenção
 
 - A validação manual da 1.6.1 ainda está pendente para a rotina Acorda, telas pequenas, regeneração do plano e restauração de Treino Rápido.
+- O ciclo 1.7 está em andamento; consulte `docs/PLANO_MIDIAS_E_TREINOS.md` antes de alterar o gerador ou o aquecimento.
+- O par de vídeos do cachorro está corrigido no código-fonte, mas a pasta `app/src/main/assets/stretches/media/` está no `.gitignore`; a correção existe no diretório local e no backup, não no commit do Git.
+- O par de vídeos do cachorro ainda não está no APK 1.6.1 instalado.
 - `GymRepository.activeWorkout()` reconstrói Treino Rápido a partir de `set_records`; não volte a exigir um dia do plano para sessões com `planDayId <= 0`.
 - Testes instrumentados ainda não existem; os testes atuais cobrem apenas o gerador de plano.
 - O conteúdo do Bend é de uso pessoal e não deve ser redistribuído.

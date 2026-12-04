@@ -120,6 +120,20 @@ Na 1.6.1, a sessão mantém os controles fora da área rolável e limita o texto
 
 Na 1.6.1, a edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados, permite fallback somente de nível e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. Detalhes em `docs/HOTFIX_1_6_1.md`.
 
+Limitações identificadas para o ciclo 1.7:
+
+- `daysPerWeek` apenas corta a lista fixa A–F; a divisão não muda conforme a quantidade de dias.
+- `matchesLevel` permite exercícios intermediários para iniciantes e não prioriza exercícios avançados para avançados.
+- Apenas 57 exercícios têm `isPlanEligible = true`; o pool é pequeno para variar por nível e objetivo.
+- O objetivo altera apenas séries e repetições.
+- Não há aquecimento na geração.
+
+O plano de correção está em `docs/PLANO_MIDIAS_E_TREINOS.md`.
+
+## Inventário de mídias
+
+`docs/inventario_midias.csv` lista 295 exercícios e 257 alongamentos, com pasta, arquivo, caminho, existência e URL quando aplicável. O script `tools/export_media_inventory.py` regenera o arquivo a partir de `exercises.json` e `stretches.json`. A mídia de força é remota e fica em `files/exercise_media` no aparelho; a mídia de alongamento está nos assets do APK.
+
 ## Regras de conclusão
 
 - Sessões começam como `in_progress`.
