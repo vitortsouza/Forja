@@ -251,15 +251,16 @@ class RestTimerService : Service() {
         }
 
         fun skip(context: Context) {
-            context.startService(
+            // Se o serviço já não estiver ativo, não há timer para encerrar.
+            runCatching { context.startService(
                 Intent(context, RestTimerService::class.java).setAction(ACTION_SKIP)
-            )
+            ) }
         }
 
         fun dismiss(context: Context) {
-            context.startService(
+            runCatching { context.startService(
                 Intent(context, RestTimerService::class.java).setAction(ACTION_DISMISS)
-            )
+            ) }
         }
 
         private fun formatSeconds(total: Int): String {
