@@ -391,6 +391,15 @@ private fun ExerciseCard(
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
+                    if (exercise.progression != null) {
+                        Text(
+                            text = exercise.progression,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(Modifier.height(2.dp))
+                    }
                     Text(
                         text = exercise.name,
                         style = MaterialTheme.typography.titleSmall,

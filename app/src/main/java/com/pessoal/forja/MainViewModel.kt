@@ -7,10 +7,12 @@ import android.media.ToneGenerator
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.CardioSessionEntity
 import com.pessoal.forja.data.DaySummary
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.GymRepository
+import com.pessoal.forja.data.ProgressionRules
 import com.pessoal.forja.data.ProgressData
 import com.pessoal.forja.data.SessionDetail
 import com.pessoal.forja.data.SetRecordEntity
@@ -60,7 +62,8 @@ data class ActiveExercise(
     val isCardio: Boolean,
     val measureMode: String,
     val restSeconds: Int,
-    val setsData: List<SetEntry> = emptyList()
+    val setsData: List<SetEntry> = emptyList(),
+    val progression: String? = null
 ) {
     val isComplete: Boolean get() = setsData.isNotEmpty() && setsData.all { it.completed }
     val completedSets: Set<Int> get() = setsData.filter { it.completed }.map { it.number }.toSet()
@@ -168,6 +171,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         refresh()
         observeRestTimer()
         observeMediaDownload()
+        runCatching { AutoBackup.schedule(getApplication()) }
     }
 
     fun refresh() {
@@ -362,6 +366,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         workReps = defaultReps,
                         measureMode = row.measureMode,
                         baseWeight = last?.weightKg ?: 0.0
+                    ),
+                    progression = ProgressionRules.suggestion(
+                        lastWeightKg = last?.weightKg ?: 0.0,
+                        lastReps = last?.reps ?: 0,
+                        targetReps = row.reps,
+                        measureMode = row.measureMode
                     )
                 )
             }
@@ -423,6 +433,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         workReps = defaultReps,
                         measureMode = exercise.measureMode,
                         baseWeight = last?.weightKg ?: 0.0
+                    ),
+                    progression = ProgressionRules.suggestion(
+                        lastWeightKg = last?.weightKg ?: 0.0,
+                        lastReps = last?.reps ?: 0,
+                        targetReps = defaultReps,
+                        measureMode = exercise.measureMode
                     )
                 )
             }

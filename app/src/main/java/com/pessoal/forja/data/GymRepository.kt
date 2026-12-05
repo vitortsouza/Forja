@@ -441,8 +441,8 @@ class GymRepository(context: Context) {
             if (newWeek > WEEKS_PER_CYCLE) {
                 newWeek = 1
                 newCycle = cycle + 1
-                generatePlan(newCycle)
-                message = "Ciclo concluído! Seu novo plano de 6 semanas foi gerado."
+                generatePlan(newCycle, preserveEdits = true)
+                message = "Ciclo concluído! Novo plano gerado mantendo seus ajustes."
             } else {
                 message = "Semana $week concluída! A semana $newWeek está liberada."
             }
@@ -675,8 +675,31 @@ class GymRepository(context: Context) {
         )
     }
 
-    private suspend fun generatePlan(cycle: Int) {
+    private data class PreservedPlanRow(
+        val exerciseId: Long,
+        val sets: Int,
+        val reps: String,
+        val restSeconds: Int,
+        val warmupSets: Int
+    )
+
+    private suspend fun generatePlan(cycle: Int, preserveEdits: Boolean = false) {
         val profile = loadProfile()
+        val preserved = if (preserveEdits) {
+            planDao.getDays(cycle).associate { day ->
+                day.dayIndex to planDao.getPlanExercises(day.id).map { row ->
+                    PreservedPlanRow(
+                        exerciseId = row.exerciseId,
+                        sets = row.sets,
+                        reps = row.reps,
+                        restSeconds = row.restSeconds,
+                        warmupSets = row.warmupSets
+                    )
+                }
+            }
+        } else {
+            emptyMap()
+        }
         val generated = PlanGenerator.build(cycle, exerciseDao.getAll(), profile)
         val defaultRest = stateDao.get()?.defaultRestSeconds ?: 60
 
@@ -694,23 +717,40 @@ class GymRepository(context: Context) {
                         tip = day.tip
                     )
                 )
-                planDao.insertExercises(
-                    day.exercises.mapIndexed { index, pick ->
-                        PlanExerciseEntity(
-                            planDayId = dayId,
-                            exerciseId = pick.exercise.id,
-                            position = index,
-                            sets = pick.sets,
-                            reps = pick.reps,
-                            restSeconds = if (pick.restSeconds == 60) {
-                                defaultRest
-                            } else {
-                                pick.restSeconds
-                            },
-                            warmupSets = pick.warmupSets
-                        )
-                    }
-                )
+                val saved = preserved[day.dayIndex].orEmpty()
+                if (saved.isNotEmpty()) {
+                    planDao.insertExercises(
+                        saved.mapIndexed { index, row ->
+                            PlanExerciseEntity(
+                                planDayId = dayId,
+                                exerciseId = row.exerciseId,
+                                position = index,
+                                sets = row.sets,
+                                reps = row.reps,
+                                restSeconds = row.restSeconds,
+                                warmupSets = row.warmupSets
+                            )
+                        }
+                    )
+                } else {
+                    planDao.insertExercises(
+                        day.exercises.mapIndexed { index, pick ->
+                            PlanExerciseEntity(
+                                planDayId = dayId,
+                                exerciseId = pick.exercise.id,
+                                position = index,
+                                sets = pick.sets,
+                                reps = pick.reps,
+                                restSeconds = if (pick.restSeconds == 60) {
+                                    defaultRest
+                                } else {
+                                    pick.restSeconds
+                                },
+                                warmupSets = pick.warmupSets
+                            )
+                        }
+                    )
+                }
             }
         }
     }

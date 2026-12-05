@@ -1,6 +1,7 @@
 package com.pessoal.forja.ui
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -37,9 +39,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.pessoal.forja.BuildConfig
+import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.media.MediaDownloadProgress
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen(
@@ -104,6 +108,22 @@ fun SettingsScreen(
     val importLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri -> pendingImport = uri }
+    val scope = rememberCoroutineScope()
+    var autoBackupTree by remember { mutableStateOf(AutoBackup.treeUri(context)) }
+    var autoBackupMessage by remember { mutableStateOf<String?>(null) }
+    val autoBackupLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri != null) {
+            runCatching { AutoBackup.setTree(context, uri) }
+                .onFailure { autoBackupMessage = "Não foi possível usar essa pasta." }
+            autoBackupTree = AutoBackup.treeUri(context)
+            scope.launch {
+                autoBackupMessage = runCatching { AutoBackup.run(context) }
+                    .getOrElse { "Falha no backup: ${it.message ?: "erro inesperado"}" }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -333,6 +353,49 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = "BACKUP AUTOMÁTICO",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Semanal, em uma pasta escolhida por você.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { autoBackupLauncher.launch(null) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(if (autoBackupTree == null) "Escolher pasta" else "Trocar pasta")
+            }
+            if (autoBackupTree != null) {
+                TextButton(
+                    onClick = {
+                        AutoBackup.setTree(context, null)
+                        autoBackupTree = null
+                        autoBackupMessage = null
+                    }
+                ) {
+                    Text("Desativar backup automático")
+                }
+                Text(
+                    text = AutoBackup.lastBackupLabel(context),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            autoBackupMessage?.let { feedback ->
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = feedback,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
         }
 
         Spacer(Modifier.height(12.dp))
