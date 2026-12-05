@@ -519,9 +519,9 @@ class GymRepository(context: Context) {
                     .toInt()
                     .coerceAtLeast(0)
             }
-        val weekStart = currentWeekStart()
+        val weekStart = DayKeys.startOfWeek()
         val dayTimes = timedActivities
-            .groupBy { dayKey(it.first) }
+            .groupBy { DayKeys.key(it.first) }
             .map { (day, activities) ->
                 DayTimeRow(day = day, minutes = activities.sumOf { it.second } / 60)
             }
@@ -534,7 +534,7 @@ class GymRepository(context: Context) {
             totalVolume = sessionDao.totalVolume(),
             records = sessionDao.personalRecords(),
             volumeWeeks = sessionDao.volumeByWeek(),
-            dailyStreak = streakFrom(timedActivities.map { it.first }),
+            dailyStreak = DayKeys.streakFrom(timedActivities.map { it.first }),
             totalMinutes = timedActivities.sumOf { it.second } / 60,
             weekMinutes = timedActivities
                 .filter { it.first >= weekStart }
@@ -810,7 +810,7 @@ class GymRepository(context: Context) {
 
     suspend fun stretchSessions(): List<StretchSessionEntity> = stretchDao.getSessions()
 
-    suspend fun stretchStreak(): Int = streakFrom(stretchDao.completedTimestamps())
+    suspend fun stretchStreak(): Int = DayKeys.streakFrom(stretchDao.completedTimestamps())
 
     suspend fun saveCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
         val id = "custom-${System.currentTimeMillis()}"
@@ -891,55 +891,7 @@ class GymRepository(context: Context) {
             .format(java.util.Date(timestamp))
     }
 
-    private fun streakFrom(timestamps: List<Long>): Int {
-        val days = timestamps
-            .filter { it > 0 }
-            .map { dayKey(it) }
-            .distinct()
-            .sortedDescending()
-        if (days.isEmpty()) return 0
-        var streak = 0
-        var expected = dayKey(System.currentTimeMillis())
-        for (day in days) {
-            if (day == expected) {
-                streak++
-                expected = previousDay(expected)
-            } else if (streak == 0) {
-                expected = previousDay(expected)
-                if (day == expected) {
-                    streak++
-                    expected = previousDay(expected)
-                } else {
-                    break
-                }
-            } else {
-                break
-            }
-        }
-        return streak
-    }
 
-    private fun currentWeekStart(): Long {
-        val calendar = java.util.Calendar.getInstance()
-        calendar.set(java.util.Calendar.HOUR_OF_DAY, 0)
-        calendar.set(java.util.Calendar.MINUTE, 0)
-        calendar.set(java.util.Calendar.SECOND, 0)
-        calendar.set(java.util.Calendar.MILLISECOND, 0)
-        val daysFromMonday = (calendar.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7
-        calendar.add(java.util.Calendar.DAY_OF_MONTH, -daysFromMonday)
-        return calendar.timeInMillis
-    }
-
-    private fun dayKey(timestamp: Long): String {
-        return java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
-            .format(java.util.Date(timestamp))
-    }
-
-    private fun previousDay(day: String): String {
-        val format = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
-        val date = format.parse(day) ?: return day
-        return format.format(java.util.Date(date.time - 24L * 60L * 60L * 1000L))
-    }
 
     companion object {
         const val WEEKS_PER_CYCLE = 6
