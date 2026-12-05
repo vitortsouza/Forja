@@ -147,6 +147,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val uiState = _uiState.asStateFlow()
     private var stretchJob: Job? = null
     private var tone: ToneGenerator? = null
+    private var appliedReminderKey: String? = null
 
     private fun playStretchBeep() {
         try {
@@ -185,7 +186,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val stretchSessions = repository.stretchSessions()
                 val streak = repository.stretchStreak()
                 val cardio = repository.loadCardio()
-                runCatching { ReminderScheduler.apply(getApplication(), settings) }
+                val reminderKey = "${settings.remindersEnabled}:${settings.reminderHour}:" +
+                    "${settings.reminderMinute}:${settings.reminderDaysCsv}"
+                if (reminderKey != appliedReminderKey) {
+                    runCatching { ReminderScheduler.apply(getApplication(), settings) }
+                    appliedReminderKey = reminderKey
+                }
                 val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
                 val restored = active?.let { buildRestoredWorkout(it, data.days, data.completedDays) }
                 _uiState.update {

@@ -27,8 +27,7 @@ class ReminderWorker(
         if (settings.remindersEnabled && enabled) {
             val hasPendingWorkout = runCatching {
                 val repository = com.pessoal.forja.data.GymRepository(applicationContext)
-                val dashboard = repository.loadDashboard()
-                dashboard.days.any { it.dayIndex !in dashboard.completedDays }
+                repository.hasPendingWorkout()
             }.getOrDefault(true)
             if (hasPendingWorkout) showNotification()
         }

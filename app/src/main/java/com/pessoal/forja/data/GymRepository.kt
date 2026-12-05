@@ -102,15 +102,13 @@ class GymRepository(context: Context) {
     private val stateDao = db.stateDao()
     private val sessionDao = db.sessionDao()
     private val profileDao = db.userProfileDao()
-    private val catalog = ExerciseCatalog(appContext)
-    private val stretchCatalog = StretchCatalog(appContext)
+    private val catalogSync = CatalogSync(appContext)
     private val stretchDao = db.stretchDao()
     private val cardioDao = db.cardioDao()
     private val backupManager = BackupManager(appContext, db)
 
     suspend fun loadDashboard(): DashboardData {
-        catalog.ensureLoaded(exerciseDao, sessionDao)
-        stretchCatalog.ensureLoaded(stretchDao)
+        ensureCatalogs()
         closeStaleSessions()
 
         var state = stateDao.get()
@@ -126,17 +124,7 @@ class GymRepository(context: Context) {
             generatePlan(state.cycle)
         }
 
-        val days = planDao.getDays(state.cycle).map { day ->
-            DaySummary(
-                id = day.id,
-                dayIndex = day.dayIndex,
-                letter = day.letter,
-                title = day.title,
-                tip = day.tip,
-                totalSets = planDao.totalSets(day.id),
-                exercises = planDao.getPlanExercises(day.id)
-            )
-        }
+        val days = planDao.getDays(state.cycle).map { day -> daySummary(day) }
 
         return DashboardData(
             week = state.currentWeek,
@@ -146,6 +134,28 @@ class GymRepository(context: Context) {
             history = sessionDao.getAll()
         )
     }
+
+    suspend fun ensureCatalogs() {
+        catalogSync.ensure(exerciseDao, sessionDao, stretchDao)
+    }
+
+    /** Consulta leve para notificações, sem reconciliar catálogos nem gerar plano. */
+    suspend fun hasPendingWorkout(): Boolean {
+        val state = stateDao.get() ?: return true
+        val total = planDao.countDays(state.cycle)
+        if (total == 0) return true
+        return sessionDao.completedDayIndexes(state.cycle, state.currentWeek).size < total
+    }
+
+    private suspend fun daySummary(day: PlanDayEntity): DaySummary = DaySummary(
+        id = day.id,
+        dayIndex = day.dayIndex,
+        letter = day.letter,
+        title = day.title,
+        tip = day.tip,
+        totalSets = planDao.totalSets(day.id),
+        exercises = planDao.getPlanExercises(day.id)
+    )
 
     private suspend fun closeStaleSessions() {
         val now = System.currentTimeMillis()
@@ -185,16 +195,7 @@ class GymRepository(context: Context) {
             return ActiveWorkoutData(session, summary, sets)
         }
         val day = planDao.getDay(session.planDayId) ?: return null
-        val summary = DaySummary(
-            id = day.id,
-            dayIndex = day.dayIndex,
-            letter = day.letter,
-            title = day.title,
-            tip = day.tip,
-            totalSets = planDao.totalSets(day.id),
-            exercises = planDao.getPlanExercises(day.id)
-        )
-        return ActiveWorkoutData(session, summary, sets)
+        return ActiveWorkoutData(session, daySummary(day), sets)
     }
 
     private suspend fun quickWorkoutSummary(
@@ -589,7 +590,7 @@ class GymRepository(context: Context) {
 
     suspend fun importBackup(uri: Uri): Int {
         val count = backupManager.import(uri)
-        catalog.ensureLoaded(exerciseDao, sessionDao)
+        ensureCatalogs()
         return count
     }
 
@@ -624,15 +625,7 @@ class GymRepository(context: Context) {
 
     suspend fun planDay(dayId: Long): DaySummary? {
         val day = planDao.getDay(dayId) ?: return null
-        return DaySummary(
-            id = day.id,
-            dayIndex = day.dayIndex,
-            letter = day.letter,
-            title = day.title,
-            tip = day.tip,
-            totalSets = planDao.totalSets(day.id),
-            exercises = planDao.getPlanExercises(day.id)
-        )
+        return daySummary(day)
     }
 
     suspend fun updatePlanExercise(planExerciseId: Long, sets: Int, reps: String, restSeconds: Int) {
@@ -751,10 +744,6 @@ class GymRepository(context: Context) {
     suspend fun loadStretches(): List<StretchEntity> = stretchDao.getStretches()
 
     suspend fun loadStretchRoutines(): List<StretchRoutineEntity> = stretchDao.getRoutines()
-
-    suspend fun routineStretches(routine: StretchRoutineEntity): List<StretchEntity> {
-        return routineSteps(routine).map { it.stretch }
-    }
 
     suspend fun routineSteps(routine: StretchRoutineEntity): List<StretchStep> {
         val entries = ArrayList<Pair<Int, Int>>()
