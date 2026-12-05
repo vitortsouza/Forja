@@ -18,7 +18,9 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 - Progresso com total de treinos, séries, volume semanal, PRs, sequência diária unificada, tempo total, tempo semanal, média por treino e gráfico por dia.
 - Cardio separado com data, duração, distância, inclinação, calorias, edição, exclusão e agregação no progresso.
 - Lembretes semanais por dia e horário, com reagendamento após reinício ou mudança de horário/fuso.
-- Backup e restauração em JSON (importação pede confirmação).
+- Backup e restauração em JSON (importação pede confirmação), com backup automático semanal em pasta escolhida via SAF.
+- Sugestão de progressão de carga quando a última sessão bate o topo da faixa de repetições.
+- Tela de recuperação em falhas de carregamento e saúde dos dados com log de diagnóstico exportável.
 - Exportação do histórico em CSV (treinos por série, cardio e alongamentos).
 - Alongamento: 257 exercícios e 100 rotinas reais do Bend em PT-BR, 1.239 passos com durações individuais, mídia própria, rotinas personalizadas e serviço de primeiro plano.
 - Widget dinâmico com o título do próximo treino e atalho para iniciá-lo.

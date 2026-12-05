@@ -123,7 +123,7 @@ A duração média do perfil limita o volume. O gerador estima cada exercício c
 
 O primeiro exercício de cada dia recebe `warmupSets = 1`. A série de aquecimento usa número 1, `setType = "aquecimento"`, carga em torno de 40% e 12 repetições. As séries de trabalho usam números 2..(séries+1). O mesmo vale para o Treino Rápido. As consultas de volume, PRs e 1RM excluem `setType = "aquecimento"`; a contagem de séries e o histórico mantêm.
 
-A edição do perfil sempre regenera o plano após confirmação. O gerador usa apenas exercícios compatíveis com os equipamentos marcados e trata seleção vazia como peso corporal. Equipamentos não mapeados ficam excluídos. O editor de plano preserva `warmupSets` ao alterar séries, repetições ou descanso. O editor recebe a lista completa de dias, permite alternar entre eles por chips e mostra a estimativa de duração de cada dia.
+A edição do perfil regenera o plano. O gerador usa apenas exercícios compatíveis com os equipamentos marcados, mapeia os valores granulares restantes (Tríceps Scott, Caixa, Rodinha Abdominal) e trata seleção vazia como peso corporal. `injuriesCsv` evita movimentos de maior risco com fallback para não esvaziar o dia; `focusCsv` prioriza os grupos escolhidos. Ao rolar o ciclo, o plano atual é reaproveitado para preservar os ajustes manuais, com confirmação na tela de treino. O editor de plano preserva `warmupSets` ao alterar séries, repetições ou descanso. O editor recebe a lista completa de dias, permite alternar entre eles por chips e mostra a estimativa de duração de cada dia.
 
 ## Inventário de mídias
 
@@ -133,14 +133,19 @@ A edição do perfil sempre regenera o plano após confirmação. O gerador usa 
 
 - Sessões começam como `in_progress`.
 - Cada série salva atualiza `setsCompleted`.
-- Sessão do plano exige pelo menos 80% das séries para `completed`; abaixo disso fica `partial`.
+- Sessão do plano exige pelo menos 80% das séries de trabalho (aquecimento não conta); abaixo disso fica `partial`.
+- Streak e início de semana usam `DayKeys`, que respeita o calendário local e o horário de verão.
 - Treino rápido sem séries é descartado; com séries é concluído.
 - Apenas sessões `completed` do plano liberam o dia e avançam a semana.
 - Streak diário combina treino concluído, cardio e alongamento concluído no mesmo dia civil.
 
 ## Backup e CSV
 
-O backup JSON inclui exercícios, plano, estado, sessões, séries, favoritos, perfil, cardio e configurações. A importação substitui dados em transação, reconcilia catálogos, aplica lembretes e atualiza o widget. O CSV usa `;` e inclui séries, cardio e alongamentos.
+O backup JSON inclui exercícios, plano, estado, sessões, séries, favoritos, perfil, cardio, rotinas e sessões de alongamento. A importação valida tamanho/versão, substitui dados em transação, reconcilia catálogos e limpa timers/sessão ativa. Há backup automático semanal via SAF (`AutoBackupWorker`) para uma pasta escolhida em Ajustes. O CSV usa `;` e inclui séries, cardio e alongamentos.
+
+## Diagnóstico
+
+`Diagnostics` mantém as últimas 200 linhas em `filesDir/diagnostics.log`. A tela Saúde dos dados mostra contagens de catálogos/atividade/plano, mídia e instruções ausentes, último backup automático e o log, com exportação em texto. Erros de carregamento, backup automático e exportação são registrados sem telemetria.
 
 ## Decisões
 

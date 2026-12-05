@@ -2,9 +2,19 @@
 
 ## Estado atual
 
-Versão 1.7.1 (`versionCode = 10`, `versionName = "1.7.1"`) concluída em 2026-12-04. As fases P4.1 a P6, o hotfix 1.6.1 e os ciclos 1.7.0 e 1.7.1 estão implementados. O APK debug foi gerado com sucesso.
+Versão 1.8.0 (`versionCode = 11`, `versionName = "1.8.0"`) concluída em 2026-12-05. As fases P4.1 a P6, os ciclos 1.7.x e os 17 itens da auditoria técnica estão implementados. O APK debug foi gerado com sucesso.
 
 Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
+
+## Auditoria 1.8.0 concluída
+
+Os 17 itens do relatório de auditoria foram aplicados em três blocos, com commit por item e testes unitários ao final de cada bloco:
+
+1. Críticos: recuperação de inicialização, restauração de navegação, backup v4 completo, verificação de mídia e sessões órfãs/download.
+2. Curto prazo: regras de semana/aquecimento, DST, gating de catálogo, UI/UX, equipamentos/lesões, testes e toolchain/target 35 com CI.
+3. Evolução: `CatalogSync` e `DaySummary` unificados, código morto removido, decisão PT-BR, progressão de carga, backup automático SAF, preservação do plano no ciclo e diagnóstico/saúde dos dados.
+
+Validação manual pendente em aparelho: ciclo completo de 6 semanas, backup automático em pasta SAF, sugestão de progressão, tela de saúde dos dados e Android 15.
 
 ## Hotfix 1.7.1 concluído
 

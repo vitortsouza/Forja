@@ -1,5 +1,41 @@
 # Changelog
 
+## [1.8.0] - 2026-12-05
+
+### Corrigido
+
+- Inicialização com tela de erro e tentativa novamente, em vez de crash ou spinner infinito.
+- Navegação restaurada após o Android encerrar o processo (detalhe, estatísticas e editor de plano).
+- Backup completo com rotinas/sessões de alongamento, leitura única das séries e importação que limpa treino ativo.
+- Sessões de alongamento órfãs fechadas após 24h e download de mídia cancelável.
+- Fim de treino considera apenas séries de trabalho no limiar de 80%; ciclo pede confirmação e preserva ajustes manuais.
+- Streak e início de semana usam calendário local, sem erro nas trocas de horário de verão.
+- Editor de plano salva com debounce; alvos de toque de 48dp; exclusões pedem confirmação.
+- Equipamentos restantes do catálogo mapeados; lesões e foco do perfil passam a influenciar o plano.
+- Desmarcar série não apaga mais carga/reps; série sem repetições não é concluída; volume ignora aquecimento.
+- Versão real em Ajustes, setup da Home vindo do perfil e permissão de notificação pedida no contexto.
+
+### Adicionado
+
+- Sugestão de progressão de +2,5 kg quando a última sessão bate o topo da faixa.
+- Backup automático semanal em pasta escolhida via SAF.
+- Log local de diagnóstico e tela de saúde dos dados, com exportação.
+- Testes de calendário/DST, regras de treino, progressão, lesões e migração Room.
+
+### Alterado
+
+- Gradle 8.9, AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.10.01, targetSdk 35 e CI no GitHub Actions.
+- Catálogo de força com gating por versão; worker de lembrete faz consulta leve.
+- Código morto removido e decisão de interface somente PT-BR documentada.
+
+### Verificação
+
+- 24 testes unitários aprovados, 0 falhas (inclui DST, regras de treino, progressão, lesões e gerador).
+- `assembleDebugAndroidTest` compilou o teste de migração 6→7; não foi executado por falta de emulador/aparelho.
+- `lintDebug` e `assembleDebug` aprovados no WSL (JDK 17, SDK 35).
+- APK debug 1.8.0: 53.174.794 bytes.
+- SHA-256: `4f9f8fc7247938fe22db3956ed6f7caed52bea3766f21f52825baf01233d3267`.
+
 ## [1.7.1] - 2026-12-04
 
 ### Corrigido
