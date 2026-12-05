@@ -6,6 +6,19 @@ Versão 1.8.0 (`versionCode = 11`, `versionName = "1.8.0"`) concluída em 2026-1
 
 Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
+## Pendências conhecidas (pós-1.8.0)
+
+1. Backup em nuvem: plano pronto em `docs/CLOUD_BACKUP.md`; falta autorização e implementação das fases.
+2. Extrações restantes: `WorkoutSessionManager` e `StretchSessionManager` seguem no `MainViewModel`; só `CatalogSync` e `DaySummary` foram extraídos.
+3. Timer de alongamento ainda vive no ViewModel; morte do processo encerra a sessão (o serviço só publica notificação). O treino já restaura.
+4. Estado do download de mídia é em memória; após reiniciar, a UI pode não refletir arquivos já baixados. Limpeza de `.part` existe no fluxo, mas não na abertura.
+5. `allowBackup` ainda não tem `dataExtractionRules` explícitas; decidir se o banco entra no backup do Android.
+6. Release sem assinatura/minify configurados; só APK debug é gerado.
+7. Teste de migração compila, mas não roda em CI (sem emulador); cobertura de repositório ainda é majoritariamente por regras puras.
+8. Preservar o plano no ciclo reaproveita o plano inteiro (sem variar exercícios); avaliar merge com o plano gerado em uma fase futura.
+9. Textos continuam no código Kotlin (decisão PT-BR registrada) e restam avisos de depreciação do Compose/Android.
+10. Mídia e textos derivados de BeFit/Bend seguem para uso pessoal, sem redistribuição.
+
 ## Auditoria 1.8.0 concluída
 
 Os 17 itens do relatório de auditoria foram aplicados em três blocos, com commit por item e testes unitários ao final de cada bloco:
