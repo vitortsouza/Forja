@@ -1,6 +1,7 @@
 package com.pessoal.forja
 
 import android.app.Application
+import android.database.sqlite.SQLiteException
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.net.Uri
@@ -26,6 +27,7 @@ import com.pessoal.forja.service.StretchTimerService
 import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
 import com.pessoal.forja.widget.ForjaWidgetProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +35,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.json.JSONException
+import java.io.IOException
 import java.util.Locale
 
 data class SetEntry(
@@ -103,6 +107,7 @@ data class StretchSessionUi(
 
 data class AppUiState(
     val loading: Boolean = true,
+    val loadError: String? = null,
     val week: Int = 1,
     val cycle: Int = 1,
     val days: List<DaySummary> = emptyList(),
@@ -165,45 +170,71 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refresh() {
         viewModelScope.launch {
-            _uiState.update { it.copy(loading = true) }
-            val data = repository.loadDashboard()
-            val library = repository.loadLibrary()
-            val favorites = repository.favoriteIds()
-            val progress = repository.loadProgress()
-            val settings = repository.loadSettings()
-            val profile = repository.loadProfile()
-            val onboardingDone = repository.isOnboardingDone()
-            val stretches = repository.loadStretches()
-            val routines = repository.loadStretchRoutines()
-            val stretchSessions = repository.stretchSessions()
-            val streak = repository.stretchStreak()
-            val cardio = repository.loadCardio()
-            ReminderScheduler.apply(getApplication(), settings)
-            val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
-            val restored = active?.let(::buildRestoredWorkout)
-            _uiState.update {
-                it.copy(
-                    loading = false,
-                    workout = it.workout ?: restored,
-                    week = data.week,
-                    cycle = data.cycle,
-                    days = data.days,
-                    completedDays = data.completedDays,
-                    history = data.history,
-                    library = library,
-                    favorites = favorites,
-                    progress = progress,
-                    settings = settings,
-                    profile = profile,
-                    onboardingDone = onboardingDone,
-                    stretches = stretches,
-                    stretchRoutines = routines,
-                    stretchSessions = stretchSessions,
-                    stretchStreak = streak,
-                    cardio = cardio
-                )
+            _uiState.update { it.copy(loading = true, loadError = null) }
+            try {
+                val data = repository.loadDashboard()
+                val library = repository.loadLibrary()
+                val favorites = repository.favoriteIds()
+                val progress = repository.loadProgress()
+                val settings = repository.loadSettings()
+                val profile = repository.loadProfile()
+                val onboardingDone = repository.isOnboardingDone()
+                val stretches = repository.loadStretches()
+                val routines = repository.loadStretchRoutines()
+                val stretchSessions = repository.stretchSessions()
+                val streak = repository.stretchStreak()
+                val cardio = repository.loadCardio()
+                runCatching { ReminderScheduler.apply(getApplication(), settings) }
+                val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
+                val restored = active?.let(::buildRestoredWorkout)
+                _uiState.update {
+                    it.copy(
+                        loading = false,
+                        loadError = null,
+                        workout = it.workout ?: restored,
+                        week = data.week,
+                        cycle = data.cycle,
+                        days = data.days,
+                        completedDays = data.completedDays,
+                        history = data.history,
+                        library = library,
+                        favorites = favorites,
+                        progress = progress,
+                        settings = settings,
+                        profile = profile,
+                        onboardingDone = onboardingDone,
+                        stretches = stretches,
+                        stretchRoutines = routines,
+                        stretchSessions = stretchSessions,
+                        stretchStreak = streak,
+                        cardio = cardio
+                    )
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                val message = loadErrorMessage(error)
+                _uiState.update {
+                    it.copy(
+                        loading = false,
+                        loadError = message,
+                        message = if (it.days.isEmpty()) it.message else message
+                    )
+                }
             }
         }
+    }
+
+    private fun loadErrorMessage(error: Throwable): String = when (error) {
+        is JSONException ->
+            "Os catálogos internos do app não puderam ser lidos. Reinstale o APK para restaurar os arquivos."
+        is SQLiteException ->
+            "O banco de dados local apresentou um erro. Exporte um backup se possível e tente novamente."
+        is IllegalStateException ->
+            "Não foi possível abrir o banco de dados local. Se o erro continuar, limpe os dados do app " +
+                "(Ajustes do Android > Forja > Armazenamento) depois de exportar um backup."
+        is IOException -> "Falha ao ler os arquivos internos do app."
+        else -> "Não foi possível carregar seus dados. Tente novamente."
     }
 
     fun saveManualWorkout(title: String, completedAt: Long, durationMinutes: Int) {
