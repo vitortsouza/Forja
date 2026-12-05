@@ -169,6 +169,20 @@ class PlanGeneratorTest {
                 muscleGroup = "Ombros",
                 equipment = "Halteres",
                 defaultSets = 3
+            ),
+            ExerciseEntity(
+                id = 903,
+                name = "Agachamento com Halteres",
+                muscleGroup = "Pernas",
+                equipment = "Halteres",
+                defaultSets = 3
+            ),
+            ExerciseEntity(
+                id = 904,
+                name = "Hip Thrust",
+                muscleGroup = "Glúteos",
+                equipment = "Halteres",
+                defaultSets = 3
             )
         )
         val plan = PlanGenerator.build(
