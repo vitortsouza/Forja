@@ -354,12 +354,11 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                 )
 
                 AppScreen.PROGRESS -> {
-                    if (ui.sessionDetail != null) {
+                    val detail = ui.sessionDetail
+                    if (detail != null) {
                         HistoryScreen(
-                            history = ui.history,
-                            sessionDetail = ui.sessionDetail,
-                            onOpenSession = vm::openSession,
-                            onCloseSession = vm::closeSession
+                            detail = detail,
+                            onBack = vm::closeSession
                         )
                     } else {
                         ProgressScreen(

@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,8 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -32,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pessoal.forja.data.SessionDetail
@@ -42,69 +38,14 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/** Detalhe de uma sessão do histórico. A lista fica em ProgressScreen. */
 @Composable
 fun HistoryScreen(
-    history: List<WorkoutSessionEntity>,
-    sessionDetail: SessionDetail?,
-    onOpenSession: (Long) -> Unit,
-    onCloseSession: () -> Unit
+    detail: SessionDetail,
+    onBack: () -> Unit
 ) {
-    if (sessionDetail != null) {
-        BackHandler { onCloseSession() }
-        SessionDetailScreen(detail = sessionDetail, onBack = onCloseSession)
-        return
-    }
-
-    val totalSets = history.sumOf { it.setsCompleted }
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item {
-            Text(
-                text = "HISTÓRICO",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "Treinos concluídos",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold
-            )
-            Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    value = "${history.size}",
-                    label = "treinos",
-                    modifier = Modifier.weight(1f)
-                )
-                StatCard(
-                    value = "$totalSets",
-                    label = "séries",
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Spacer(Modifier.height(22.dp))
-            if (history.isNotEmpty()) {
-                Text(
-                    text = "ATIVIDADES",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        if (history.isEmpty()) {
-            item { EmptyHistory() }
-        } else {
-            items(history, key = { it.id }) { session ->
-                HistoryCard(session = session, onClick = { onOpenSession(session.id) })
-            }
-        }
-    }
+    BackHandler { onBack() }
+    SessionDetailScreen(detail = detail, onBack = onBack)
 }
 
 @Composable
@@ -342,38 +283,6 @@ private fun MetaPill(text: String) {
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-    }
-}
-
-@Composable
-private fun EmptyHistory() {
-    Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surface
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 40.dp, horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            DumbbellMark(
-                modifier = Modifier.size(64.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-            )
-            Spacer(Modifier.height(18.dp))
-            Text(
-                text = "Nenhum treino ainda",
-                style = MaterialTheme.typography.titleMedium
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Seus treinos concluídos aparecerão aqui com todos os detalhes das séries.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
     }
 }
 
