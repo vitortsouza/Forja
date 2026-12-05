@@ -9,7 +9,12 @@ import java.text.Normalizer
 
 class ExerciseCatalog(private val context: Context) {
 
-    fun load(): List<ExerciseEntity> {
+    private data class CatalogData(
+        val version: Int,
+        val exercises: List<ExerciseEntity>
+    )
+
+    private fun load(): CatalogData {
         val text = context.assets.open("exercises/exercises.json")
             .bufferedReader()
             .use { it.readText() }
@@ -47,33 +52,38 @@ class ExerciseCatalog(private val context: Context) {
                 )
             )
         }
-        return result
+        return CatalogData(root.optInt("version", 1), result)
     }
 
     suspend fun ensureLoaded(exerciseDao: ExerciseDao, sessionDao: SessionDao) {
         val catalog = withContext(Dispatchers.IO) { load() }
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val cacheKey = "${catalog.version}:$RECONCILE_VERSION"
+        if (exerciseDao.count() > 0 && prefs.getString(KEY_CATALOG, null) == cacheKey) {
+            return
+        }
+
         val existing = exerciseDao.getAll()
         if (existing.isEmpty()) {
-            exerciseDao.insertAll(catalog)
+            exerciseDao.insertAll(catalog.exercises)
             sessionDao.backfillExerciseIds()
+            prefs.edit().putString(KEY_CATALOG, cacheKey).apply()
             return
         }
 
         val bySlug = existing.associateBy { it.slug }
         val byName = existing.groupBy { normalize(it.name) }
-        val catalogSlugs = catalog.map { it.slug }.toSet()
         val matchedIds = HashSet<Long>()
         val inserts = ArrayList<ExerciseEntity>()
         val updates = ArrayList<ExerciseEntity>()
 
-        catalog.forEach { item ->
+        catalog.exercises.forEach { item ->
             val current = bySlug[item.slug] ?: byName[normalize(item.name)]?.firstOrNull()
             if (current == null) {
                 inserts.add(item)
             } else {
                 if (!matchedIds.add(current.id)) return@forEach
-                updates.add(
-                    item.copy(
+                val updated = item.copy(
                         id = current.id,
                         slug = if (current.slug.startsWith("legacy-")) item.slug else current.slug,
                         isPlanEligible = current.isPlanEligible || item.isPlanEligible,
@@ -91,7 +101,7 @@ class ExerciseCatalog(private val context: Context) {
                             item.defaultRestSeconds
                         }
                     )
-                )
+                if (updated != current) updates.add(updated)
             }
         }
 
@@ -109,6 +119,7 @@ class ExerciseCatalog(private val context: Context) {
         if (inserts.isNotEmpty()) exerciseDao.insertAll(inserts)
         if (updates.isNotEmpty()) exerciseDao.updateAll(updates)
         sessionDao.backfillExerciseIds()
+        prefs.edit().putString(KEY_CATALOG, cacheKey).apply()
     }
 
     private fun joinArray(array: JSONArray?): String {
@@ -128,6 +139,11 @@ class ExerciseCatalog(private val context: Context) {
     }
 
     companion object {
+        private const val PREFS = "exercise_catalog"
+        private const val KEY_CATALOG = "catalog_version"
+        // Aumente quando a reconciliacao mudar, mesmo sem mudar o JSON.
+        private const val RECONCILE_VERSION = 1
+
         fun normalize(value: String): String {
             val decomposed = Normalizer.normalize(value, Normalizer.Form.NFD)
             return decomposed
