@@ -9,6 +9,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.CardioSessionEntity
+import com.pessoal.forja.data.CloudBackup
+import com.pessoal.forja.data.CloudBackupException
+import com.pessoal.forja.data.CloudBackupRules
+import com.pessoal.forja.data.CloudBackupSync
+import com.pessoal.forja.data.CloudBackupUi
 import com.pessoal.forja.data.DataHealth
 import com.pessoal.forja.data.DaySummary
 import com.pessoal.forja.data.Diagnostics
@@ -42,6 +47,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONException
+import java.io.File
 import java.io.IOException
 import java.util.Locale
 
@@ -142,7 +148,8 @@ data class AppUiState(
     val stretchStreak: Int = 0,
     val stretchSession: StretchSessionUi? = null,
     val cardio: List<CardioSessionEntity> = emptyList(),
-    val dataHealth: DataHealth? = null
+    val dataHealth: DataHealth? = null,
+    val cloudBackup: CloudBackupUi = CloudBackupUi()
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -151,7 +158,9 @@ data class AppUiState(
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = GymRepository(application.applicationContext)
-    private val _uiState = MutableStateFlow(AppUiState())
+    private val _uiState = MutableStateFlow(
+        AppUiState(cloudBackup = CloudBackup.load(application.applicationContext))
+    )
     val uiState = _uiState.asStateFlow()
     private var stretchJob: Job? = null
     private var tone: ToneGenerator? = null
@@ -177,6 +186,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         observeRestTimer()
         observeMediaDownload()
         runCatching { AutoBackup.schedule(getApplication()) }
+        runCatching { CloudBackup.schedule(getApplication()) }
     }
 
     fun refresh() {
@@ -955,52 +965,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun importBackup(uri: Uri) {
         viewModelScope.launch {
             try {
-                RestTimerService.dismiss(getApplication())
-                StretchTimerService.stop(getApplication())
-                stretchJob?.cancel()
                 val count = repository.importBackup(uri)
-                val data = repository.loadDashboard()
-                val library = repository.loadLibrary()
-                val favorites = repository.favoriteIds()
-                val progress = repository.loadProgress()
-                val settings = repository.loadSettings()
-                val profile = repository.loadProfile()
-                val onboardingDone = repository.isOnboardingDone()
-                val stretches = repository.loadStretches()
-                val routines = repository.loadStretchRoutines()
-                val stretchSessions = repository.stretchSessions()
-                val streak = repository.stretchStreak()
-                val cardio = repository.loadCardio()
-                _uiState.update {
-                    it.copy(
-                        loading = false,
-                        loadError = null,
-                        workout = null,
-                        rest = RestUi(),
-                        planEditor = null,
-                        sessionDetail = null,
-                        stretchSession = null,
-                        week = data.week,
-                        cycle = data.cycle,
-                        days = data.days,
-                        completedDays = data.completedDays,
-                        history = data.history,
-                        library = library,
-                        favorites = favorites,
-                        progress = progress,
-                        settings = settings,
-                        profile = profile,
-                        onboardingDone = onboardingDone,
-                        stretches = stretches,
-                        stretchRoutines = routines,
-                        stretchSessions = stretchSessions,
-                        stretchStreak = streak,
-                        cardio = cardio,
-                        message = "Backup importado ($count séries)."
-                    )
-                }
-                ReminderScheduler.apply(getApplication(), settings)
-                ForjaWidgetProvider.refresh(getApplication())
+                applyImportedBackup()
+                _uiState.update { it.copy(message = "Backup importado ($count séries).") }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
@@ -1009,6 +976,150 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+    }
+
+    private suspend fun applyImportedBackup() {
+        RestTimerService.dismiss(getApplication())
+        StretchTimerService.stop(getApplication())
+        stretchJob?.cancel()
+        val data = repository.loadDashboard()
+        val library = repository.loadLibrary()
+        val favorites = repository.favoriteIds()
+        val progress = repository.loadProgress()
+        val settings = repository.loadSettings()
+        val profile = repository.loadProfile()
+        val onboardingDone = repository.isOnboardingDone()
+        val stretches = repository.loadStretches()
+        val routines = repository.loadStretchRoutines()
+        val stretchSessions = repository.stretchSessions()
+        val streak = repository.stretchStreak()
+        val cardio = repository.loadCardio()
+        _uiState.update {
+            it.copy(
+                loading = false,
+                loadError = null,
+                workout = null,
+                rest = RestUi(),
+                planEditor = null,
+                sessionDetail = null,
+                stretchSession = null,
+                week = data.week,
+                cycle = data.cycle,
+                days = data.days,
+                completedDays = data.completedDays,
+                history = data.history,
+                library = library,
+                favorites = favorites,
+                progress = progress,
+                settings = settings,
+                profile = profile,
+                onboardingDone = onboardingDone,
+                stretches = stretches,
+                stretchRoutines = routines,
+                stretchSessions = stretchSessions,
+                stretchStreak = streak,
+                cardio = cardio
+            )
+        }
+        ReminderScheduler.apply(getApplication(), settings)
+        ForjaWidgetProvider.refresh(getApplication())
+    }
+
+    fun saveCloudBackup(
+        endpoint: String,
+        token: String,
+        backupId: String,
+        enabled: Boolean,
+        wifiOnly: Boolean
+    ) {
+        val app = getApplication<Application>()
+        val error = runCatching {
+            CloudBackup.save(app, endpoint, token, backupId, enabled, wifiOnly)
+        }.getOrElse { "Falha ao salvar a configuração: ${it.message ?: "erro inesperado"}" }
+        _uiState.update {
+            it.copy(
+                cloudBackup = CloudBackup.load(app),
+                message = error ?: "Backup na nuvem atualizado."
+            )
+        }
+    }
+
+    fun testCloudBackup() {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(cloudBackup = it.cloudBackup.copy(status = "Testando conexão…"))
+            }
+            val app = getApplication<Application>()
+            val result = CloudBackupSync.test(app)
+            CloudBackup.markStatus(app, result)
+            _uiState.update { it.copy(cloudBackup = CloudBackup.load(app), message = result) }
+        }
+    }
+
+    /** [force] só deve ser true depois de o usuário confirmar o aviso de conflito. */
+    fun uploadCloudBackup(force: Boolean = false) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(cloudBackup = it.cloudBackup.copy(status = "Enviando backup…"))
+            }
+            val app = getApplication<Application>()
+            val result = try {
+                CloudBackupSync.upload(app, force)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Diagnostics.log(app, "cloud_backup", "falha no envio", error)
+                "Falha ao enviar: ${cloudErrorMessage(error)}"
+            }
+            CloudBackup.markStatus(app, result)
+            _uiState.update { it.copy(cloudBackup = CloudBackup.load(app), message = result) }
+        }
+    }
+
+    fun downloadCloudBackup() {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(cloudBackup = it.cloudBackup.copy(status = "Baixando backup da nuvem…"))
+            }
+            val app = getApplication<Application>()
+            try {
+                val text = CloudBackupSync.download(app)
+                val safety = withContext(Dispatchers.IO) {
+                    File(app.filesDir, "backup-antes-de-restaurar.json").apply {
+                        writeText(text)
+                    }
+                }
+                val count = repository.importBackupJson(text)
+                applyImportedBackup()
+                CloudBackup.markSynced(
+                    app,
+                    CloudBackupRules.sha256(text),
+                    "Restaurado da nuvem em ${CloudBackup.formatDate(System.currentTimeMillis())}."
+                )
+                _uiState.update {
+                    it.copy(
+                        cloudBackup = CloudBackup.load(app),
+                        message = "Backup restaurado da nuvem ($count séries). " +
+                            "Cópia de segurança: ${safety.name}"
+                    )
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Diagnostics.log(app, "cloud_backup", "falha na restauração", error)
+                val message = "Falha ao restaurar: ${cloudErrorMessage(error)}"
+                CloudBackup.markStatus(app, message)
+                _uiState.update { it.copy(cloudBackup = CloudBackup.load(app), message = message) }
+            }
+        }
+    }
+
+    private fun cloudErrorMessage(error: Throwable): String = when (error) {
+        is CloudBackupException -> error.message ?: "Falha na nuvem."
+        is JSONException -> "A nuvem devolveu um backup inválido."
+        is IOException -> "Não foi possível acessar a nuvem. Verifique a internet."
+        is IllegalArgumentException -> error.message ?: "O backup da nuvem é inválido."
+        else -> "Erro inesperado ao falar com a nuvem."
     }
 
     private fun backupErrorMessage(error: Throwable): String = when (error) {

@@ -8,6 +8,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
+data class BackupExport(val json: String, val setCount: Int)
+
 class BackupManager(private val context: Context, private val db: AppDatabase) {
 
     private val exerciseDao = db.exerciseDao()
@@ -19,11 +21,11 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
     private val cardioDao = db.cardioDao()
     private val stretchDao = db.stretchDao()
 
-    suspend fun export(uri: Uri): Int = withContext(Dispatchers.IO) {
+    /** Serializa o banco sem depender de SAF; usado pelo backup local e pela nuvem. */
+    suspend fun exportJson(): BackupExport = withContext(Dispatchers.IO) {
         val setRecords = db.querySetRecords()
         val root = JSONObject()
         root.put("version", CURRENT_VERSION)
-        root.put("exportedAt", System.currentTimeMillis())
         root.put("exercises", exercisesJson(exerciseDao.getAll()))
         root.put("planDays", planDaysJson(planDao.getAllDays()))
         root.put("planExercises", planExercisesJson(planDao.getAllPlanExercises()))
@@ -38,17 +40,25 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             stretchRoutinesJson(stretchDao.getRoutines().filter { it.isCustom })
         )
         root.put("stretchSessions", stretchSessionsJson(stretchDao.getSessions()))
+        BackupExport(root.toString(2), setRecords.size)
+    }
 
+    suspend fun export(uri: Uri): Int = withContext(Dispatchers.IO) {
+        val export = exportJson()
         context.contentResolver.openOutputStream(uri)?.use { output ->
-            output.write(root.toString(2).toByteArray(Charsets.UTF_8))
+            output.write(export.json.toByteArray(Charsets.UTF_8))
         } ?: error("Não foi possível abrir o arquivo de destino.")
-
-        setRecords.size
+        export.setCount
     }
 
     suspend fun import(uri: Uri): Int = withContext(Dispatchers.IO) {
         val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             ?: error("Não foi possível abrir o arquivo de backup.")
+        importJson(text)
+    }
+
+    /** Importa um JSON em memória; usado pela restauração manual da nuvem. */
+    suspend fun importJson(text: String): Int = withContext(Dispatchers.IO) {
         require(text.length <= MAX_BACKUP_CHARS) {
             "O arquivo de backup é grande demais para ser importado."
         }

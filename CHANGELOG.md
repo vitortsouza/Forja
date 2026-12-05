@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.9.0] - 2026-12-05
+
+### Adicionado
+
+- Backup na nuvem: envio automático semanal do mesmo JSON para um Worker próprio com R2 privado.
+- Ajustes > Backup na nuvem: URL, token cifrado no Keystore, identificador, ativar/só Wi-Fi, testar, enviar e restaurar manualmente.
+- Worker single-file em `cloud/src/index.js` com rotas `/v1/health`, HEAD/GET/PUT de `/v1/backups/:backupId/latest`, validação de id/JSON, limite de 30 MB e secret `SYNC_TOKEN`.
+- Testes do Worker com R2 em memória (4 passando) e teste unitário das regras de configuração/conflito.
+- Cópia local de segurança antes de restaurar da nuvem e aviso de conflito sem sobrescrita automática.
+- Regras de backup do Android excluem token e configuração da nuvem.
+
+### Alterado
+
+- `BackupManager` ganhou `exportJson()` e `importJson()`, reaproveitados pelo backup local e pela nuvem.
+- Versão 1.9.0 (versionCode 12).
+
+### Verificação
+
+- 29 testes unitários aprovados (25 anteriores + 4 regras de nuvem), 0 falhas.
+- Worker: 4 testes aprovados (Deno).
+- `compileDebugKotlin`, `testDebugUnitTest`, `assembleDebug` aprovados no WSL (JDK 17, SDK 35).
+
 ## [1.8.0] - 2026-12-05
 
 ### Corrigido

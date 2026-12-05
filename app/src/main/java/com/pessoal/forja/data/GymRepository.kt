@@ -611,6 +611,12 @@ class GymRepository(context: Context) {
         return count
     }
 
+    suspend fun importBackupJson(text: String): Int {
+        val count = backupManager.importJson(text)
+        ensureCatalogs()
+        return count
+    }
+
     suspend fun loadProfile(): UserProfileEntity {
         profileDao.get()?.let { return it }
         val created = UserProfileEntity()

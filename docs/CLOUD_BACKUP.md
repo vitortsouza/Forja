@@ -1,6 +1,6 @@
 # Backup em nuvem — Cloudflare Worker + R2 (planejado)
 
-> Status: **plano aprovado para implementação futura**. Nada foi implantado na conta Cloudflare e o app 1.8.0 continua 100% local.
+> Status: implementado no app 1.9.0. O código do Worker está em `cloud/` e os testes passam. Falta provisionar o Worker, o bucket R2 e o secret `SYNC_TOKEN` na conta Cloudflare.
 
 ## Objetivo
 

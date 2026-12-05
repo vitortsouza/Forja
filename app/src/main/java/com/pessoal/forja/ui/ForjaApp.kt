@@ -378,6 +378,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     exerciseCount = ui.library.size,
                     sessionCount = ui.progress.totalWorkouts,
                     profile = ui.profile,
+                    cloudBackup = ui.cloudBackup,
                     onDefaultRest = vm::setDefaultRest,
                     onReminders = vm::setReminders,
                     onEditProfile = {
@@ -392,7 +393,11 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onOpenDataHealth = {
                         vm.loadDataHealth()
                         screen = AppScreen.DATA_HEALTH
-                    }
+                    },
+                    onSaveCloud = vm::saveCloudBackup,
+                    onTestCloud = vm::testCloudBackup,
+                    onUploadCloud = vm::uploadCloudBackup,
+                    onDownloadCloud = vm::downloadCloudBackup
                 )
 
                 AppScreen.DATA_HEALTH -> DataHealthScreen(

@@ -1,0 +1,11 @@
+name = "forja-backup"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# O app usa exatamente este binding e este bucket por padrão.
+[[r2_buckets]]
+binding = "BACKUPS"
+bucket_name = "forja-backups"
+
+# O secret SYNC_TOKEN é criado fora do arquivo:
+#   npx wrangler secret put SYNC_TOKEN
