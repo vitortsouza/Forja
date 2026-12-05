@@ -17,6 +17,7 @@ data class DaySummary(
     val exercises: List<PlanExerciseRow>
 ) {
     val exerciseCount: Int get() = exercises.size
+    val workSets: Int get() = exercises.sumOf { it.sets }
     val estimatedMinutes: Int
         get() {
             val cardioMinutes = exercises
@@ -403,8 +404,11 @@ class GymRepository(context: Context) {
         val setsDone = sessionDao.countSets(sessionId)
         val setsTotal = maxOf(day.totalSets, session.setsTotal, setsDone)
         val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
-        val threshold = (setsTotal * 0.8).toInt().coerceAtLeast(1)
-        val completed = setsDone >= threshold
+        // Aquecimento aparece no histórico, mas não ajuda a fechar o treino.
+        val workSetsTotal = day.workSets.coerceAtLeast(1)
+        val workSetsDone = sessionDao.countWorkSets(sessionId)
+        val threshold = (workSetsTotal * 0.8).toInt().coerceAtLeast(1)
+        val completed = workSetsDone >= threshold
         val status = if (completed) "completed" else "partial"
 
         sessionDao.updateSession(
@@ -452,6 +456,31 @@ class GymRepository(context: Context) {
         }
 
         return WorkoutResult(message = message, week = newWeek, cycle = newCycle)
+    }
+
+    suspend fun finishOrphanSession(
+        sessionId: Long,
+        week: Int,
+        cycle: Int
+    ): WorkoutResult {
+        val session = sessionDao.getById(sessionId)
+            ?: return WorkoutResult("Sessão não encontrada.", week, cycle)
+        val now = System.currentTimeMillis()
+        val setsDone = sessionDao.countSets(sessionId)
+        sessionDao.updateSession(
+            session.copy(
+                status = "partial",
+                completedAt = now,
+                durationSeconds = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0),
+                setsCompleted = setsDone,
+                setsTotal = maxOf(session.setsTotal, setsDone)
+            )
+        )
+        return WorkoutResult(
+            "O plano foi alterado. Treino salvo no histórico como parcial, sem contar para a semana.",
+            week,
+            cycle
+        )
     }
 
     suspend fun cancelSession(sessionId: Long) {

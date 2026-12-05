@@ -78,6 +78,7 @@ fun WorkoutScreen(
 ) {
     var showExitDialog by remember { mutableStateOf(false) }
     var showFinishDialog by remember { mutableStateOf(false) }
+    var showCycleDialog by remember { mutableStateOf(false) }
 
     BackHandler { showExitDialog = true }
 
@@ -184,7 +185,11 @@ fun WorkoutScreen(
                     Spacer(Modifier.height(4.dp))
                     Button(
                         onClick = {
-                            if (workout.isComplete) onFinish() else showFinishDialog = true
+                            when {
+                                workout.isComplete && workout.closesCycle -> showCycleDialog = true
+                                workout.isComplete -> onFinish()
+                                else -> showFinishDialog = true
+                            }
                         },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -271,6 +276,36 @@ fun WorkoutScreen(
             dismissButton = {
                 TextButton(onClick = { showExitDialog = false }) {
                     Text("Continuar treinando")
+                }
+            }
+        )
+    }
+
+    if (showCycleDialog) {
+        AlertDialog(
+            onDismissRequest = { showCycleDialog = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Concluir o ciclo?") },
+            text = {
+                Text(
+                    "Este é o último treino da semana 6. Um novo plano de 6 semanas será " +
+                        "gerado automaticamente e as edições manuais do plano atual serão " +
+                        "substituídas."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showCycleDialog = false
+                        onFinish()
+                    }
+                ) {
+                    Text("Concluir ciclo")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCycleDialog = false }) {
+                    Text("Cancelar")
                 }
             }
         )

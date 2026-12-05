@@ -75,7 +75,8 @@ data class WorkoutUi(
     val week: Int,
     val cycle: Int,
     val startedAt: Long,
-    val exercises: List<ActiveExercise>
+    val exercises: List<ActiveExercise>,
+    val closesCycle: Boolean = false
 ) {
     val totalSets: Int get() = exercises.sumOf { it.setsData.size }
     val doneSets: Int get() = exercises.sumOf { it.setsData.count { set -> set.completed } }
@@ -186,7 +187,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val cardio = repository.loadCardio()
                 runCatching { ReminderScheduler.apply(getApplication(), settings) }
                 val active = if (_uiState.value.workout == null) repository.activeWorkout() else null
-                val restored = active?.let(::buildRestoredWorkout)
+                val restored = active?.let { buildRestoredWorkout(it, data.days, data.completedDays) }
                 _uiState.update {
                     it.copy(
                         loading = false,
@@ -273,7 +274,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun buildRestoredWorkout(data: com.pessoal.forja.data.ActiveWorkoutData): WorkoutUi {
+    private fun buildRestoredWorkout(
+        data: com.pessoal.forja.data.ActiveWorkoutData,
+        days: List<DaySummary>,
+        completedDays: Set<Int>
+    ): WorkoutUi {
         val session = data.session
         val exercises = data.day.exercises.map { row ->
             val saved = data.sets.filter { it.exerciseId == row.exerciseId }
@@ -318,7 +323,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             week = session.week,
             cycle = session.cycle,
             startedAt = session.startedAt,
-            exercises = exercises
+            exercises = exercises,
+            closesCycle = session.week >= GymRepository.WEEKS_PER_CYCLE &&
+                days.count { it.id != session.planDayId && it.dayIndex !in completedDays } == 0
         )
     }
 
@@ -363,7 +370,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         week = state.week,
                         cycle = state.cycle,
                         startedAt = System.currentTimeMillis(),
-                        exercises = exercises
+                        exercises = exercises,
+                        closesCycle = state.week >= GymRepository.WEEKS_PER_CYCLE &&
+                            state.days.count { it.dayIndex !in state.completedDays && it.id != day.id } == 0
                     ),
                     rest = RestUi(),
                     message = null
@@ -609,7 +618,31 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             null
         }
         if (workout.dayId > 0 && plannedDay == null) {
-            _uiState.update { it.copy(message = "Treino do plano não encontrado.") }
+            RestTimerService.dismiss(getApplication())
+            _uiState.update { it.copy(saving = true, rest = RestUi()) }
+            viewModelScope.launch {
+                val result = repository.finishOrphanSession(
+                    sessionId = workout.sessionId,
+                    week = workout.week,
+                    cycle = workout.cycle
+                )
+                val data = repository.loadDashboard()
+                val progress = repository.loadProgress()
+                _uiState.update {
+                    it.copy(
+                        saving = false,
+                        workout = null,
+                        week = data.week,
+                        cycle = data.cycle,
+                        days = data.days,
+                        completedDays = data.completedDays,
+                        history = data.history,
+                        progress = progress,
+                        message = result.message
+                    )
+                }
+                ForjaWidgetProvider.refresh(getApplication())
+            }
             return
         }
 

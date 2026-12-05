@@ -160,7 +160,14 @@ interface SessionDao {
     @Query("DELETE FROM workout_sessions WHERE id = :id")
     suspend fun deleteSession(id: Long)
 
-    @Query("SELECT DISTINCT dayIndex FROM workout_sessions WHERE cycle = :cycle AND week = :week AND status = 'completed'")
+    @Query(
+        """
+        SELECT DISTINCT ws.dayIndex
+        FROM workout_sessions ws
+        INNER JOIN plan_days pd ON pd.id = ws.planDayId
+        WHERE ws.cycle = :cycle AND ws.week = :week AND ws.status = 'completed'
+        """
+    )
     suspend fun completedDayIndexes(cycle: Int, week: Int): List<Int>
 
     @Query("SELECT * FROM workout_sessions WHERE status = 'in_progress'")
@@ -192,6 +199,12 @@ interface SessionDao {
 
     @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId AND completedAt > 0")
     suspend fun countSets(sessionId: Long): Int
+
+    @Query(
+        "SELECT COUNT(*) FROM set_records " +
+            "WHERE sessionId = :sessionId AND completedAt > 0 AND setType != 'aquecimento'"
+    )
+    suspend fun countWorkSets(sessionId: Long): Int
 
     @Query("SELECT COUNT(*) FROM set_records WHERE sessionId = :sessionId")
     suspend fun countAllSets(sessionId: Long): Int
