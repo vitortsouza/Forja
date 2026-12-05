@@ -21,6 +21,7 @@
 - 29 testes unitários aprovados (25 anteriores + 4 regras de nuvem), 0 falhas.
 - Worker: 4 testes aprovados (Deno).
 - `compileDebugKotlin`, `testDebugUnitTest`, `assembleDebug` aprovados no WSL (JDK 17, SDK 35).
+- Worker provisionado e testado na conta Cloudflare (`forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`); envio e restauração verificados em aparelho.
 
 ## [1.8.0] - 2026-12-05
 

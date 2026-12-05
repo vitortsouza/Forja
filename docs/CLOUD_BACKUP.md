@@ -1,6 +1,6 @@
 # Backup em nuvem — Cloudflare Worker + R2 (planejado)
 
-> Status: implementado no app 1.9.0. O código do Worker está em `cloud/` e os testes passam. Falta provisionar o Worker, o bucket R2 e o secret `SYNC_TOKEN` na conta Cloudflare.
+> Status: implementado no app 1.9.0 e provisionado/testado na conta Cloudflare. Worker `forja-backup`, bucket R2 `forja-backups` (binding `BACKUPS`) e secret `SYNC_TOKEN` configurados; backup na nuvem funcionando (envio e restauração verificados).
 
 ## Objetivo
 
@@ -156,8 +156,8 @@ Em Ajustes → Backup:
 
 ## Fases
 
-1. **Manual:** configuração, testar conexão, enviar agora, restaurar com confirmação.
-2. **Automático:** worker semanal + hash + tratamento de conflito + aviso.
+1. **Manual:** configuração, testar conexão, enviar agora, restaurar com confirmação. (concluído e verificado em aparelho)
+2. **Automático:** worker semanal + hash + tratamento de conflito + aviso. (concluído e verificado em aparelho)
 3. **Histórico:** snapshots por timestamp com retenção (ex.: 8 semanas) e botão “escolher versão”.
 4. **Segurança extra:** tokens por aparelho (KV) e criptografia no cliente.
 

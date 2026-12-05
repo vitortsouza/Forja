@@ -2,13 +2,13 @@
 
 ## Estado atual
 
-Versão 1.8.0 (`versionCode = 11`, `versionName = "1.8.0"`) concluída em 2026-12-05. As fases P4.1 a P6, os ciclos 1.7.x e os 17 itens da auditoria técnica estão implementados. O APK debug foi gerado com sucesso.
+Versão 1.9.0 (`versionCode = 12`, `versionName = "1.9.0"`) concluída em 2026-12-05. Inclui os 17 itens da auditoria técnica (1.8.0) mais backup na nuvem (Worker + R2), provisionado e testado na conta Cloudflare. O APK debug foi gerado com sucesso.
 
 Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo de alongamentos usa a versão 2 e é atualizado por comparação de versão mesmo em instalações antigas.
 
 ## Pendências conhecidas (pós-1.8.0)
 
-1. Backup em nuvem: implementado no app 1.9.0 (Ajustes > Backup na nuvem, worker/cloud, testes). Falta provisionar Worker/bucket/secret na conta Cloudflare; guia em `cloud/README.md`.
+1. Backup em nuvem: implementado no app 1.9.0 e provisionado/testado na conta Cloudflare (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). Envio e restauração verificados em aparelho; guia em `cloud/README.md`.
 2. Extrações restantes: `WorkoutSessionManager` e `StretchSessionManager` seguem no `MainViewModel`; só `CatalogSync` e `DaySummary` foram extraídos.
 3. Timer de alongamento ainda vive no ViewModel; morte do processo encerra a sessão (o serviço só publica notificação). O treino já restaura.
 4. Estado do download de mídia é em memória; após reiniciar, a UI pode não refletir arquivos já baixados. Limpeza de `.part` existe no fluxo, mas não na abertura.

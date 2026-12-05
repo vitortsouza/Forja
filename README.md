@@ -63,7 +63,7 @@ Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 
 **Ajustes > Backup > Exportar** grava um JSON com exercícios, plano, sessões, séries, favoritos, perfil, cardio e configurações. **Importar** substitui os dados atuais.
 
-A partir da 1.9.0, **Ajustes > Backup na nuvem** envia esse mesmo JSON para um Worker próprio com bucket R2 privado. O envio automático é semanal; a restauração é manual e cria uma cópia local de segurança. O código do Worker e as instruções de provisionamento estão em `cloud/` e `docs/CLOUD_BACKUP.md` (secret `SYNC_TOKEN`, binding `BACKUPS`, bucket `forja-backups`, Worker `forja-backup`).
+A partir da 1.9.0, **Ajustes > Backup na nuvem** envia esse mesmo JSON para um Worker próprio com bucket R2 privado. O envio automático é semanal; a restauração é manual e cria uma cópia local de segurança. Provisionado e testado na conta Cloudflare (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). O código do Worker e as instruções de provisionamento estão em `cloud/` e `docs/CLOUD_BACKUP.md`.
 
 ## Aviso
 

@@ -6,9 +6,9 @@ Base: análise do BeFit (app.befit, v1.1.40) via adb + feedback do usuário (P3 
 
 Revisão de 2026-12-03: `docs/ROADMAP_REVIEW.md` (critérios de aceite e riscos). Plano de migração dos alongamentos: `docs/BEND_MIGRATION.md`.
 
-## Próximo ciclo — backup em nuvem (planejado)
+## Backup em nuvem — concluído
 
-Plano completo em `docs/CLOUD_BACKUP.md`: Worker próprio + bucket R2 privado, envio automático semanal com hash e restauração manual confirmada. Fases: manual, automático, histórico e criptografia no cliente. Nada será implantado sem autorização explícita da conta Cloudflare.
+Plano em `docs/CLOUD_BACKUP.md`: Worker próprio + bucket R2 privado, envio automático semanal com hash e restauração manual confirmada. Fases manual e automática concluídas e verificadas em aparelho (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). Fases futuras: histórico e criptografia no cliente.
 
 ## Hotfix 1.6.1 — concluído
 
