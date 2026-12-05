@@ -146,16 +146,55 @@ class PlanGeneratorTest {
         assertTrue(shortSets < longSets)
     }
 
+    @Test
+    fun injuriesRemoveHighRiskMovementsWhenAlternativesExist() {
+        val exercises = fixture() + listOf(
+            ExerciseEntity(
+                id = 900,
+                name = "Agachamento Búlgaro",
+                muscleGroup = "Pernas",
+                equipment = "Halteres",
+                defaultSets = 3
+            ),
+            ExerciseEntity(
+                id = 901,
+                name = "Levantamento Terra Romeno",
+                muscleGroup = "Pernas",
+                equipment = "Halteres",
+                defaultSets = 3
+            ),
+            ExerciseEntity(
+                id = 902,
+                name = "Desenvolvimento Militar",
+                muscleGroup = "Ombros",
+                equipment = "Halteres",
+                defaultSets = 3
+            )
+        )
+        val plan = PlanGenerator.build(
+            cycle = 1,
+            exercises = exercises,
+            profile = profile(days = 4, injuries = "Joelho,Lombar,Ombro")
+        )
+        val names = plan.flatMap { it.exercises }.map { it.exercise.name }
+        assertFalse(names.contains("Agachamento Búlgaro"))
+        assertFalse(names.contains("Levantamento Terra Romeno"))
+        assertFalse(names.contains("Desenvolvimento Militar"))
+        assertTrue(plan.all { it.exercises.isNotEmpty() })
+    }
+
     private fun profile(
         days: Int = 5,
         equipment: String = "Halteres,Banco,Barra,Máquinas,Esteira,Bicicleta,Corda,Peso corporal",
         goal: String = "hipertrofia",
-        duration: Int = 60
+        duration: Int = 60,
+        injuries: String = ""
     ) = UserProfileEntity(
         goal = goal,
         daysPerWeek = days,
         durationMinutes = duration,
-        equipmentCsv = equipment
+        equipmentCsv = equipment,
+        injuriesCsv = injuries
     )
 
     private fun fixture(): List<ExerciseEntity> {

@@ -52,6 +52,8 @@ object PlanGenerator {
 
         val shift = (cycle.coerceAtLeast(1) - 1) * 5
         val dayCount = profile.daysPerWeek.coerceIn(3, 6)
+        val injuries = parseCsv(profile.injuriesCsv)
+        val focus = parseCsv(profile.focusCsv)
         val templates = fitTemplates(templatesFor(profile.goal, dayCount), dayCount)
 
         return templates.mapIndexed { dayIndex, template ->
@@ -61,7 +63,12 @@ object PlanGenerator {
             val slots = template.slots + extraSlots(profile.goal, profile.durationMinutes)
             slots.forEachIndexed { slotIndex, slot ->
                 val offset = shift + dayIndex * 7 + slotIndex * 3
-                select(pool(allowed, slot.pattern, profile.level), slot.count, offset, used)
+                select(
+                    pool(allowed, slot.pattern, profile.level, injuries, focus),
+                    slot.count,
+                    offset,
+                    used
+                )
                     .forEach { exercise ->
                         picks += makePick(exercise, profile.goal, profile.level, profile.durationMinutes)
                     }
@@ -382,13 +389,51 @@ object PlanGenerator {
     private fun pool(
         allowed: List<ExerciseEntity>,
         pattern: Pattern,
-        level: String
+        level: String,
+        injuries: Set<String>,
+        focus: Set<String>
     ): List<ExerciseEntity> {
         val base = allowed.filter { patternOf(it) == pattern }
         if (base.isEmpty()) return emptyList()
-        val levelFiltered = base.filter { matchesLevel(it, level) }
-        return if (levelFiltered.isNotEmpty()) levelFiltered else base
+
+        // Lesões removem movimentos de maior risco, mas nunca esvaziam o pool.
+        val safe = base.filter { isInjurySafe(it, injuries) }
+        val injuryFiltered = if (safe.isNotEmpty()) safe else base
+        val levelFiltered = injuryFiltered.filter { matchesLevel(it, level) }
+        val levelPool = if (levelFiltered.isNotEmpty()) levelFiltered else injuryFiltered
+
+        if (focus.isEmpty()) return levelPool
+        return levelPool.sortedByDescending { exercise ->
+            focus.any { it.equals(exercise.muscleGroup, ignoreCase = true) }
+        }
     }
+
+    private fun isInjurySafe(exercise: ExerciseEntity, injuries: Set<String>): Boolean {
+        if (injuries.isEmpty()) return true
+        val name = normalize(exercise.name)
+        return injuries.none { injury ->
+            val rules = when (injury.lowercase()) {
+                "joelho" -> listOf(
+                    "agachamento bulgaro", "afundo", "avanco", "passada",
+                    "leg press", "hack", "cadeira extensora", "agachamento sumo"
+                )
+                "ombro" -> listOf(
+                    "desenvolvimento militar", "desenvolvimento", "arnold",
+                    "elevacao lateral", "elevacao frontal", "crucifixo inverso"
+                )
+                "lombar" -> listOf(
+                    "levantamento terra", "stiff", "romeno", "remada curvada",
+                    "good morning", "bom dia", "agachamento livre"
+                )
+                "punho" -> listOf("flexao de braco", "flexao diamante", "barra fixa")
+                else -> emptyList()
+            }
+            rules.any { name.contains(it) }
+        }
+    }
+
+    private fun parseCsv(value: String): Set<String> =
+        value.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
 
     private fun select(
         pool: List<ExerciseEntity>,
@@ -553,6 +598,12 @@ object PlanGenerator {
 
     private fun requiredEquipment(exercise: ExerciseEntity): Set<EquipNeed> {
         val name = exercise.equipment.lowercase()
+        when {
+            name.contains("tríceps scott") || name.contains("triceps scott") ->
+                return setOf(EquipNeed.BENCH)
+            name.contains("caixa") -> return setOf(EquipNeed.BODYWEIGHT)
+            name.contains("rodinha abdominal") -> return setOf(EquipNeed.BODYWEIGHT)
+        }
         if (
             name == "nenhum" ||
             name.contains("peso corporal") ||
