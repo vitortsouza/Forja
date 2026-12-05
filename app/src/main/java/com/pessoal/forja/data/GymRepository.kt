@@ -405,10 +405,8 @@ class GymRepository(context: Context) {
         val setsTotal = maxOf(day.totalSets, session.setsTotal, setsDone)
         val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
         // Aquecimento aparece no histórico, mas não ajuda a fechar o treino.
-        val workSetsTotal = day.workSets.coerceAtLeast(1)
         val workSetsDone = sessionDao.countWorkSets(sessionId)
-        val threshold = (workSetsTotal * 0.8).toInt().coerceAtLeast(1)
-        val completed = workSetsDone >= threshold
+        val completed = WorkoutRules.isComplete(workSetsDone, day.workSets)
         val status = if (completed) "completed" else "partial"
 
         sessionDao.updateSession(
@@ -437,7 +435,7 @@ class GymRepository(context: Context) {
         var message = "Treino concluído! Bom descanso."
 
         val daysInPlan = planDao.countDays(cycle).coerceAtLeast(1)
-        if (completedDays.size >= daysInPlan) {
+        if (WorkoutRules.shouldAdvanceWeek(completedDays.size, daysInPlan)) {
             newWeek = week + 1
             if (newWeek > WEEKS_PER_CYCLE) {
                 newWeek = 1
