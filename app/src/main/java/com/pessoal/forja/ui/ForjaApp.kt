@@ -70,7 +70,8 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
     var editingProfile by rememberSaveable { mutableStateOf(false) }
-    var selectedExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
+    var selectedExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var planEditorDayId by rememberSaveable { mutableStateOf<Long?>(null) }
     var addToPlanExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -102,6 +103,23 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         } else if (!ui.loading && screen == AppScreen.HOME && !autoNavConsumed) {
             autoNavConsumed = true
             screen = AppScreen.WORKOUT
+        }
+    }
+
+    // Restaura telas que dependem de dados carregados depois de o processo ser recriado.
+    LaunchedEffect(screen, ui.planEditor, ui.loading, ui.days) {
+        if (screen == AppScreen.PLAN_EDITOR && ui.planEditor == null && !ui.loading) {
+            val dayId = planEditorDayId ?: ui.days.firstOrNull()?.id
+            if (dayId != null) vm.openPlanEditor(dayId) else screen = AppScreen.HOME
+        }
+    }
+
+    LaunchedEffect(screen, ui.loading, selectedExerciseId, ui.library) {
+        val needsExercise = screen == AppScreen.DETAIL || screen == AppScreen.STATS
+        if (needsExercise && !ui.loading && ui.library.isNotEmpty() &&
+            ui.library.none { it.id == selectedExerciseId }
+        ) {
+            screen = AppScreen.LIBRARY
         }
     }
 
@@ -242,7 +260,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                 }
 
                 AppScreen.STATS -> {
-                    val exercise = selectedExercise
+                    val exercise = ui.library.firstOrNull { it.id == selectedExerciseId }
                     if (exercise != null) {
                         ExerciseStatsScreen(
                             exercise = exercise,
@@ -273,7 +291,10 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                                 vm.closePlanEditor()
                                 screen = AppScreen.HOME
                             },
-                            onSelectDay = vm::openPlanEditor,
+                            onSelectDay = { dayId ->
+                                planEditorDayId = dayId
+                                vm.openPlanEditor(dayId)
+                            },
                             onUpdate = vm::updatePlanExercise,
                             onRemove = vm::removePlanExercise,
                             onReplace = vm::replacePlanExercise,
@@ -292,6 +313,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onOpenCardio = { screen = AppScreen.CARDIO },
                     onOpenQuickWorkout = { screen = AppScreen.QUICK_WORKOUT },
                     onEditPlan = { dayId ->
+                        planEditorDayId = dayId
                         vm.openPlanEditor(dayId)
                         screen = AppScreen.PLAN_EDITOR
                     },
@@ -302,7 +324,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     exercises = ui.library,
                     favorites = ui.favorites,
                     onOpenExercise = { exercise ->
-                        selectedExercise = exercise
+                        selectedExerciseId = exercise.id
                         screen = AppScreen.DETAIL
                     },
                     onToggleFavorite = vm::toggleFavorite
@@ -377,7 +399,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                 }
 
                 AppScreen.DETAIL -> {
-                    val exercise = selectedExercise
+                    val exercise = ui.library.firstOrNull { it.id == selectedExerciseId }
                     if (exercise == null) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
@@ -401,7 +423,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                                 screen = AppScreen.STATS
                             },
                             onOpenSimilar = { item ->
-                                selectedExercise = item
+                                selectedExerciseId = item.id
                             }
                         )
                     }
