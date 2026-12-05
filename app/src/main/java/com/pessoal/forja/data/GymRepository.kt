@@ -92,6 +92,22 @@ data class SessionDetail(
     val sets: List<SetRecordEntity>
 )
 
+data class DataHealth(
+    val exercises: Int,
+    val stretches: Int,
+    val routines: Int,
+    val workouts: Int,
+    val stretchSessions: Int,
+    val cardio: Int,
+    val cycle: Int,
+    val week: Int,
+    val planDays: Int,
+    val missingMedia: Int,
+    val missingInstructions: Int,
+    val lastBackup: Long,
+    val diagnostics: String
+)
+
 class GymRepository(context: Context) {
 
     private val appContext = context.applicationContext
@@ -753,6 +769,32 @@ class GymRepository(context: Context) {
                 }
             }
         }
+    }
+
+    suspend fun dataHealth(): DataHealth {
+        val exercises = exerciseDao.getAll()
+        val state = stateDao.get() ?: AppStateEntity()
+        val mediaDir = com.pessoal.forja.media.ExerciseMedia.mediaDir(appContext)
+        val missingMedia = exercises.count { exercise ->
+            val local = exercise.imageFile?.let { java.io.File(mediaDir, it) }
+            val hasLocal = local != null && local.exists() && local.length() > 0
+            !hasLocal && exercise.imageUrl.isNullOrBlank()
+        }
+        return DataHealth(
+            exercises = exercises.size,
+            stretches = stretchDao.getStretches().size,
+            routines = stretchDao.getRoutines().size,
+            workouts = sessionDao.getAll().size,
+            stretchSessions = stretchDao.getSessions().size,
+            cardio = cardioDao.getAll().size,
+            cycle = state.cycle,
+            week = state.currentWeek,
+            planDays = planDao.countDays(state.cycle),
+            missingMedia = missingMedia,
+            missingInstructions = exercises.count { it.instructions.isBlank() },
+            lastBackup = AutoBackup.lastBackup(appContext),
+            diagnostics = Diagnostics.read(appContext)
+        )
     }
 
     suspend fun loadCardio(): List<CardioSessionEntity> = cardioDao.getAll()

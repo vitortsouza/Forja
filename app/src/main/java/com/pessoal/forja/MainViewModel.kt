@@ -9,7 +9,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.CardioSessionEntity
+import com.pessoal.forja.data.DataHealth
 import com.pessoal.forja.data.DaySummary
+import com.pessoal.forja.data.Diagnostics
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.GymRepository
 import com.pessoal.forja.data.ProgressionRules
@@ -30,6 +32,7 @@ import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
 import com.pessoal.forja.widget.ForjaWidgetProvider
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,6 +40,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONException
 import java.io.IOException
 import java.util.Locale
@@ -137,7 +141,8 @@ data class AppUiState(
     val stretchSessions: List<StretchSessionEntity> = emptyList(),
     val stretchStreak: Int = 0,
     val stretchSession: StretchSessionUi? = null,
-    val cardio: List<CardioSessionEntity> = emptyList()
+    val cardio: List<CardioSessionEntity> = emptyList(),
+    val dataHealth: DataHealth? = null
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -224,6 +229,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
+                Diagnostics.log(getApplication(), "refresh", "falha ao carregar dados", error)
                 val message = loadErrorMessage(error)
                 _uiState.update {
                     it.copy(
@@ -246,6 +252,57 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 "(Ajustes do Android > Forja > Armazenamento) depois de exportar um backup."
         is IOException -> "Falha ao ler os arquivos internos do app."
         else -> "Não foi possível carregar seus dados. Tente novamente."
+    }
+
+    fun loadDataHealth() {
+        viewModelScope.launch {
+            runCatching { repository.dataHealth() }
+                .onSuccess { health -> _uiState.update { it.copy(dataHealth = health) } }
+                .onFailure { error ->
+                    Diagnostics.log(getApplication(), "health", "falha ao ler saúde", error)
+                    _uiState.update { it.copy(message = "Não foi possível ler a saúde dos dados.") }
+                }
+        }
+    }
+
+    fun clearDiagnostics() {
+        Diagnostics.clear(getApplication())
+        loadDataHealth()
+    }
+
+    fun exportDiagnostics(uri: Uri) {
+        viewModelScope.launch {
+            val health = runCatching { repository.dataHealth() }.getOrNull()
+            val summary = buildString {
+                appendLine("Forja ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                if (health != null) {
+                    appendLine("Exercícios: ${health.exercises}")
+                    appendLine("Alongamentos: ${health.stretches}")
+                    appendLine("Rotinas: ${health.routines}")
+                    appendLine("Treinos: ${health.workouts}")
+                    appendLine("Sessões de alongamento: ${health.stretchSessions}")
+                    appendLine("Cardio: ${health.cardio}")
+                    appendLine("Ciclo/semana: ${health.cycle}/${health.week}")
+                    appendLine("Dias no plano: ${health.planDays}")
+                    appendLine("Sem mídia: ${health.missingMedia}")
+                    appendLine("Sem instruções: ${health.missingInstructions}")
+                }
+                appendLine()
+                append(health?.diagnostics ?: Diagnostics.read(getApplication()))
+            }
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    getApplication<Application>().contentResolver.openOutputStream(uri)?.use {
+                        it.write(summary.toByteArray(Charsets.UTF_8))
+                    } ?: error("Arquivo de destino indisponível.")
+                }
+            }.onSuccess {
+                _uiState.update { it.copy(message = "Diagnóstico exportado.") }
+            }.onFailure { error ->
+                Diagnostics.log(getApplication(), "diagnostics", "falha ao exportar", error)
+                _uiState.update { it.copy(message = "Não foi possível exportar o diagnóstico.") }
+            }
+        }
     }
 
     fun saveManualWorkout(title: String, completedAt: Long, durationMinutes: Int) {

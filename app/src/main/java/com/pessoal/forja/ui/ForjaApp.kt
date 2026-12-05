@@ -67,7 +67,8 @@ private enum class AppScreen {
     STRETCH,
     STRETCH_SESSION,
     CARDIO,
-    QUICK_WORKOUT
+    QUICK_WORKOUT,
+    DATA_HEALTH
 }
 
 @Composable
@@ -387,7 +388,19 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onCancelDownload = vm::cancelMediaDownload,
                     onExportBackup = vm::exportBackup,
                     onImportBackup = vm::importBackup,
-                    onExportCsv = vm::exportCsv
+                    onExportCsv = vm::exportCsv,
+                    onOpenDataHealth = {
+                        vm.loadDataHealth()
+                        screen = AppScreen.DATA_HEALTH
+                    }
+                )
+
+                AppScreen.DATA_HEALTH -> DataHealthScreen(
+                    health = ui.dataHealth,
+                    onBack = { screen = AppScreen.SETTINGS },
+                    onRefresh = vm::loadDataHealth,
+                    onClearDiagnostics = vm::clearDiagnostics,
+                    onExportDiagnostics = vm::exportDiagnostics
                 )
 
                 AppScreen.WORKOUT -> {

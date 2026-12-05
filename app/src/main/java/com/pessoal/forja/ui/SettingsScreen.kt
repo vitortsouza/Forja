@@ -59,7 +59,8 @@ fun SettingsScreen(
     onCancelDownload: () -> Unit,
     onExportBackup: (Uri) -> Unit,
     onImportBackup: (Uri) -> Unit,
-    onExportCsv: (Uri) -> Unit
+    onExportCsv: (Uri) -> Unit,
+    onOpenDataHealth: () -> Unit
 ) {
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
     var remindersEnabled by remember(settings) { mutableStateOf(settings.remindersEnabled) }
@@ -410,6 +411,13 @@ fun SettingsScreen(
                 text = "$exerciseCount exercícios • $sessionCount treinos concluídos",
                 style = MaterialTheme.typography.bodyMedium
             )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = onOpenDataHealth,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Saúde dos dados e diagnóstico")
+            }
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Forja ${BuildConfig.VERSION_NAME} • Offline e gratuito • Uso pessoal",

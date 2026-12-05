@@ -13,6 +13,9 @@ class AutoBackupWorker(
         runCatching { AutoBackup.run(applicationContext) }
             .fold(
                 onSuccess = { Result.success() },
-                onFailure = { Result.retry() }
+                onFailure = {
+                    Diagnostics.log(applicationContext, "auto_backup", "falha no backup", it)
+                    Result.retry()
+                }
             )
 }
