@@ -394,7 +394,8 @@ class GymRepository(context: Context) {
     }
 
     suspend fun removeSet(sessionId: Long, exerciseId: Long, setNumber: Int) {
-        sessionDao.deleteSet(sessionId, exerciseId, setNumber)
+        // Desmarcar não apaga carga/reps: o registro fica no histórico da sessão.
+        sessionDao.uncompleteSet(sessionId, exerciseId, setNumber)
         updateSessionProgress(sessionId)
     }
 

@@ -52,7 +52,10 @@ fun HistoryScreen(
 private fun SessionDetailScreen(detail: SessionDetail, onBack: () -> Unit) {
     val session = detail.session
     val groups = detail.sets.groupBy { it.exerciseName }
-    val volume = detail.sets.sumOf { it.weightKg * it.reps }
+    // Aquecimento aparece no detalhe, mas não entra no volume — igual ao Progresso.
+    val volume = detail.sets
+        .filter { it.setType != "aquecimento" }
+        .sumOf { it.weightKg * it.reps }
 
     Column(
         modifier = Modifier

@@ -289,8 +289,7 @@ fun WorkoutScreen(
             text = {
                 Text(
                     "Este é o último treino da semana 6. Um novo plano de 6 semanas será " +
-                        "gerado automaticamente e as edições manuais do plano atual serão " +
-                        "substituídas."
+                        "gerado automaticamente, mantendo os ajustes manuais feitos neste plano."
                 )
             },
             confirmButton = {

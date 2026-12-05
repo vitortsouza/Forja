@@ -188,6 +188,12 @@ interface SessionDao {
     @Query("DELETE FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber")
     suspend fun deleteSet(sessionId: Long, exerciseId: Long, setNumber: Int)
 
+    @Query(
+        "UPDATE set_records SET completedAt = 0 " +
+            "WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber"
+    )
+    suspend fun uncompleteSet(sessionId: Long, exerciseId: Long, setNumber: Int)
+
     @Query("SELECT * FROM set_records WHERE sessionId = :sessionId AND exerciseId = :exerciseId AND setNumber = :setNumber LIMIT 1")
     suspend fun getSet(sessionId: Long, exerciseId: Long, setNumber: Int): SetRecordEntity?
 

@@ -631,6 +631,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         val weight = if (exercise.measureMode == "time") 0.0 else parseWeight(set.weight)
         val reps = parseReps(set.reps)
+        if (exercise.measureMode != "time" && reps <= 0) {
+            _uiState.update { it.copy(message = "Informe as repetições antes de concluir a série.") }
+            return
+        }
         updateWorkout { current ->
             current.copy(
                 exercises = current.exercises.map { item ->
