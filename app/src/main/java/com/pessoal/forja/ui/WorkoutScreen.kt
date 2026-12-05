@@ -516,7 +516,7 @@ private fun SetRow(
         Spacer(Modifier.weight(1f))
         IconButton(
             onClick = { onToggleSet(exercise.planExerciseId, set.number) },
-            modifier = Modifier.size(38.dp)
+            modifier = Modifier.size(48.dp)
         ) {
             Icon(
                 imageVector = Icons.Filled.Check,
@@ -528,7 +528,7 @@ private fun SetRow(
         Box {
             IconButton(
                 onClick = { menuOpen = true },
-                modifier = Modifier.size(38.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = Icons.Filled.MoreVert,

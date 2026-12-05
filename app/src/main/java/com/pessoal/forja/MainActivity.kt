@@ -1,12 +1,8 @@
 package com.pessoal.forja
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.core.content.ContextCompat
 import com.pessoal.forja.ui.ForjaApp
 import com.pessoal.forja.ui.theme.ForjaTheme
 
@@ -44,19 +40,6 @@ class MainActivity : ComponentActivity() {
             ForjaTheme {
                 ForjaApp(autoStartWorkout = autoStartWorkout)
             }
-        }
-
-        requestNotificationPermission()
-    }
-
-    private fun requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
-        val granted = ContextCompat.checkSelfPermission(
-            this,
-            Manifest.permission.POST_NOTIFICATIONS
-        ) == PackageManager.PERMISSION_GRANTED
-        if (!granted) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4101)
         }
     }
 }

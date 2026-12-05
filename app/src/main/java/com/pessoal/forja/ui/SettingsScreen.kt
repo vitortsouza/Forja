@@ -1,6 +1,9 @@
 package com.pessoal.forja.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -29,8 +32,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import com.pessoal.forja.BuildConfig
 import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.media.MediaDownloadProgress
@@ -62,9 +68,26 @@ fun SettingsScreen(
                 .toSet()
         )
     }
+    val context = LocalContext.current
+    val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+    val notificationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
+
+    fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notificationsGranted) {
+            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     fun updateReminders(enabled: Boolean = remindersEnabled, hour: Int = reminderHour) {
         remindersEnabled = enabled
         reminderHour = hour
+        if (enabled) requestNotificationPermission()
         onReminders(
             enabled,
             hour,
@@ -168,8 +191,25 @@ fun SettingsScreen(
             FilterChip(
                 selected = remindersEnabled,
                 onClick = { updateReminders(enabled = !remindersEnabled) },
+                enabled = remindersEnabled || reminderDays.isNotEmpty(),
                 label = { Text(if (remindersEnabled) "Lembretes ativos" else "Ativar lembretes") }
             )
+            if (reminderDays.isEmpty()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Selecione ao menos um dia para ativar os lembretes.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (!notificationsGranted) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Notificações bloqueadas no Android. Os lembretes e o timer podem não aparecer.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
@@ -309,7 +349,7 @@ fun SettingsScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Forja 1.1 • Offline e gratuito • Uso pessoal",
+                text = "Forja ${BuildConfig.VERSION_NAME} • Offline e gratuito • Uso pessoal",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -320,9 +360,11 @@ fun SettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(8.dp))
-            TextButton(onClick = { }) {
-                Text("Ilustrações locais: Everkinetic / Bryl Lim · CC BY-SA 4.0")
-            }
+            Text(
+                text = "Ilustrações locais: Everkinetic / Bryl Lim · CC BY-SA 4.0",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         Spacer(Modifier.height(24.dp))

@@ -1,6 +1,11 @@
 package com.pessoal.forja.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pessoal.forja.MainViewModel
 import com.pessoal.forja.data.ExerciseEntity
@@ -74,6 +80,22 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
     var planEditorDayId by rememberSaveable { mutableStateOf<Long?>(null) }
     var addToPlanExercise by remember { mutableStateOf<ExerciseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val notificationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
+
+    // Pede permissao quando a notificacao passa a ser util (treino/timer),
+    // em vez de na primeira abertura do app.
+    LaunchedEffect(ui.workout?.sessionId) {
+        if (ui.workout != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     LaunchedEffect(ui.message) {
         val message = ui.message ?: return@LaunchedEffect

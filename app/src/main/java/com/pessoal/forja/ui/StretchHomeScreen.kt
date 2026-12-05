@@ -68,6 +68,7 @@ fun StretchHomeScreen(
     var filter by rememberSaveable { mutableStateOf("Todos") }
     var selectedStretch by remember { mutableStateOf<StretchEntity?>(null) }
     var showCreate by remember { mutableStateOf(false) }
+    var pendingDelete by remember { mutableStateOf<StretchRoutineEntity?>(null) }
     var newTitle by remember { mutableStateOf("") }
     var newQuery by remember { mutableStateOf("") }
     var newHold by remember { mutableStateOf(30) }
@@ -162,7 +163,7 @@ fun StretchHomeScreen(
             RoutineCard(
                 routine = routine,
                 onStart = { onStartRoutine(routine) },
-                onDelete = if (routine.isCustom) ({ onDeleteRoutine(routine.id) }) else null
+                onDelete = if (routine.isCustom) ({ pendingDelete = routine }) else null
             )
         }
 
@@ -355,6 +356,29 @@ fun StretchHomeScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showCreate = false }) { Text("Cancelar") }
+            }
+        )
+    }
+
+    val deleteTarget = pendingDelete
+    if (deleteTarget != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Excluir rotina?") },
+            text = { Text("A rotina \"${deleteTarget.title}\" será removida.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteRoutine(deleteTarget.id)
+                        pendingDelete = null
+                    }
+                ) {
+                    Text("Excluir", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) { Text("Cancelar") }
             }
         )
     }

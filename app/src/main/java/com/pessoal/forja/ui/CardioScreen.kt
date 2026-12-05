@@ -57,6 +57,7 @@ fun CardioScreen(
 ) {
     var showForm by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<CardioSessionEntity?>(null) }
+    var pendingDelete by remember { mutableStateOf<CardioSessionEntity?>(null) }
     val totalMinutes = sessions.sumOf { it.durationSeconds } / 60
     val totalKm = sessions.sumOf { it.distanceMeters } / 1000.0
 
@@ -166,7 +167,7 @@ fun CardioScreen(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    IconButton(onClick = { onDelete(item.id) }) {
+                    IconButton(onClick = { pendingDelete = item }) {
                         Icon(
                             Icons.Filled.Delete,
                             contentDescription = "Excluir cardio",
@@ -176,6 +177,30 @@ fun CardioScreen(
                 }
             }
         }
+    }
+
+    val deleteTarget = pendingDelete
+    if (deleteTarget != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Excluir cardio?") },
+            text = {
+                Text("A sessão \"${deleteTarget.activity}\" será removida do histórico.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDelete(deleteTarget.id)
+                        pendingDelete = null
+                    }
+                ) {
+                    Text("Excluir", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) { Text("Cancelar") }
+            }
+        )
     }
 
     val editingSession = editing

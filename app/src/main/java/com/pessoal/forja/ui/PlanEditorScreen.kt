@@ -38,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.pessoal.forja.data.DaySummary
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.data.PlanExerciseRow
+import kotlinx.coroutines.delay
 
 @Composable
 fun PlanEditorScreen(
@@ -200,6 +202,14 @@ private fun PlanExerciseEditorCard(
 ) {
     var reps by remember(row.planExerciseId) { mutableStateOf(row.reps) }
 
+    // Salva depois de uma pausa na digitacao, em vez de a cada caractere.
+    LaunchedEffect(reps) {
+        if (reps != row.reps) {
+            delay(600)
+            onUpdate(row.planExerciseId, row.sets, reps, row.restSeconds)
+        }
+    }
+
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface
@@ -259,7 +269,7 @@ private fun PlanExerciseEditorCard(
                 Text("Séries", style = MaterialTheme.typography.bodySmall)
                 IconButton(
                     onClick = { onUpdate(row.planExerciseId, (row.sets - 1).coerceAtLeast(1), reps, row.restSeconds) },
-                    modifier = Modifier.size(30.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Text("−", style = MaterialTheme.typography.titleMedium)
                 }
@@ -270,17 +280,14 @@ private fun PlanExerciseEditorCard(
                 )
                 IconButton(
                     onClick = { onUpdate(row.planExerciseId, (row.sets + 1).coerceAtMost(12), reps, row.restSeconds) },
-                    modifier = Modifier.size(30.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Text("+", style = MaterialTheme.typography.titleMedium)
                 }
                 Spacer(Modifier.width(6.dp))
                 OutlinedTextField(
                     value = reps,
-                    onValueChange = { value ->
-                        reps = value.take(10)
-                        onUpdate(row.planExerciseId, row.sets, reps, row.restSeconds)
-                    },
+                    onValueChange = { value -> reps = value.take(10) },
                     modifier = Modifier.width(96.dp),
                     label = { Text("reps", style = MaterialTheme.typography.labelSmall) },
                     singleLine = true,

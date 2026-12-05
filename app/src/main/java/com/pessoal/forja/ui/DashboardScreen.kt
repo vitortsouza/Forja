@@ -95,7 +95,7 @@ fun DashboardScreen(
         Spacer(Modifier.height(10.dp))
         CardioShortcutCard(onOpenCardio)
         Spacer(Modifier.height(14.dp))
-        SetupCard()
+        SetupCard(ui.profile.equipmentCsv)
         Spacer(Modifier.height(14.dp))
         Text(
             text = "Ilustrações: Everkinetic / Bryl Lim · CC BY-SA 4.0 (adaptadas)",
@@ -472,7 +472,13 @@ private fun CardioShortcutCard(onOpen: () -> Unit) {
 }
 
 @Composable
-private fun SetupCard() {
+private fun SetupCard(equipmentCsv: String) {
+    val equipment = equipmentCsv
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .joinToString(" • ")
+        .ifBlank { "Peso corporal" }
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
@@ -485,7 +491,7 @@ private fun SetupCard() {
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Halteres ajustáveis • Banco • Esteira • Bike • Corda",
+                text = equipment,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
