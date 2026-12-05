@@ -44,7 +44,16 @@ O catálogo fica em `app/src/main/assets/exercises/exercises.json`. Ele reúne o
 
 As imagens e vídeos da biblioteca de força são remotos. Em **Ajustes > Biblioteca offline**, o app baixa tudo uma vez para `filesDir/exercise_media`. O download usa WorkManager, exige rede e pode ser cancelado. Depois disso, a biblioteca funciona sem internet.
 
-Os alongamentos usam `app/src/main/assets/stretches/stretches.json` (catálogo versão 2) e mídia local em `app/src/main/assets/stretches/media/`: 199 ilustrações e 197 vídeos recompressos, aproximadamente 31 MB. Os dois exercícios sem vídeo público usam a ilustração. A mídia não é versionada no Git; os arquivos de origem e os scripts ficam em `tools/bend_data/`. A migração e seus critérios estão documentados em `docs/BEND_MIGRATION.md`.
+Os alongamentos usam `app/src/main/assets/stretches/stretches.json` (catálogo versão 2) e mídia local em `app/src/main/assets/stretches/media/`: 199 ilustrações e 197 vídeos recompressos, aproximadamente 31 MB. Alongamentos sem vídeo ou sem imagem usam a mídia disponível e, na falta das duas, o marcador visual do app. A mídia não é versionada no Git; os arquivos de origem e os scripts ficam em `tools/bend_data/`. A migração e seus critérios estão documentados em `docs/BEND_MIGRATION.md`.
+
+Como a mídia não está no repositório, um clone limpo compila, mas não exibe as imagens/vídeos dos alongamentos. Restaure a pasta a partir do seu backup local (ou regenere com `tools/bend_extract.py`) e valide a integridade antes de gerar o APK:
+
+```bash
+python3 tools/verify_assets.py           # confere existência + checksums
+python3 tools/verify_assets.py --write   # regrava o manifesto após mudanças
+```
+
+O manifesto `tools/stretch_media.sha256` é versionado e lista os 396 arquivos esperados. O script também informa arquivos extras, rotinas com IDs inválidos e mídia ausente.
 
 Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 
