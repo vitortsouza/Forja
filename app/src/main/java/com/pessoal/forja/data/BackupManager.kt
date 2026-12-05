@@ -17,35 +17,46 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
     private val sessionDao = db.sessionDao()
     private val profileDao = db.userProfileDao()
     private val cardioDao = db.cardioDao()
+    private val stretchDao = db.stretchDao()
 
     suspend fun export(uri: Uri): Int = withContext(Dispatchers.IO) {
+        val setRecords = db.querySetRecords()
         val root = JSONObject()
-        root.put("version", 3)
+        root.put("version", CURRENT_VERSION)
         root.put("exportedAt", System.currentTimeMillis())
         root.put("exercises", exercisesJson(exerciseDao.getAll()))
         root.put("planDays", planDaysJson(planDao.getAllDays()))
         root.put("planExercises", planExercisesJson(planDao.getAllPlanExercises()))
         stateDao.get()?.let { root.put("appState", appStateJson(it)) }
         root.put("sessions", sessionsJson(sessionDao.getAll()))
-        root.put("setRecords", setRecordsJson(db.querySetRecords()))
+        root.put("setRecords", setRecordsJson(setRecords))
         root.put("favorites", JSONArray(favoriteDao.getAllIds()))
         profileDao.get()?.let { root.put("profile", profileJson(it)) }
         root.put("cardio", cardioJson(cardioDao.getAll()))
+        root.put(
+            "stretchRoutines",
+            stretchRoutinesJson(stretchDao.getRoutines().filter { it.isCustom })
+        )
+        root.put("stretchSessions", stretchSessionsJson(stretchDao.getSessions()))
 
         context.contentResolver.openOutputStream(uri)?.use { output ->
             output.write(root.toString(2).toByteArray(Charsets.UTF_8))
         } ?: error("Não foi possível abrir o arquivo de destino.")
 
-        val count = db.querySetRecords().size
-        count
+        setRecords.size
     }
 
     suspend fun import(uri: Uri): Int = withContext(Dispatchers.IO) {
         val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             ?: error("Não foi possível abrir o arquivo de backup.")
+        require(text.length <= MAX_BACKUP_CHARS) {
+            "O arquivo de backup é grande demais para ser importado."
+        }
         val root = JSONObject(text)
-        val version = root.optInt("version", 1)
-        require(version >= 1) { "Versão de backup inválida." }
+        val version = root.optInt("version", 0)
+        require(version in 1..CURRENT_VERSION) {
+            "Versão de backup não suportada ($version). Atualize o app ou use um backup do Forja."
+        }
 
         val exercises = parseExercises(root.optJSONArray("exercises"))
         val planDays = parsePlanDays(root.optJSONArray("planDays"))
@@ -56,6 +67,8 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         val appState = root.optJSONObject("appState")?.let(::parseAppState)
         val profile = root.optJSONObject("profile")?.let(::parseProfile)
         val cardio = parseCardio(root.optJSONArray("cardio"))
+        val stretchRoutines = parseStretchRoutines(root.optJSONArray("stretchRoutines"))
+        val stretchSessions = parseStretchSessions(root.optJSONArray("stretchSessions"))
 
         db.withTransaction {
             exerciseDao.deleteAll()
@@ -67,6 +80,8 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             sessionDao.deleteAllSessions()
             profileDao.deleteAll()
             cardioDao.deleteAll()
+            stretchDao.deleteCustomRoutines()
+            stretchDao.deleteAllSessions()
 
             if (exercises.isNotEmpty()) exerciseDao.insertAll(exercises)
             planDays.forEach { planDao.insertDay(it) }
@@ -77,6 +92,8 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             if (favorites.isNotEmpty()) favoriteDao.addAll(favorites)
             profile?.let { profileDao.upsert(it) }
             cardio.forEach { cardioDao.insert(it) }
+            if (stretchRoutines.isNotEmpty()) stretchDao.insertRoutines(stretchRoutines)
+            if (stretchSessions.isNotEmpty()) stretchDao.insertSessions(stretchSessions)
         }
         setRecords.size
     }
@@ -236,6 +253,80 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
             })
         }
         return array
+    }
+
+    private fun stretchRoutinesJson(items: List<StretchRoutineEntity>): JSONArray {
+        val array = JSONArray()
+        items.forEach { item ->
+            array.put(JSONObject().apply {
+                put("id", item.id)
+                put("title", item.title)
+                put("titleEn", item.titleEn)
+                put("description", item.description)
+                put("area", item.area)
+                put("areaKey", item.areaKey)
+                put("holdSeconds", item.holdSeconds)
+                put("stretchIds", item.stretchIds)
+                put("isCustom", item.isCustom)
+                put("stepsJson", item.stepsJson)
+            })
+        }
+        return array
+    }
+
+    private fun stretchSessionsJson(items: List<StretchSessionEntity>): JSONArray {
+        val array = JSONArray()
+        items.forEach { item ->
+            array.put(JSONObject().apply {
+                put("id", item.id)
+                put("routineId", item.routineId)
+                put("title", item.title)
+                put("status", item.status)
+                put("startedAt", item.startedAt)
+                put("completedAt", item.completedAt)
+                put("totalStretches", item.totalStretches)
+                put("completedStretches", item.completedStretches)
+            })
+        }
+        return array
+    }
+
+    private fun parseStretchRoutines(array: JSONArray?): List<StretchRoutineEntity> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            val id = item.optString("id").trim()
+            if (id.isEmpty()) return@mapNotNull null
+            StretchRoutineEntity(
+                id = id,
+                title = item.optString("title", "Minha rotina"),
+                titleEn = item.optString("titleEn"),
+                description = item.optString("description"),
+                area = item.optString("area", "Personalizada"),
+                areaKey = item.optString("areaKey", "custom"),
+                holdSeconds = item.optInt("holdSeconds", 30).coerceIn(5, 300),
+                stretchIds = item.optString("stretchIds"),
+                isCustom = true,
+                stepsJson = item.optString("stepsJson")
+            )
+        }
+    }
+
+    private fun parseStretchSessions(array: JSONArray?): List<StretchSessionEntity> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            StretchSessionEntity(
+                id = item.optLong("id"),
+                routineId = item.optString("routineId"),
+                title = item.optString("title", "Alongamento"),
+                status = item.optString("status", "completed"),
+                startedAt = item.optLong("startedAt"),
+                completedAt = item.optLong("completedAt"),
+                totalStretches = item.optInt("totalStretches"),
+                completedStretches = item.optInt("completedStretches")
+            )
+        }
     }
 
     private fun parseCardio(array: JSONArray?): List<CardioSessionEntity> {
@@ -410,6 +501,11 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
         if (!has(key) || isNull(key)) return null
         val value = optString(key).trim()
         return value.takeIf { it.isNotEmpty() && it != "null" }
+    }
+
+    private companion object {
+        const val CURRENT_VERSION = 4
+        const val MAX_BACKUP_CHARS = 30_000_000
     }
 }
 

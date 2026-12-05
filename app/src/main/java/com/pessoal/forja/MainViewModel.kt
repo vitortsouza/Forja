@@ -828,8 +828,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 val count = repository.exportBackup(uri)
                 _uiState.update { it.copy(message = "Backup exportado ($count séries).") }
+            } catch (error: CancellationException) {
+                throw error
             } catch (error: Throwable) {
-                _uiState.update { it.copy(message = "Falha ao exportar: ${error.message}") }
+                _uiState.update { it.copy(message = "Falha ao exportar: ${backupErrorMessage(error)}") }
             }
         }
     }
@@ -837,14 +839,31 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun importBackup(uri: Uri) {
         viewModelScope.launch {
             try {
+                RestTimerService.dismiss(getApplication())
+                StretchTimerService.stop(getApplication())
+                stretchJob?.cancel()
                 val count = repository.importBackup(uri)
                 val data = repository.loadDashboard()
                 val library = repository.loadLibrary()
                 val favorites = repository.favoriteIds()
                 val progress = repository.loadProgress()
                 val settings = repository.loadSettings()
+                val profile = repository.loadProfile()
+                val onboardingDone = repository.isOnboardingDone()
+                val stretches = repository.loadStretches()
+                val routines = repository.loadStretchRoutines()
+                val stretchSessions = repository.stretchSessions()
+                val streak = repository.stretchStreak()
+                val cardio = repository.loadCardio()
                 _uiState.update {
                     it.copy(
+                        loading = false,
+                        loadError = null,
+                        workout = null,
+                        rest = RestUi(),
+                        planEditor = null,
+                        sessionDetail = null,
+                        stretchSession = null,
                         week = data.week,
                         cycle = data.cycle,
                         days = data.days,
@@ -854,15 +873,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         favorites = favorites,
                         progress = progress,
                         settings = settings,
+                        profile = profile,
+                        onboardingDone = onboardingDone,
+                        stretches = stretches,
+                        stretchRoutines = routines,
+                        stretchSessions = stretchSessions,
+                        stretchStreak = streak,
+                        cardio = cardio,
                         message = "Backup importado ($count séries)."
                     )
                 }
                 ReminderScheduler.apply(getApplication(), settings)
                 ForjaWidgetProvider.refresh(getApplication())
+            } catch (error: CancellationException) {
+                throw error
             } catch (error: Throwable) {
-                _uiState.update { it.copy(message = "Falha ao importar: ${error.message}") }
+                _uiState.update {
+                    it.copy(message = "Falha ao importar: ${backupErrorMessage(error)}")
+                }
             }
         }
+    }
+
+    private fun backupErrorMessage(error: Throwable): String = when (error) {
+        is IllegalArgumentException -> error.message ?: "O arquivo de backup é inválido."
+        is JSONException -> "O arquivo selecionado não é um backup válido do Forja."
+        is IOException -> "Não foi possível ler ou gravar o arquivo."
+        is SecurityException -> "Sem permissão para acessar o arquivo selecionado."
+        else -> "Erro inesperado ao processar o arquivo."
     }
 
     fun startStretchSession(routine: StretchRoutineEntity) {

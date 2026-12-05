@@ -294,6 +294,18 @@ interface StretchDao {
     @Insert
     suspend fun insertSession(session: StretchSessionEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSessions(items: List<StretchSessionEntity>)
+
+    @Query("SELECT * FROM stretch_sessions WHERE status = 'in_progress'")
+    suspend fun getInProgressSessions(): List<StretchSessionEntity>
+
+    @Query("DELETE FROM stretch_sessions")
+    suspend fun deleteAllSessions()
+
+    @Query("DELETE FROM stretch_routines WHERE isCustom = 1")
+    suspend fun deleteCustomRoutines()
+
     @Query("UPDATE stretch_sessions SET status = :status, completedAt = :completedAt, completedStretches = :completedStretches WHERE id = :id")
     suspend fun finishSession(id: Long, status: String, completedAt: Long, completedStretches: Int)
 
