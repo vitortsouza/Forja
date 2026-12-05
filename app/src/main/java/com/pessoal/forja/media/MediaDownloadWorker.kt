@@ -19,6 +19,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.CancellationException
 
 data class MediaDownloadProgress(
     val running: Boolean = false,
@@ -46,6 +47,7 @@ class MediaDownloadWorker(
         val dao = AppDatabase.get(applicationContext).exerciseDao()
         val exercises = dao.getAll()
         val dir = ExerciseMedia.mediaDir(applicationContext)
+        dir.listFiles { file -> file.name.endsWith(".part") }?.forEach { it.delete() }
         val tasks = buildTasks(exercises, dir)
 
         var done = 0
@@ -54,13 +56,16 @@ class MediaDownloadWorker(
             MediaDownloadProgress(running = true, done = 0, total = tasks.size)
         )
 
-        tasks.forEach { (url, file) ->
+        for ((url, file) in tasks) {
+            if (isStopped) break
             if (file.exists() && file.length() > 0) {
                 done++
             } else {
                 try {
                     download(url, file)
                     done++
+                } catch (error: CancellationException) {
+                    throw error
                 } catch (_: Throwable) {
                     failed++
                 }
@@ -74,6 +79,19 @@ class MediaDownloadWorker(
                     failed = failed
                 )
             )
+        }
+
+        if (isStopped) {
+            MediaDownloadState.set(
+                MediaDownloadProgress(
+                    running = false,
+                    done = done,
+                    total = tasks.size,
+                    failed = failed,
+                    message = "Download cancelado."
+                )
+            )
+            return@withContext Result.success()
         }
 
         MediaDownloadState.set(
@@ -91,6 +109,7 @@ class MediaDownloadWorker(
         )
         Result.success()
     }
+
 
     private fun buildTasks(exercises: List<ExerciseEntity>, dir: File): List<Pair<String, File>> {
         val tasks = LinkedHashMap<String, File>()
@@ -115,22 +134,31 @@ class MediaDownloadWorker(
             readTimeout = 60_000
             instanceFollowRedirects = true
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "Forja/1.2")
+            setRequestProperty("User-Agent", "Forja/1.7")
         }
+        var temp: File? = null
         try {
             val code = connection.responseCode
             if (code !in 200..299) error("HTTP $code")
-            val temp = File(target.parentFile, target.name + ".part")
+            temp = File(target.parentFile, target.name + ".part")
             connection.inputStream.use { input ->
-                temp.outputStream().use { output -> input.copyTo(output) }
+                temp.outputStream().use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        if (isStopped) throw CancellationException("Download cancelado.")
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        output.write(buffer, 0, read)
+                    }
+                }
             }
             if (target.exists()) target.delete()
             if (!temp.renameTo(target)) {
                 temp.copyTo(target, overwrite = true)
-                temp.delete()
             }
         } finally {
             connection.disconnect()
+            temp?.let { if (it.exists()) it.delete() }
         }
     }
 

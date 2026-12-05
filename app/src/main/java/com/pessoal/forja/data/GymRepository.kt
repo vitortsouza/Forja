@@ -164,6 +164,16 @@ class GymRepository(context: Context) {
                 )
             )
         }
+
+        stretchDao.getInProgressSessions().forEach { session ->
+            if (now - session.startedAt < 24L * 60L * 60L * 1000L) return@forEach
+            stretchDao.finishSession(
+                id = session.id,
+                status = "partial",
+                completedAt = now,
+                completedStretches = session.completedStretches
+            )
+        }
     }
 
     suspend fun activeWorkout(): ActiveWorkoutData? {

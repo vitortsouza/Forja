@@ -156,8 +156,9 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         }
     }
 
-    if (ui.loadError != null && ui.days.isEmpty()) {
-        LoadErrorScreen(message = ui.loadError, onRetry = vm::refresh)
+    val loadError = ui.loadError
+    if (loadError != null && ui.days.isEmpty()) {
+        LoadErrorScreen(message = loadError, onRetry = vm::refresh)
         return
     }
 
