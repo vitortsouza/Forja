@@ -109,4 +109,6 @@ app/src/main/java/com/pessoal/forja/
 docs/                      arquitetura e handoff
 ```
 
+O app é PT-BR único por decisão de projeto: os textos ficam no código Kotlin, sem camada de tradução.
+
 Consulte `docs/ARCHITECTURE.md` e `docs/HANDOFF.md` para continuidade.

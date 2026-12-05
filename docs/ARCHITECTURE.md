@@ -144,6 +144,7 @@ O backup JSON inclui exercícios, plano, estado, sessões, séries, favoritos, p
 
 ## Decisões
 
+- Interface e textos em PT-BR apenas, com strings no código. Internacionalização não é objetivo deste app pessoal; novos textos seguem o mesmo padrão.
 - Sem backend, login ou telemetria.
 - Catálogos embarcados para funcionamento offline desde o primeiro uso.
 - Mídia dos alongamentos embarcada; mídia da biblioteca de força remota com download opcional.
