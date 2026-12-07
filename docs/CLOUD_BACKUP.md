@@ -1,6 +1,6 @@
 # Backup em nuvem — Cloudflare Worker + R2 (planejado)
 
-> Status: implementado no app 1.9.0 e provisionado/testado na conta Cloudflare. Worker `forja-backup`, bucket R2 `forja-backups` (binding `BACKUPS`) e secret `SYNC_TOKEN` configurados; backup na nuvem funcionando (envio e restauração verificados).
+> Status: implementado no app 1.9.0, versionado no app 1.10.0 e provisionado/testado na conta Cloudflare. Worker `forja-backup`, bucket R2 `forja-backups` (binding `BACKUPS`) e secret `SYNC_TOKEN` configurados; envio, restauração e versões anteriores verificados.
 
 ## Objetivo
 
@@ -14,7 +14,7 @@ App Android
        └─ HTTPS + Bearer token
             └─ Cloudflare Worker (valida, limita e fala com o R2)
                  └─ R2 privado: backups/<backupId>/latest.json
-                                 backups/<backupId>/<timestamp>.json (histórico)
+                                 backups/<backupId>/versions/<timestamp>-<sufixo>.json
 ```
 
 - Sem domínio público no bucket; o R2 só é acessado pelo binding do Worker.
@@ -31,14 +31,17 @@ Todas as rotas exigem `Authorization: Bearer <SYNC_TOKEN>` e HTTPS.
 | `HEAD` | `/v1/backups/:backupId/latest` | metadados (tamanho, sha256, uploadedAt) |
 | `PUT` | `/v1/backups/:backupId/latest` | envia o JSON atual |
 | `GET` | `/v1/backups/:backupId/latest` | baixa para restauração manual |
-| `PUT` | `/v1/backups/:backupId/history/:timestamp` | opcional, retenção |
+| `GET` | `/v1/backups/:backupId/versions` | lista as versões retidas (máx. 8) |
+| `GET` | `/v1/backups/:backupId/versions/:name` | baixa uma versão específica |
 
 Regras:
 
 - `backupId`: `[a-z0-9-]{3,64}`, escolhido pelo usuário (ex.: `forja-pessoal`). É o que permite restaurar em um aparelho novo.
 - Corpo máximo: 30 MB (mesmo limite do `BackupManager`). `Content-Type: application/json`.
 - Respostas de erro curtas: `400` id inválido, `401` token, `413` grande demais, `405` método.
-- `PUT` calcula SHA-256 e grava em `customMetadata`; `HEAD` devolve `etag`, `uploadedAt` e `sha256`.
+- `PUT` calcula SHA-256, grava a versão datada, atualiza `latest` e poda as versões além de 8; `HEAD` devolve `etag`, `uploadedAt` e `sha256`.
+- O nome da versão segue `^\d{13}-[a-z0-9]{1,16}\.json$`; qualquer outro nome é recusado com `400`.
+- O cliente repete falhas de rede e respostas 5xx/429 com backoff (3 tentativas).
 - Sem CORS: o cliente é nativo. Se um dia houver web, liberar apenas a origem do app.
 
 ## Worker mínimo (esboço)
@@ -158,7 +161,7 @@ Em Ajustes → Backup:
 
 1. **Manual:** configuração, testar conexão, enviar agora, restaurar com confirmação. (concluído e verificado em aparelho)
 2. **Automático:** worker semanal + hash + tratamento de conflito + aviso. (concluído e verificado em aparelho)
-3. **Histórico:** snapshots por timestamp com retenção (ex.: 8 semanas) e botão “escolher versão”.
+3. **Histórico:** snapshots por timestamp com retenção de 8 versões e botão “escolher versão”. (concluído)
 4. **Segurança extra:** tokens por aparelho (KV) e criptografia no cliente.
 
 ## Critérios de aceite

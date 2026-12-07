@@ -75,3 +75,28 @@ O BeFit foi usado apenas como referência estrutural por extração estática. O
 - Análises: tempo total na semana, média por treino, tempo por dia, PRs batidos; Ofensiva Diária e Sequência Semanal.
 - Tags por exercício no plano: "C/ AQUECIMENTO", "DROPSET".
 - Ignorados: Strava, Wear OS, moedas/check-in, anúncios (Forja é offline e pessoal).
+
+## Sugestões futuras (não implementadas)
+
+Estas ideias foram levantadas na auditoria de 2026-12-07 e ficam registradas
+para avaliação. Nenhuma delas está no app 1.10.0.
+
+18. **Modo guiado (um exercício por tela).** Alternativa ao scroll do treino
+    ativo, com séries, timer e botão “Próximo”. Útil em telas pequenas e quando
+    o celular fica no chão. Reaproveita `ActiveExercise` e `WorkoutUi`.
+19. **Comparação com a sessão anterior durante o treino.** Mostrar no card
+    “última: 20 kg × 10” e o delta do que está sendo digitado. Os dados já são
+    consultados por `lastSetForExercise` no início da sessão.
+20. **Editor de rotina de alongamento com reordenação de passos e duração por
+    passo.** Hoje a rotina personalizada escolhe IDs e uma duração única; o
+    `stepsJson` já suporta ordem e segundos individuais.
+21. **Retenção local de backups (N exports rotativos) e restauração de um
+    ponto anterior.** Complementa o versionamento na nuvem e protege contra
+    sobrescrita acidental no SAF.
+22. **Sugestão de deload após estagnação.** Após 3 semanas sem evolução em um
+    exercício, sugerir redução de volume/carga por uma semana. Pode partir de
+    `ProgressionRules` e do histórico de séries, sem nova tabela.
+
+Ideias menores, também não implementadas: exportar/importar rotina de
+alongamento em JSON; widget com a rotina de alongamento do dia; “repetir
+último treino” no card de treino rápido.

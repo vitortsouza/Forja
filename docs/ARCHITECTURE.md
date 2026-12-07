@@ -6,6 +6,7 @@ App Android nativo em Kotlin + Jetpack Compose, sem backend. Persistência local
 
 ```
 UI (Compose) → MainViewModel → GymRepository → Room DAOs
+                     └── StretchSessionController → StretchTimerService
                                       ├── ExerciseCatalog (assets JSON)
                                       ├── StretchCatalog (assets JSON + mídia embarcada)
                                       ├── PlanGenerator
@@ -35,17 +36,23 @@ UI (Compose) → MainViewModel → GymRepository → Room DAOs
 
 ### `MainViewModel`
 
-Estado único `AppUiState` (StateFlow) com dashboard, treino ativo, descanso, biblioteca, favoritos, progresso, ajustes, cardio, alongamentos, sessões e download.
+Estado único `AppUiState` (StateFlow), definido em `UiModels.kt`, com dashboard, treino ativo, descanso, biblioteca, favoritos, progresso, ajustes, cardio, alongamentos, sessões, resumo e download.
 
 Responsabilidades principais:
 
 - Iniciar, restaurar e finalizar sessões do plano.
 - Iniciar e finalizar treino rápido avulso (`dayId = -1`).
 - Adicionar séries extras, salvar/remover séries e controlar timers.
+- Encerrar automaticamente o treino (preferência em `AppPreferences`) e montar o resumo da sessão.
 - Registrar treino manual e sessões de cardio.
-- Criar/excluir rotinas personalizadas de alongamento.
-- Iniciar/encerrar o serviço do timer de alongamento.
+- Delegar o alongamento ao `StretchSessionController` e criar/excluir rotinas personalizadas.
 - Aplicar configurações de lembretes e atualizar o widget.
+
+Todas as ações passam por `launchSafe`, que registra falhas no `Diagnostics` e mostra uma mensagem em vez de derrubar o processo.
+
+### `StretchSessionController`
+
+Dono do ciclo de vida da rotina de alongamento: timer ancorado em `SystemClock.elapsedRealtime()` (sem drift), pausa de 5 s com prévia do próximo passo, pausa/retomada, rascunho em `SharedPreferences` (`StretchSessionStore`) e resumo ao concluir. O rascunho é retomado por até 12 h após morte do processo e descartado na importação de backup.
 
 ### `data/`
 
@@ -79,7 +86,7 @@ Responsabilidades principais:
 
 - `ForjaWidgetProvider.kt`: `RemoteViews` com `goAsync`; mostra o próximo treino ou ciclo concluído e abre o app com `EXTRA_START_WORKOUT`.
 
-## Banco de dados (schema v6)
+## Banco de dados (schema v7)
 
 | Tabela | Função |
 | --- | --- |
@@ -111,6 +118,10 @@ Migrações:
 - A mídia embarcada contém 199 PNG e 197 MP4; dois exercícios sem vídeo usam a ilustração.
 - `StretchCatalog.ensureLoaded` compara versões e atualiza instalações antigas sem depender de banco vazio.
 - Rotinas personalizadas usam `stepsJson`; a leitura tem fallback para `stretchIds` e `holdSeconds`.
+- Entre posições há uma pausa de 5 s; a tela já mostra o próximo alongamento e permite começar antes.
+- Pular não incrementa o contador de concluídos: a sessão só vira `completed` ao fazer todos os passos.
+- O andamento é salvo em `StretchSessionStore` a cada troca de passo/pausa e restaurado pausado na próxima abertura.
+- O fim da rotina volta para a lista, mostra o resumo e nunca deixa a tela vazia.
 - O conteúdo do Bend é para uso pessoal local e não deve ser redistribuído.
 
 Na 1.6.1, a sessão mantém os controles fora da área rolável e limita o texto exibido, com acesso integral pelo diálogo. `ExerciseVideoPlayer` atualiza a `PlayerView` no bloco `update` do `AndroidView`, libera o player anterior e troca para a ilustração em caso de erro. Detalhes em `docs/HOTFIX_1_6_1.md`.
@@ -143,6 +154,8 @@ A edição do perfil regenera o plano. O gerador usa apenas exercícios compatí
 
 O backup JSON inclui exercícios, plano, estado, sessões, séries, favoritos, perfil, cardio, rotinas e sessões de alongamento. A importação valida tamanho/versão, substitui dados em transação, reconcilia catálogos e limpa timers/sessão ativa. Há backup automático semanal via SAF (`AutoBackupWorker`) para uma pasta escolhida em Ajustes. O CSV usa `;` e inclui séries, cardio e alongamentos.
 
+Na nuvem, cada `PUT` grava uma versão datada em `backups/<id>/versions/` e atualiza `latest`; o Worker mantém as 8 mais recentes e expõe listagem/download. O cliente repete falhas de rede e 5xx com backoff e Ajustes permite restaurar uma versão anterior (sempre criando uma cópia local antes).
+
 ## Diagnóstico
 
 `Diagnostics` mantém as últimas 200 linhas em `filesDir/diagnostics.log`. A tela Saúde dos dados mostra contagens de catálogos/atividade/plano, mídia e instruções ausentes, último backup automático e o log, com exportação em texto. Erros de carregamento, backup automático e exportação são registrados sem telemetria.
@@ -155,3 +168,5 @@ O backup JSON inclui exercícios, plano, estado, sessões, séries, favoritos, p
 - Mídia dos alongamentos embarcada; mídia da biblioteca de força remota com download opcional.
 - Timers de descanso e alongamento em serviços dedicados para continuidade em background.
 - Lembretes com WorkManager, sem exigir permissão de alarme exato.
+- Preferências que não afetam o plano ficam em `SharedPreferences` (`AppPreferences`), sem migração do Room.
+- Análise estática com detekt focada em `potential-bugs` e `coroutines`; estilo não bloqueia o build.

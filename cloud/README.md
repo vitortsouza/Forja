@@ -10,6 +10,9 @@ Nomes já fixados no app Android:
 | Secret do token | `SYNC_TOKEN` |
 | Backup padrão no app | `forja-pessoal` |
 | Rota | `/v1/backups/<backupId>/latest` |
+| Versões | `/v1/backups/<backupId>/versions` (GET) |
+| Versão | `/v1/backups/<backupId>/versions/<timestamp>.json` (GET) |
+| Retenção | 8 versões por backup |
 
 O bucket é privado: o único acesso é pelo Worker, autenticado com `SYNC_TOKEN`.
 
@@ -51,7 +54,8 @@ node --test test/worker.test.mjs
 ```
 
 Sem dependências: usa `node:test` e um R2 em memória. O teste cobre token,
-envio, HEAD, download, id inválido, JSON inválido, método errado e 404.
+envio, HEAD, download, versionamento com retenção, id inválido, JSON inválido,
+método errado e 404.
 
 Para testar o app contra um Worker local, o Android exige HTTPS. Use um túnel
 HTTPS ou `wrangler dev --remote`; não habilite HTTP em produção.

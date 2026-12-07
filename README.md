@@ -23,6 +23,11 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 - Tela de recuperação em falhas de carregamento e saúde dos dados com log de diagnóstico exportável.
 - Exportação do histórico em CSV (treinos por série, cardio e alongamentos).
 - Alongamento: 257 exercícios e 100 rotinas reais do Bend em PT-BR, 1.239 passos com durações individuais, mídia própria, rotinas personalizadas e serviço de primeiro plano.
+- Alongamento com pausa de 5 s entre posições e prévia do próximo exercício; a sessão é retomada se o Android encerrar o app.
+- Treino ativo com rolagem automática para o próximo exercício, descanso apenas entre séries e encerramento automático configurável em Ajustes.
+- Editor de plano com reordenação (para cima, para baixo ou posição exata) e confirmação ao remover.
+- Resumo ao concluir treino ou alongamento, com duração, séries, exercícios e volume.
+- Backup na nuvem versionado (8 versões por backup) com restauração de uma versão anterior.
 - Widget dinâmico com o título do próximo treino e atalho para iniciá-lo.
 - Mídia dos alongamentos embarcada no APK; download opcional da mídia da biblioteca de força para uso offline.
 
@@ -39,6 +44,10 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 ```
 
 APK gerado em `app/build/outputs/apk/debug/app-debug.apk`.
+
+`./gradlew detekt testDebugUnitTest lintDebug assembleDebug` roda a análise estática e os testes usados no CI. O job de release (`assembleRelease`) usa assinatura opcional pelas variáveis `FORJA_KEYSTORE_PATH`, `FORJA_KEYSTORE_PASSWORD`, `FORJA_KEY_ALIAS` e `FORJA_KEY_PASSWORD`; sem elas, o APK é gerado não assinado.
+
+Problemas comuns de build e recuperação estão em `docs/TROUBLESHOOTING.md`.
 
 ## Dados e mídia
 
@@ -71,7 +80,7 @@ O catálogo e a mídia derivam do aplicativo BeFit e são usados apenas para uso
 
 ## Instalação/atualização
 
-Para atualizar uma instalação existente, instale o APK 1.7.1 por cima. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
+Para atualizar uma instalação existente, instale o APK atual por cima. As migrações do Room sobem de v1 até v7 e o catálogo de alongamentos é atualizado automaticamente pelo campo `version`. Esta atualização não exige limpar dados.
 
 Se o catálogo de alongamentos aparecer vazio ou antigo, use **Ajustes > Aplicativos > Forja > Armazenamento > Limpar dados** e abra o app novamente (o catálogo v2 é recriado na primeira abertura), ou desinstale e reinstale. Antes de limpar dados, exporte um backup se quiser manter histórico e configurações.
 
@@ -103,7 +112,9 @@ A validação em aparelho ainda deve cobrir a rotina **Acorda**, telas pequenas 
 ```
 app/src/main/java/com/pessoal/forja/
   MainActivity.kt          entrada, permissão de notificação e atalho do widget
-  MainViewModel.kt         estado de UI, treino ativo, timers e lembretes
+  MainViewModel.kt         estado de UI, treino ativo, backup e lembretes
+  UiModels.kt              modelos de estado consumidos pelas telas
+  StretchSessionController.kt  timer, pausa e rascunho do alongamento
   data/                    Room, catálogos, repositório, backup, gerador de plano
   media/                   download offline e resolução de mídia
   reminder/                agendamento, worker e reagendamento de lembretes
@@ -115,4 +126,4 @@ docs/                      arquitetura e handoff
 
 O app é PT-BR único por decisão de projeto: os textos ficam no código Kotlin, sem camada de tradução.
 
-Consulte `docs/ARCHITECTURE.md` e `docs/HANDOFF.md` para continuidade.
+Consulte `docs/ARCHITECTURE.md`, `docs/TROUBLESHOOTING.md` e `docs/HANDOFF.md` para continuidade.

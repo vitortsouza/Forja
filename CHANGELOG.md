@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.10.0] - 2026-12-07
+
+### Adicionado
+
+- Pausa de 5 s entre posições do alongamento, já mostrando o próximo exercício e com botão “Começar agora”.
+- Retomada da sessão de alongamento após o Android encerrar o processo (rascunho em `StretchSessionStore`, válido por 12 h).
+- Conclusão automática do treino ao marcar todas as séries de trabalho, com opção em Ajustes e confirmação no fim do ciclo.
+- Resumo ao concluir treino ou alongamento (duração, séries, exercícios e volume), com atalho para alongar.
+- Rolagem automática para o próximo exercício ao completar as séries de um exercício.
+- Reordenação de exercícios no editor: para cima, para baixo ou posição exata, com reindexação transacional.
+- Confirmação antes de remover exercício e indicador de salvamento no editor.
+- Backup na nuvem versionado: 8 versões por backup, listagem e restauração de versão anterior no app.
+- Retry com backoff (3 tentativas) para falhas de rede e 5xx no cliente da nuvem.
+- detekt focado em `potential-bugs`/`coroutines`, `lintRelease` no CI, job de release com assinatura opcional e Dependabot.
+- `docs/TROUBLESHOOTING.md` com recuperação de build, assinatura, backup e sessões.
+- Preferência “concluir automaticamente” em `Ajustes` (`AppPreferences`, sem migração do Room).
+
+### Corrigido
+
+- Tela preta ao terminar a rotina de alongamento; a sessão agora volta para a lista e exibe o resumo.
+- Pular alongamento não conta mais como concluído; a sessão só é `completed` ao fazer todos os passos.
+- Timer do alongamento usa `SystemClock.elapsedRealtime()` e não perde segundos em segundo plano.
+- Descanso não inicia mais na última série do último exercício.
+- Falhas de escrita das ações da UI não derrubam mais o processo (`launchSafe` + diagnóstico).
+- `android:usesCleartextTraffic="false"` e keystores/`.env` no `.gitignore`.
+
+### Alterado
+
+- Modelos de UI movidos para `UiModels.kt`; lógica do alongamento extraída para `StretchSessionController` (MainViewModel ~1290 linhas).
+- Versão 1.10.0 (versionCode 13).
+
+### Verificação
+
+- `compileDebugKotlin`, `testDebugUnitTest`, `detekt`, `assembleDebug` e `assembleRelease` aprovados no WSL (JDK 17, SDK 35).
+- 5 testes do Worker aprovados, incluindo versionamento e retenção.
+- Release exigiu heap reduzido no WSL local (`-Xmx1536m`); o CI usa o padrão do runner.
+- Sem validação em aparelho nesta rodada: fluxo de alongamento, auto-scroll, auto-conclusão e reordenação ainda precisam de teste manual.
+
 ## [1.9.0] - 2026-12-05
 
 ### Adicionado
