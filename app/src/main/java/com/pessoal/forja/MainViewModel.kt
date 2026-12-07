@@ -881,6 +881,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun movePlanExercise(planExerciseId: Long, targetIndex: Int) {
+        val dayId = _uiState.value.planEditor?.id ?: return
+        viewModelScope.launch {
+            repository.movePlanExercise(dayId, planExerciseId, targetIndex)
+            refreshPlanEditor(dayId)
+        }
+    }
+
     fun addExerciseToDay(dayId: Long, exerciseId: Long) {
         viewModelScope.launch {
             repository.addPlanExercise(dayId, exerciseId)

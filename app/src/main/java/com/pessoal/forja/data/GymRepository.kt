@@ -666,6 +666,25 @@ class GymRepository(context: Context) {
         planDao.deleteExerciseById(planExerciseId)
     }
 
+    /**
+     * Move um exercício para [targetIndex] (base 0) e renumera o dia inteiro
+     * dentro de uma transação, mantendo as posições contíguas.
+     */
+    suspend fun movePlanExercise(dayId: Long, planExerciseId: Long, targetIndex: Int) {
+        val rows = planDao.getPlanExercises(dayId)
+        if (rows.size < 2) return
+        val from = rows.indexOfFirst { it.planExerciseId == planExerciseId }
+        if (from < 0) return
+        val target = targetIndex.coerceIn(0, rows.lastIndex)
+        if (from == target) return
+        val ordered = rows.toMutableList().apply { add(target, removeAt(from)) }
+        db.withTransaction {
+            ordered.forEachIndexed { index, row ->
+                planDao.setPosition(row.planExerciseId, index)
+            }
+        }
+    }
+
     suspend fun addPlanExercise(
         dayId: Long,
         exerciseId: Long,

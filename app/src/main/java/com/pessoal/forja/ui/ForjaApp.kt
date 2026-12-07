@@ -336,6 +336,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                             onUpdate = vm::updatePlanExercise,
                             onRemove = vm::removePlanExercise,
                             onReplace = vm::replacePlanExercise,
+                            onMove = vm::movePlanExercise,
                             onAdd = { exerciseId -> vm.addExerciseToDay(day.id, exerciseId) }
                         )
                     }

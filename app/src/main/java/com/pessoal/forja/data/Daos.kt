@@ -83,6 +83,9 @@ interface PlanDao {
     @Query("SELECT COALESCE(MAX(position), -1) FROM plan_exercises WHERE planDayId = :dayId")
     suspend fun maxPosition(dayId: Long): Int
 
+    @Query("UPDATE plan_exercises SET position = :position WHERE id = :id")
+    suspend fun setPosition(id: Long, position: Int)
+
     @Query("SELECT * FROM plan_days ORDER BY cycle, dayIndex")
     suspend fun getAllDays(): List<PlanDayEntity>
 

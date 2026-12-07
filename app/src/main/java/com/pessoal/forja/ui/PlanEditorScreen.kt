@@ -19,15 +19,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,9 +69,12 @@ fun PlanEditorScreen(
     onUpdate: (Long, Int, String, Int) -> Unit,
     onRemove: (Long) -> Unit,
     onReplace: (Long, Long) -> Unit,
+    onMove: (Long, Int) -> Unit,
     onAdd: (Long) -> Unit
 ) {
     var replaceRow by remember { mutableStateOf<PlanExerciseRow?>(null) }
+    var moveRow by remember { mutableStateOf<PlanExerciseRow?>(null) }
+    var movePosition by remember { mutableStateOf("1") }
     var addMode by remember { mutableStateOf(false) }
 
     BackHandler { onBack() }
@@ -128,13 +135,20 @@ fun PlanEditorScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items(day.exercises, key = { it.planExerciseId }) { row ->
+            itemsIndexed(day.exercises, key = { _, row -> row.planExerciseId }) { index, row ->
                 PlanExerciseEditorCard(
                     row = row,
+                    index = index,
+                    total = day.exercises.size,
                     libraryExercise = library.firstOrNull { it.id == row.exerciseId },
                     onUpdate = onUpdate,
                     onRemove = { onRemove(row.planExerciseId) },
-                    onSwap = { replaceRow = row }
+                    onSwap = { replaceRow = row },
+                    onMove = { target -> onMove(row.planExerciseId, target) },
+                    onAskPosition = {
+                        moveRow = row
+                        movePosition = (index + 1).toString()
+                    }
                 )
             }
 
@@ -161,6 +175,50 @@ fun PlanEditorScreen(
                 )
             }
         }
+    }
+
+    val moving = moveRow
+    if (moving != null) {
+        AlertDialog(
+            onDismissRequest = { moveRow = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Mover exercício") },
+            text = {
+                Column {
+                    Text(
+                        text = moving.exerciseName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = movePosition,
+                        onValueChange = { value ->
+                            movePosition = value.filter { it.isDigit() }.take(2)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Posição (1 a ${day.exercises.size})") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val target = (movePosition.toIntOrNull() ?: 1)
+                            .coerceIn(1, day.exercises.size)
+                        moveRow = null
+                        onMove(moving.planExerciseId, target - 1)
+                    }
+                ) {
+                    Text("Mover")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { moveRow = null }) { Text("Cancelar") }
+            }
+        )
     }
 
     val replacing = replaceRow
@@ -195,12 +253,17 @@ fun PlanEditorScreen(
 @Composable
 private fun PlanExerciseEditorCard(
     row: PlanExerciseRow,
+    index: Int,
+    total: Int,
     libraryExercise: ExerciseEntity?,
     onUpdate: (Long, Int, String, Int) -> Unit,
     onRemove: () -> Unit,
-    onSwap: () -> Unit
+    onSwap: () -> Unit,
+    onMove: (Int) -> Unit,
+    onAskPosition: () -> Unit
 ) {
     var reps by remember(row.planExerciseId) { mutableStateOf(row.reps) }
+    var moveMenuOpen by remember { mutableStateOf(false) }
 
     // Salva depois de uma pausa na digitacao, em vez de a cada caractere.
     LaunchedEffect(reps) {
@@ -242,6 +305,43 @@ private fun PlanExerciseEditorCard(
                             text = "Aquecimento: ${row.warmupSets} série",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+                Box {
+                    IconButton(onClick = { moveMenuOpen = true }) {
+                        Icon(
+                            Icons.Filled.MoreVert,
+                            contentDescription = "Mover exercício",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = moveMenuOpen,
+                        onDismissRequest = { moveMenuOpen = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Mover para cima") },
+                            enabled = index > 0,
+                            onClick = {
+                                moveMenuOpen = false
+                                onMove(index - 1)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Mover para baixo") },
+                            enabled = index < total - 1,
+                            onClick = {
+                                moveMenuOpen = false
+                                onMove(index + 1)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Mover para posição…") },
+                            onClick = {
+                                moveMenuOpen = false
+                                onAskPosition()
+                            }
                         )
                     }
                 }
