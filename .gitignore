@@ -14,3 +14,10 @@ tools/bend_data/media/
 app/src/main/assets/stretches/media/
 .kotlin/
 cloud/node_modules/
+cloud/.dev.vars
+cloud/.wrangler/
+*.jks
+*.keystore
+secrets.properties
+.env
+.env.*
