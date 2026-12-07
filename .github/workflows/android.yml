@@ -14,7 +14,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v6
       - name: Analise estatica, testes e lint
         run: |
           chmod +x gradlew
@@ -36,7 +36,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v6
       - name: Gera APK de release
         env:
           FORJA_KEYSTORE_PATH: ${{ secrets.FORJA_KEYSTORE_PATH }}
