@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -41,6 +42,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,6 +64,7 @@ import com.pessoal.forja.SetEntry
 import com.pessoal.forja.WorkoutUi
 import com.pessoal.forja.data.ExerciseEntity
 import com.pessoal.forja.ui.theme.Mint
+import kotlinx.coroutines.delay
 
 @Composable
 fun WorkoutScreen(
@@ -79,6 +82,32 @@ fun WorkoutScreen(
     var showExitDialog by remember { mutableStateOf(false) }
     var showFinishDialog by remember { mutableStateOf(false) }
     var showCycleDialog by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+    var knownCompleted by remember(workout.sessionId) { mutableStateOf<Set<Long>?>(null) }
+
+    // Ao concluir todas as séries de um exercício, rola para o próximo incompleto.
+    LaunchedEffect(workout.exercises) {
+        val current = workout.exercises
+            .filter { it.isComplete }
+            .map { it.planExerciseId }
+            .toSet()
+        val previous = knownCompleted
+        knownCompleted = current
+        if (previous == null) return@LaunchedEffect
+        val newlyCompleted = current - previous
+        if (newlyCompleted.isEmpty()) return@LaunchedEffect
+        val completedIndex = workout.exercises.indexOfFirst {
+            it.planExerciseId in newlyCompleted
+        }
+        if (completedIndex < 0) return@LaunchedEffect
+        val nextIndex = (completedIndex + 1..workout.exercises.lastIndex).firstOrNull {
+            !workout.exercises[it].isComplete
+        }
+        if (nextIndex != null) {
+            delay(450)
+            listState.animateScrollToItem(nextIndex)
+        }
+    }
 
     BackHandler { showExitDialog = true }
 
@@ -157,6 +186,7 @@ fun WorkoutScreen(
             }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(
                     start = 20.dp,
