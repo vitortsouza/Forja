@@ -393,7 +393,9 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     sessionCount = ui.progress.totalWorkouts,
                     profile = ui.profile,
                     cloudBackup = ui.cloudBackup,
+                    autoFinishWorkout = ui.autoFinishWorkout,
                     onDefaultRest = vm::setDefaultRest,
+                    onAutoFinish = vm::setAutoFinishWorkout,
                     onReminders = vm::setReminders,
                     onEditProfile = {
                         editingProfile = true
@@ -428,6 +430,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                         WorkoutScreen(
                             ui = ui,
                             workout = workout,
+                            autoFinish = ui.autoFinishWorkout,
                             onToggleSet = vm::toggleSet,
                             onUpdateSet = vm::updateSetInput,
                             onSetType = vm::setSetType,
@@ -484,6 +487,52 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                 }
             }
         }
+    }
+
+    val summary = ui.summary
+    if (summary != null) {
+        AlertDialog(
+            onDismissRequest = vm::dismissSummary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    if (summary.kind == "stretch") "Alongamento concluído"
+                    else "Treino concluído"
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = summary.title,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text("Duração: ${formatDuration(summary.durationSeconds)}")
+                    Text("Exercícios: ${summary.exercises}")
+                    Text("Séries: ${summary.setsDone}/${summary.setsTotal}")
+                    if (summary.kind == "workout" && summary.volumeKg > 0) {
+                        Text("Volume: ${summary.volumeKg.toInt()} kg")
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val wasWorkout = summary.kind == "workout"
+                        vm.dismissSummary()
+                        if (wasWorkout) screen = AppScreen.STRETCH
+                    }
+                ) {
+                    Text(if (summary.kind == "workout") "Alongar agora" else "Fechar")
+                }
+            },
+            dismissButton = if (summary.kind == "workout") {
+                { TextButton(onClick = vm::dismissSummary) { Text("Fechar") } }
+            } else {
+                null
+            }
+        )
     }
 
     val target = addToPlanExercise
@@ -551,6 +600,12 @@ private fun LoadErrorScreen(message: String, onRetry: () -> Unit) {
             }
         }
     }
+}
+
+private fun formatDuration(totalSeconds: Int): String {
+    val minutes = totalSeconds / 60
+    val seconds = totalSeconds % 60
+    return if (minutes > 0) "${minutes} min ${seconds}s" else "${seconds}s"
 }
 
 private fun similarExercises(

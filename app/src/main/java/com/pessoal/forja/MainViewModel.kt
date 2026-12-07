@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.pessoal.forja.data.AppPreferences
 import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.CardioSessionEntity
 import com.pessoal.forja.data.CloudBackup
@@ -28,6 +29,7 @@ import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.StretchEntity
 import com.pessoal.forja.data.StretchRoutineEntity
 import com.pessoal.forja.data.StretchSessionEntity
+import com.pessoal.forja.data.StretchSessionStore
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.data.WorkoutSessionEntity
 import com.pessoal.forja.media.MediaDownloadProgress
@@ -114,6 +116,7 @@ data class StretchSessionUi(
     val remainingSeconds: Int = 30,
     val running: Boolean = true,
     val completedCount: Int = 0,
+    val startedAt: Long = System.currentTimeMillis(),
     val onBreak: Boolean = false,
     val breakTotal: Int = 5,
     val breakRemaining: Int = 0,
@@ -124,6 +127,16 @@ data class StretchSessionUi(
     val currentSeconds: Int get() = durations.getOrElse(index) { holdSeconds }
     val isLast: Boolean get() = index >= stretches.lastIndex
 }
+
+data class SessionSummaryUi(
+    val title: String,
+    val kind: String,
+    val durationSeconds: Int,
+    val setsDone: Int,
+    val setsTotal: Int,
+    val volumeKg: Double,
+    val exercises: Int
+)
 
 data class AppUiState(
     val loading: Boolean = true,
@@ -155,7 +168,9 @@ data class AppUiState(
     val stretchSession: StretchSessionUi? = null,
     val cardio: List<CardioSessionEntity> = emptyList(),
     val dataHealth: DataHealth? = null,
-    val cloudBackup: CloudBackupUi = CloudBackupUi()
+    val cloudBackup: CloudBackupUi = CloudBackupUi(),
+    val autoFinishWorkout: Boolean = true,
+    val summary: SessionSummaryUi? = null
 ) {
     val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
     val completedCount: Int get() = days.count { it.dayIndex in completedDays }
@@ -165,7 +180,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = GymRepository(application.applicationContext)
     private val _uiState = MutableStateFlow(
-        AppUiState(cloudBackup = CloudBackup.load(application.applicationContext))
+        AppUiState(
+            cloudBackup = CloudBackup.load(application.applicationContext),
+            autoFinishWorkout = AppPreferences.autoFinishWorkout(application.applicationContext)
+        )
     )
     val uiState = _uiState.asStateFlow()
     private var stretchJob: Job? = null
@@ -189,10 +207,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         refresh()
+        restoreStretchSession()
         observeRestTimer()
         observeMediaDownload()
         runCatching { AutoBackup.schedule(getApplication()) }
         runCatching { CloudBackup.schedule(getApplication()) }
+    }
+
+    fun setAutoFinishWorkout(enabled: Boolean) {
+        AppPreferences.setAutoFinishWorkout(getApplication(), enabled)
+        _uiState.update { it.copy(autoFinishWorkout = enabled) }
+    }
+
+    fun dismissSummary() {
+        _uiState.update { it.copy(summary = null) }
+    }
+
+    private fun buildWorkoutSummary(workout: WorkoutUi): SessionSummaryUi {
+        val completedSets = workout.exercises
+            .flatMap { it.setsData }
+            .filter { it.completed }
+        val volume = completedSets.sumOf { parseWeight(it.weight) * parseReps(it.reps) }
+        return SessionSummaryUi(
+            title = workout.title,
+            kind = "workout",
+            durationSeconds = ((System.currentTimeMillis() - workout.startedAt) / 1000L)
+                .toInt().coerceAtLeast(0),
+            setsDone = workout.doneSets,
+            setsTotal = workout.totalSets,
+            volumeKg = volume,
+            exercises = workout.exercises.count { it.isComplete }
+        )
     }
 
     fun refresh() {
@@ -718,6 +763,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val state = _uiState.value
         val workout = state.workout ?: return
         if (state.saving) return
+        val summary = buildWorkoutSummary(workout)
 
         val plannedDay = if (workout.dayId > 0) {
             state.days.firstOrNull { it.id == workout.dayId }
@@ -739,6 +785,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         saving = false,
                         workout = null,
+                        summary = summary,
                         week = data.week,
                         cycle = data.cycle,
                         days = data.days,
@@ -765,6 +812,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         saving = false,
                         workout = null,
+                        summary = summary,
                         week = data.week,
                         cycle = data.cycle,
                         days = data.days,
@@ -995,6 +1043,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private suspend fun applyImportedBackup() {
         RestTimerService.dismiss(getApplication())
         StretchTimerService.stop(getApplication())
+        StretchSessionStore.clear(getApplication())
         stretchJob?.cancel()
         val data = repository.loadDashboard()
         val library = repository.loadLibrary()
@@ -1168,6 +1217,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 )
             }
+            _uiState.value.stretchSession?.let(::persistStretch)
             StretchTimerService.start(getApplication(), routine.title)
             playStretchBeep()
             runStretchTimer()
@@ -1240,6 +1290,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 running = true
             )
         }
+        _uiState.value.stretchSession?.let(::persistStretch)
         playStretchBeep()
     }
 
@@ -1255,6 +1306,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 running = true
             )
         }
+        _uiState.value.stretchSession?.let(::persistStretch)
         playStretchBeep()
     }
 
@@ -1287,6 +1339,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 endsAtElapsed = now + seconds * 1000L
             )
         }
+        _uiState.value.stretchSession?.let(::persistStretch)
     }
 
     fun toggleStretchPause() {
@@ -1318,14 +1371,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+        _uiState.value.stretchSession?.let(::persistStretch)
     }
 
     fun finishStretchSession(completed: Int? = null) {
         val session = _uiState.value.stretchSession ?: return
         stretchJob?.cancel()
         StretchTimerService.stop(getApplication())
+        StretchSessionStore.clear(getApplication())
+        val done = (completed ?: session.completedCount).coerceAtMost(session.stretches.size)
+        val summary = SessionSummaryUi(
+            title = session.routineTitle,
+            kind = "stretch",
+            durationSeconds = ((System.currentTimeMillis() - session.startedAt) / 1000L)
+                .toInt().coerceAtLeast(0),
+            setsDone = done,
+            setsTotal = session.stretches.size,
+            volumeKg = 0.0,
+            exercises = session.stretches.size
+        )
         viewModelScope.launch {
-            val done = completed ?: session.completedCount
             repository.finishStretchSession(
                 sessionId = session.sessionId,
                 completed = done,
@@ -1340,14 +1405,76 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     stretchSessions = sessions,
                     stretchStreak = streak,
                     progress = progress,
+                    summary = summary,
                     message = "Alongamento salvo."
                 )
             }
         }
     }
 
+    /** Restaura o rascunho salvo se o Android encerrou o processo no meio da rotina. */
+    private fun restoreStretchSession() {
+        val saved = StretchSessionStore.load(getApplication()) ?: return
+        val age = System.currentTimeMillis() - saved.savedAt
+        if (age > MAX_SAVED_STRETCH_AGE_MILLIS || age < 0) {
+            StretchSessionStore.clear(getApplication())
+            return
+        }
+        viewModelScope.launch {
+            val all = repository.loadStretches()
+            val stretches = saved.stretchIds.mapNotNull { id -> all.firstOrNull { it.id == id } }
+            if (stretches.size != saved.stretchIds.size || stretches.isEmpty()) {
+                StretchSessionStore.clear(getApplication())
+                return@launch
+            }
+            if (_uiState.value.stretchSession != null) return@launch
+            _uiState.update {
+                it.copy(
+                    stretchSession = StretchSessionUi(
+                        sessionId = saved.sessionId,
+                        routineTitle = saved.routineTitle,
+                        stretches = stretches,
+                        holdSeconds = saved.holdSeconds,
+                        durations = saved.durations,
+                        index = saved.index.coerceAtMost(stretches.lastIndex),
+                        remainingSeconds = saved.remainingSeconds,
+                        running = false,
+                        completedCount = saved.completedCount,
+                        startedAt = saved.startedAt,
+                        onBreak = saved.onBreak,
+                        breakRemaining = saved.remainingSeconds,
+                        breakTotal = BREAK_SECONDS
+                    )
+                )
+            }
+            StretchTimerService.start(getApplication(), saved.routineTitle)
+            runStretchTimer()
+        }
+    }
+
+    private fun persistStretch(session: StretchSessionUi) {
+        StretchSessionStore.save(
+            context = getApplication(),
+            sessionId = session.sessionId,
+            routineTitle = session.routineTitle,
+            stretchIds = session.stretches.map { it.id },
+            durations = session.durations,
+            holdSeconds = session.holdSeconds,
+            index = session.index,
+            completedCount = session.completedCount,
+            remainingSeconds = if (session.onBreak) {
+                session.breakRemaining.coerceAtLeast(1)
+            } else {
+                session.remainingSeconds.coerceAtLeast(1)
+            },
+            onBreak = session.onBreak,
+            startedAt = session.startedAt
+        )
+    }
+
     private companion object {
         const val BREAK_SECONDS = 5
+        const val MAX_SAVED_STRETCH_AGE_MILLIS = 12L * 60L * 60L * 1000L
     }
 
     fun createCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {

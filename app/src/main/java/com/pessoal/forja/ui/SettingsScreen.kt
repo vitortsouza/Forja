@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -56,7 +58,9 @@ fun SettingsScreen(
     sessionCount: Int,
     profile: UserProfileEntity,
     cloudBackup: CloudBackupUi,
+    autoFinishWorkout: Boolean,
     onDefaultRest: (Int) -> Unit,
+    onAutoFinish: (Boolean) -> Unit,
     onReminders: (Boolean, Int, Int, String) -> Unit,
     onEditProfile: () -> Unit,
     onDownloadMedia: () -> Unit,
@@ -206,6 +210,28 @@ fun SettingsScreen(
                         label = { Text("${seconds}s") }
                     )
                 }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        SettingsCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "CONCLUIR AUTOMATICAMENTE",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "Encerra o treino quando todas as séries de trabalho forem marcadas.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Switch(checked = autoFinishWorkout, onCheckedChange = onAutoFinish)
             }
         }
 

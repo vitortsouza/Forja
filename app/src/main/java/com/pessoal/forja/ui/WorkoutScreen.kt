@@ -70,6 +70,7 @@ import kotlinx.coroutines.delay
 fun WorkoutScreen(
     ui: AppUiState,
     workout: WorkoutUi,
+    autoFinish: Boolean,
     onToggleSet: (Long, Int) -> Unit,
     onUpdateSet: (Long, Int, String, String) -> Unit,
     onSetType: (Long, Int, String) -> Unit,
@@ -107,6 +108,18 @@ fun WorkoutScreen(
             delay(450)
             listState.animateScrollToItem(nextIndex)
         }
+    }
+
+    // Conclusão automática: considera apenas séries de trabalho e espera um
+    // instante para o usuário ver o último check.
+    val workSets = workout.exercises
+        .flatMap { it.setsData }
+        .filter { it.setType != "aquecimento" }
+    val workComplete = workSets.isNotEmpty() && workSets.all { it.completed }
+    LaunchedEffect(workout.sessionId, workComplete, autoFinish) {
+        if (!autoFinish || !workComplete) return@LaunchedEffect
+        delay(1200)
+        if (workout.closesCycle) showCycleDialog = true else onFinish()
     }
 
     BackHandler { showExitDialog = true }
