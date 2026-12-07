@@ -40,6 +40,8 @@ import com.pessoal.forja.media.MediaDownloadWorker
 import com.pessoal.forja.service.RestTimerService
 import com.pessoal.forja.widget.ForjaWidgetProvider
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -190,13 +192,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var tone: ToneGenerator? = null
     private var appliedReminderKey: String? = null
 
+    /**
+     * Ações da UI (salvar série, mover exercício, favoritar…) não podem
+     * derrubar o processo se o banco falhar. Toda corrotina de ação usa este
+     * handler: registra no diagnóstico e avisa o usuário.
+     */
+    private val actionErrorHandler = CoroutineExceptionHandler { _, error ->
+        Diagnostics.log(getApplication(), "ui_action", "falha ao executar ação", error)
+        _uiState.update {
+            it.copy(message = "Não foi possível concluir a ação. Tente novamente.")
+        }
+    }
+
+    private fun launchSafe(block: suspend CoroutineScope.() -> Unit): Job =
+        viewModelScope.launch(actionErrorHandler, block = block)
+
     private fun playStretchBeep() {
         try {
             tone?.release()
             val generator = ToneGenerator(AudioManager.STREAM_MUSIC, 70)
             tone = generator
             generator.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
-            viewModelScope.launch {
+            launchSafe {
                 delay(300)
                 generator.release()
                 if (tone === generator) tone = null
@@ -241,7 +258,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun refresh() {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update { it.copy(loading = true, loadError = null) }
             try {
                 val data = repository.loadDashboard()
@@ -316,7 +333,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loadDataHealth() {
-        viewModelScope.launch {
+        launchSafe {
             runCatching { repository.dataHealth() }
                 .onSuccess { health -> _uiState.update { it.copy(dataHealth = health) } }
                 .onFailure { error ->
@@ -332,7 +349,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun exportDiagnostics(uri: Uri) {
-        viewModelScope.launch {
+        launchSafe {
             val health = runCatching { repository.dataHealth() }.getOrNull()
             val summary = buildString {
                 appendLine("Forja ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
@@ -367,7 +384,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun saveManualWorkout(title: String, completedAt: Long, durationMinutes: Int) {
-        viewModelScope.launch {
+        launchSafe {
             repository.saveManualWorkout(title, completedAt, durationMinutes)
             val data = repository.loadDashboard()
             val progress = repository.loadProgress()
@@ -383,7 +400,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun saveCardio(item: CardioSessionEntity) {
-        viewModelScope.launch {
+        launchSafe {
             repository.saveCardio(item)
             val cardio = repository.loadCardio()
             val progress = repository.loadProgress()
@@ -394,7 +411,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun deleteCardio(id: Long) {
-        viewModelScope.launch {
+        launchSafe {
             repository.deleteCardio(id)
             val cardio = repository.loadCardio()
             val progress = repository.loadProgress()
@@ -460,7 +477,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun startWorkout() {
         val state = _uiState.value
         val day = state.nextDay ?: return
-        viewModelScope.launch {
+        launchSafe {
             val sessionId = repository.startSession(day, state.week, state.cycle)
             val exercises = day.exercises.map { row ->
                 val last = repository.lastSetForExercise(row.exerciseId)
@@ -524,7 +541,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _uiState.update { it.copy(message = "Escolha ao menos um exercício.") }
             return
         }
-        viewModelScope.launch {
+        launchSafe {
             val defaultRest = state.settings.defaultRestSeconds
             val exercises = selected.mapIndexed { index, exercise ->
                 val last = repository.lastSetForExercise(exercise.id)
@@ -654,7 +671,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             )
         }
-        viewModelScope.launch {
+        launchSafe {
             repository.addSetPlaceholder(
                 sessionId = workout.sessionId,
                 exerciseId = exercise.exerciseId,
@@ -684,7 +701,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 )
             }
-            viewModelScope.launch {
+            launchSafe {
                 repository.removeSet(workout.sessionId, exercise.exerciseId, setNumber)
             }
             return
@@ -708,7 +725,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             )
         }
-        viewModelScope.launch {
+        launchSafe {
             repository.saveSet(
                 sessionId = workout.sessionId,
                 exerciseId = exercise.exerciseId,
@@ -755,7 +772,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         RestTimerService.dismiss(getApplication())
         _uiState.update { it.copy(workout = null, rest = RestUi(), saving = false) }
         if (workout != null) {
-            viewModelScope.launch { repository.cancelSession(workout.sessionId) }
+            launchSafe { repository.cancelSession(workout.sessionId) }
         }
     }
 
@@ -773,7 +790,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (workout.dayId > 0 && plannedDay == null) {
             RestTimerService.dismiss(getApplication())
             _uiState.update { it.copy(saving = true, rest = RestUi()) }
-            viewModelScope.launch {
+            launchSafe {
                 val result = repository.finishOrphanSession(
                     sessionId = workout.sessionId,
                     week = workout.week,
@@ -804,7 +821,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(saving = true, rest = RestUi()) }
 
         if (workout.dayId <= 0) {
-            viewModelScope.launch {
+            launchSafe {
                 val result = repository.finishQuickSession(workout.sessionId)
                 val data = repository.loadDashboard()
                 val progress = repository.loadProgress()
@@ -828,7 +845,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         val day = plannedDay ?: return
-        viewModelScope.launch {
+        launchSafe {
             val result = repository.finishSession(
                 sessionId = workout.sessionId,
                 day = day,
@@ -855,7 +872,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openPlanEditor(dayId: Long) {
-        viewModelScope.launch {
+        launchSafe {
             val day = repository.planDay(dayId)
             _uiState.update { it.copy(planEditor = day) }
         }
@@ -867,7 +884,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updatePlanExercise(planExerciseId: Long, sets: Int, reps: String, restSeconds: Int) {
         val dayId = _uiState.value.planEditor?.id ?: return
-        viewModelScope.launch {
+        launchSafe {
             repository.updatePlanExercise(planExerciseId, sets, reps, restSeconds)
             refreshPlanEditor(dayId)
         }
@@ -875,7 +892,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun removePlanExercise(planExerciseId: Long) {
         val dayId = _uiState.value.planEditor?.id ?: return
-        viewModelScope.launch {
+        launchSafe {
             repository.removePlanExercise(planExerciseId)
             refreshPlanEditor(dayId)
         }
@@ -883,14 +900,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun movePlanExercise(planExerciseId: Long, targetIndex: Int) {
         val dayId = _uiState.value.planEditor?.id ?: return
-        viewModelScope.launch {
+        launchSafe {
             repository.movePlanExercise(dayId, planExerciseId, targetIndex)
             refreshPlanEditor(dayId)
         }
     }
 
     fun addExerciseToDay(dayId: Long, exerciseId: Long) {
-        viewModelScope.launch {
+        launchSafe {
             repository.addPlanExercise(dayId, exerciseId)
             refreshPlanEditor(dayId)
             _uiState.update { it.copy(message = "Exercício adicionado ao treino.") }
@@ -899,7 +916,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun replacePlanExercise(planExerciseId: Long, exerciseId: Long) {
         val dayId = _uiState.value.planEditor?.id ?: return
-        viewModelScope.launch {
+        launchSafe {
             repository.replacePlanExercise(planExerciseId, exerciseId)
             refreshPlanEditor(dayId)
         }
@@ -920,7 +937,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openExerciseStats(exerciseId: Long) {
-        viewModelScope.launch {
+        launchSafe {
             val history = repository.exerciseHistory(exerciseId)
             _uiState.update { it.copy(exerciseHistory = history, statsOpen = true) }
         }
@@ -931,7 +948,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openSession(sessionId: Long) {
-        viewModelScope.launch {
+        launchSafe {
             val detail = repository.sessionDetail(sessionId)
             _uiState.update { it.copy(sessionDetail = detail) }
         }
@@ -942,7 +959,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleFavorite(exerciseId: Long) {
-        viewModelScope.launch {
+        launchSafe {
             repository.toggleFavorite(exerciseId)
             val favorites = repository.favoriteIds()
             _uiState.update { it.copy(favorites = favorites) }
@@ -950,7 +967,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setReminders(enabled: Boolean, hour: Int, minute: Int, daysCsv: String) {
-        viewModelScope.launch {
+        launchSafe {
             repository.setReminders(enabled, hour, minute, daysCsv)
             val settings = repository.loadSettings()
             ReminderScheduler.apply(getApplication(), settings)
@@ -959,7 +976,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setDefaultRest(seconds: Int) {
-        viewModelScope.launch {
+        launchSafe {
             repository.setDefaultRest(seconds)
             val settings = repository.loadSettings()
             _uiState.update { it.copy(settings = settings) }
@@ -967,7 +984,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun saveProfile(profile: UserProfileEntity, regeneratePlan: Boolean) {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update { it.copy(saving = true) }
             repository.saveProfile(profile, regeneratePlan)
             val data = repository.loadDashboard()
@@ -992,7 +1009,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun regeneratePlan() {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update { it.copy(saving = true) }
             val count = repository.regeneratePlan()
             val data = repository.loadDashboard()
@@ -1020,7 +1037,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun exportBackup(uri: Uri) {
-        viewModelScope.launch {
+        launchSafe {
             try {
                 val count = repository.exportBackup(uri)
                 _uiState.update { it.copy(message = "Backup exportado ($count séries).") }
@@ -1033,7 +1050,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun importBackup(uri: Uri) {
-        viewModelScope.launch {
+        launchSafe {
             try {
                 val count = repository.importBackup(uri)
                 applyImportedBackup()
@@ -1116,7 +1133,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun testCloudBackup() {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update {
                 it.copy(cloudBackup = it.cloudBackup.copy(status = "Testando conexão…"))
             }
@@ -1129,7 +1146,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** [force] só deve ser true depois de o usuário confirmar o aviso de conflito. */
     fun uploadCloudBackup(force: Boolean = false) {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update {
                 it.copy(cloudBackup = it.cloudBackup.copy(status = "Enviando backup…"))
             }
@@ -1148,7 +1165,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun downloadCloudBackup() {
-        viewModelScope.launch {
+        launchSafe {
             _uiState.update {
                 it.copy(cloudBackup = it.cloudBackup.copy(status = "Baixando backup da nuvem…"))
             }
@@ -1202,11 +1219,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startStretchSession(routine: StretchRoutineEntity) {
-        viewModelScope.launch {
+        launchSafe {
             val steps = repository.routineSteps(routine)
             if (steps.isEmpty()) {
                 _uiState.update { it.copy(message = "Rotina sem exercícios.") }
-                return@launch
+                return@launchSafe
             }
             val stretches = steps.map { it.stretch }
             val durations = steps.map { it.seconds }
@@ -1234,7 +1251,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun runStretchTimer() {
         stretchJob?.cancel()
-        stretchJob = viewModelScope.launch {
+        stretchJob = launchSafe {
             while (isActive) {
                 val session = _uiState.value.stretchSession ?: break
                 if (!session.running) {
@@ -1398,7 +1415,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             volumeKg = 0.0,
             exercises = session.stretches.size
         )
-        viewModelScope.launch {
+        launchSafe {
             repository.finishStretchSession(
                 sessionId = session.sessionId,
                 completed = done,
@@ -1428,14 +1445,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             StretchSessionStore.clear(getApplication())
             return
         }
-        viewModelScope.launch {
+        launchSafe {
             val all = repository.loadStretches()
             val stretches = saved.stretchIds.mapNotNull { id -> all.firstOrNull { it.id == id } }
             if (stretches.size != saved.stretchIds.size || stretches.isEmpty()) {
                 StretchSessionStore.clear(getApplication())
-                return@launch
+                return@launchSafe
             }
-            if (_uiState.value.stretchSession != null) return@launch
+            if (_uiState.value.stretchSession != null) return@launchSafe
             _uiState.update {
                 it.copy(
                     stretchSession = StretchSessionUi(
@@ -1486,7 +1503,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun createCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
-        viewModelScope.launch {
+        launchSafe {
             repository.saveCustomRoutine(title, stretchIds, holdSeconds)
             val routines = repository.loadStretchRoutines()
             _uiState.update {
@@ -1496,7 +1513,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun deleteStretchRoutine(id: String) {
-        viewModelScope.launch {
+        launchSafe {
             repository.deleteStretchRoutine(id)
             val routines = repository.loadStretchRoutines()
             _uiState.update { it.copy(stretchRoutines = routines) }
@@ -1511,7 +1528,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun exportCsv(uri: Uri) {
-        viewModelScope.launch {
+        launchSafe {
             try {
                 val count = repository.exportCsv(uri)
                 _uiState.update { it.copy(message = "CSV exportado ($count treinos).") }
@@ -1526,7 +1543,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun observeRestTimer() {
-        viewModelScope.launch {
+        launchSafe {
             RestTimerService.state.collect { timer ->
                 _uiState.update {
                     it.copy(
@@ -1543,7 +1560,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun observeMediaDownload() {
-        viewModelScope.launch {
+        launchSafe {
             MediaDownloadState.progress.collect { progress ->
                 _uiState.update { it.copy(mediaDownload = progress) }
             }
