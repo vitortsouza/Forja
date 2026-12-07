@@ -15,7 +15,40 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v3
-      - name: Testes, lint e build
+      - name: Analise estatica, testes e lint
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+          ./gradlew detekt testDebugUnitTest lintDebug lintRelease assembleDebug --stacktrace
+      - name: Publica APK debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: forja-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+      - name: Gera APK de release
+        env:
+          FORJA_KEYSTORE_PATH: ${{ secrets.FORJA_KEYSTORE_PATH }}
+          FORJA_KEYSTORE_PASSWORD: ${{ secrets.FORJA_KEYSTORE_PASSWORD }}
+          FORJA_KEY_ALIAS: ${{ secrets.FORJA_KEY_ALIAS }}
+          FORJA_KEY_PASSWORD: ${{ secrets.FORJA_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace
+      - name: Publica APK de release
+        uses: actions/upload-artifact@v4
+        with:
+          name: forja-release
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

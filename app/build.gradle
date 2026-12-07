@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
+    id("io.gitlab.arturbosch.detekt")
 }
 
 android {
@@ -17,9 +18,26 @@ android {
         versionName = "1.9.0"
     }
 
+    // Assinatura opcional via ambiente: o build de desenvolvimento continua
+    // funcionando sem keystore e o CI assina quando os secrets existem.
+    def releaseKeystore = System.getenv("FORJA_KEYSTORE_PATH")
+    if (releaseKeystore != null) {
+        signingConfigs {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("FORJA_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("FORJA_KEY_ALIAS")
+                keyPassword System.getenv("FORJA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            if (releaseKeystore != null) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
@@ -46,6 +64,20 @@ android {
 
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    parallel = true
+    config.setFrom(rootProject.files("config/detekt/detekt.yml"))
+}
+
+tasks.withType(io.gitlab.arturbosch.detekt.Detekt).configureEach {
+    reports {
+        html.required.set(true)
+        xml.required.set(false)
+        txt.required.set(false)
+    }
 }
 
 dependencies {

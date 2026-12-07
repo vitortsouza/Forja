@@ -1,0 +1,35 @@
+# Configuração enxuta do Forja.
+# O objetivo é pegar erros reais (potential-bugs e coroutines) sem transformar
+# estilo em bloqueio de build. Regras de formatação/complexidade ficam para
+# quando houver um baseline dedicado.
+
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+comments:
+  active: false
+
+complexity:
+  active: false
+
+exceptions:
+  active: false
+
+naming:
+  active: false
+
+performance:
+  active: false
+
+style:
+  active: false
+
+coroutines:
+  active: true
+
+potential-bugs:
+  active: true
