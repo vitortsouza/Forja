@@ -34,8 +34,10 @@ RAM, reduza os heaps só para essa tarefa:
   -Dkotlin.daemon.jvmargs='-Xmx1024m'
 ```
 
-O `gradle.properties` do projeto usa `-Xmx3g`; o CI tem memória suficiente.
-Se o erro persistir, feche outros JVMs/IDE e verifique `free -m`.
+O `gradle.properties` do projeto usa `-Xmx2g` e `-Xmx1g` para o daemon Kotlin,
+valores que funcionam no WSL com pouca RAM (o release foi validado com 1536m).
+Se o erro persistir, feche outros JVMs/IDE e verifique `free -m`. O CI usa o
+padrão do runner e não precisa desses ajustes.
 
 ### Release assinado
 
