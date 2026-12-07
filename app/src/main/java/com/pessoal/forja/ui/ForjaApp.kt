@@ -414,7 +414,9 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     onSaveCloud = vm::saveCloudBackup,
                     onTestCloud = vm::testCloudBackup,
                     onUploadCloud = vm::uploadCloudBackup,
-                    onDownloadCloud = vm::downloadCloudBackup
+                    onDownloadCloud = vm::downloadCloudBackup,
+                    onLoadCloudVersions = vm::loadCloudVersions,
+                    onRestoreCloudVersion = vm::restoreCloudVersion
                 )
 
                 AppScreen.DATA_HEALTH -> DataHealthScreen(

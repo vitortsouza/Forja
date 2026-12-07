@@ -45,10 +45,13 @@ import androidx.core.content.ContextCompat
 import com.pessoal.forja.BuildConfig
 import com.pessoal.forja.data.AutoBackup
 import com.pessoal.forja.data.CloudBackupUi
+import com.pessoal.forja.data.RemoteBackupVersion
 import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.media.MediaDownloadProgress
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 @Composable
 fun SettingsScreen(
@@ -72,10 +75,14 @@ fun SettingsScreen(
     onSaveCloud: (String, String, String, Boolean, Boolean) -> Unit,
     onTestCloud: () -> Unit,
     onUploadCloud: (Boolean) -> Unit,
-    onDownloadCloud: () -> Unit
+    onDownloadCloud: () -> Unit,
+    onLoadCloudVersions: () -> Unit,
+    onRestoreCloudVersion: (String) -> Unit
 ) {
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
     var confirmCloudRestore by remember { mutableStateOf(false) }
+    var showVersions by remember { mutableStateOf(false) }
+    var pendingVersion by remember { mutableStateOf<RemoteBackupVersion?>(null) }
     var cloudEndpoint by remember { mutableStateOf(cloudBackup.endpoint) }
     var cloudToken by remember { mutableStateOf(cloudBackup.token) }
     var cloudBackupId by remember { mutableStateOf(cloudBackup.backupId) }
@@ -542,6 +549,17 @@ fun SettingsScreen(
                 }
             }
             Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    onLoadCloudVersions()
+                    showVersions = true
+                },
+                enabled = cloudBackup.configured,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Versões anteriores")
+            }
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = cloudBackup.status.ifBlank { cloudBackup.lastSyncLabel },
                 style = MaterialTheme.typography.bodySmall,
@@ -631,6 +649,76 @@ fun SettingsScreen(
         )
     }
 
+    if (showVersions) {
+        AlertDialog(
+            onDismissRequest = { showVersions = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Versões na nuvem") },
+            text = {
+                if (cloudBackup.versions.isEmpty()) {
+                    Text("Nenhuma versão disponível. Envie um backup primeiro.")
+                } else {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        cloudBackup.versions.forEach { version ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = versionLabel(version.uploadedAt),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Text(
+                                        text = "${(version.size / 1024).coerceAtLeast(1)} KB",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                TextButton(
+                                    onClick = {
+                                        pendingVersion = version
+                                        showVersions = false
+                                    }
+                                ) {
+                                    Text("Restaurar")
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showVersions = false }) { Text("Fechar") }
+            }
+        )
+    }
+
+    val version = pendingVersion
+    if (version != null) {
+        AlertDialog(
+            onDismissRequest = { pendingVersion = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Restaurar esta versão?") },
+            text = {
+                Text(
+                    "Isso substitui os dados atuais pelos de ${versionLabel(version.uploadedAt)}. " +
+                        "Uma cópia local de segurança é criada antes de importar."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingVersion = null
+                        onRestoreCloudVersion(version.name)
+                    }
+                ) {
+                    Text("Restaurar", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingVersion = null }) { Text("Cancelar") }
+            }
+        )
+    }
+
     if (confirmCloudRestore) {
         AlertDialog(
             onDismissRequest = { confirmCloudRestore = false },
@@ -660,6 +748,13 @@ fun SettingsScreen(
         )
     }
 }
+
+private fun versionLabel(raw: String): String = runCatching {
+    val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.US)
+    parser.parse(raw)?.let { date ->
+        SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", Locale("pt", "BR")).format(date)
+    } ?: raw
+}.getOrDefault(raw)
 
 @Composable
 private fun SettingsCard(content: @Composable () -> Unit) {

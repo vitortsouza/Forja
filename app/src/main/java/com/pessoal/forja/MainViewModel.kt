@@ -1202,6 +1202,81 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun loadCloudVersions() {
+        launchSafe {
+            _uiState.update {
+                it.copy(cloudBackup = it.cloudBackup.copy(status = "Carregando versões…"))
+            }
+            val app = getApplication<Application>()
+            try {
+                val versions = CloudBackupSync.listVersions(app)
+                _uiState.update {
+                    it.copy(
+                        cloudBackup = it.cloudBackup.copy(
+                            versions = versions,
+                            status = if (versions.isEmpty()) {
+                                "Nenhuma versão anterior na nuvem."
+                            } else {
+                                "${versions.size} versões disponíveis."
+                            }
+                        )
+                    )
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Diagnostics.log(app, "cloud_backup", "falha ao listar versões", error)
+                val message = "Falha ao listar versões: ${cloudErrorMessage(error)}"
+                CloudBackup.markStatus(app, message)
+                _uiState.update {
+                    it.copy(cloudBackup = CloudBackup.load(app), message = message)
+                }
+            }
+        }
+    }
+
+    fun restoreCloudVersion(name: String) {
+        launchSafe {
+            _uiState.update {
+                it.copy(
+                    cloudBackup = it.cloudBackup.copy(status = "Baixando versão anterior…")
+                )
+            }
+            val app = getApplication<Application>()
+            try {
+                val text = CloudBackupSync.restoreVersion(app, name)
+                val safety = withContext(Dispatchers.IO) {
+                    File(app.filesDir, "backup-antes-de-restaurar.json").apply {
+                        writeText(text)
+                    }
+                }
+                val count = repository.importBackupJson(text)
+                applyImportedBackup()
+                CloudBackup.markSynced(
+                    app,
+                    CloudBackupRules.sha256(text),
+                    "Versão restaurada em ${CloudBackup.formatDate(System.currentTimeMillis())}."
+                )
+                _uiState.update {
+                    it.copy(
+                        cloudBackup = CloudBackup.load(app),
+                        message = "Versão restaurada ($count séries). " +
+                            "Cópia de segurança: ${safety.name}"
+                    )
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Diagnostics.log(app, "cloud_backup", "falha ao restaurar versão", error)
+                val message = "Falha ao restaurar versão: ${cloudErrorMessage(error)}"
+                CloudBackup.markStatus(app, message)
+                _uiState.update {
+                    it.copy(cloudBackup = CloudBackup.load(app), message = message)
+                }
+            }
+        }
+    }
+
     private fun cloudErrorMessage(error: Throwable): String = when (error) {
         is CloudBackupException -> error.message ?: "Falha na nuvem."
         is JSONException -> "A nuvem devolveu um backup inválido."

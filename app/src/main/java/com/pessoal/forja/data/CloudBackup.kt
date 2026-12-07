@@ -8,6 +8,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -28,7 +29,8 @@ data class CloudBackupUi(
     val status: String = "",
     val lastSyncedAt: Long = 0L,
     val lastSyncedSha: String = "",
-    val conflict: Boolean = false
+    val conflict: Boolean = false,
+    val versions: List<RemoteBackupVersion> = emptyList()
 ) {
     val configured: Boolean get() = endpoint.isNotBlank() && token.isNotBlank()
     val lastSyncLabel: String
@@ -211,13 +213,21 @@ data class RemoteBackup(
     val uploadedAt: String
 )
 
+data class RemoteBackupVersion(
+    val name: String,
+    val size: Long,
+    val uploadedAt: String
+)
+
 class CloudBackupClient(
     private val endpoint: String,
     private val token: String
 ) {
     private val base = endpoint.trimEnd('/')
 
-    fun health() {
+    fun health() = retrying { healthOnce() }
+
+    private fun healthOnce() {
         val connection = open("GET", "/v1/health", null)
         try {
             val code = connection.responseCode
@@ -227,7 +237,9 @@ class CloudBackupClient(
         }
     }
 
-    fun head(backupId: String): RemoteBackup? {
+    fun head(backupId: String): RemoteBackup? = retrying { headOnce(backupId) }
+
+    private fun headOnce(backupId: String): RemoteBackup? {
         val connection = open("HEAD", latestPath(backupId), null)
         try {
             val code = connection.responseCode
@@ -242,7 +254,10 @@ class CloudBackupClient(
         }
     }
 
-    fun upload(backupId: String, json: String): RemoteBackup {
+    fun upload(backupId: String, json: String): RemoteBackup =
+        retrying { uploadOnce(backupId, json) }
+
+    private fun uploadOnce(backupId: String, json: String): RemoteBackup {
         val bytes = json.toByteArray(Charsets.UTF_8)
         if (bytes.size > MAX_BYTES) {
             throw CloudBackupException("O backup passou do limite de 30 MB.", permanent = true)
@@ -263,7 +278,9 @@ class CloudBackupClient(
         }
     }
 
-    fun download(backupId: String): String {
+    fun download(backupId: String): String = retrying { downloadOnce(backupId) }
+
+    private fun downloadOnce(backupId: String): String {
         val connection = open("GET", latestPath(backupId), null)
         try {
             val code = connection.responseCode
@@ -278,8 +295,74 @@ class CloudBackupClient(
         }
     }
 
+    fun listVersions(backupId: String): List<RemoteBackupVersion> = retrying {
+        val connection = open("GET", versionsPath(backupId), null)
+        try {
+            val code = connection.responseCode
+            if (code !in 200..299) throw error(connection, code)
+            val root = JSONObject(
+                readBody(connection, MAX_VERSIONS_BYTES).toString(Charsets.UTF_8)
+            )
+            val array = root.optJSONArray("versions") ?: JSONArray()
+            (0 until array.length()).mapNotNull { index ->
+                val item = array.optJSONObject(index) ?: return@mapNotNull null
+                val name = item.optString("name")
+                if (!VERSION_NAME_PATTERN.matches(name)) return@mapNotNull null
+                RemoteBackupVersion(
+                    name = name,
+                    size = item.optLong("size"),
+                    uploadedAt = item.optString("uploadedAt")
+                )
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    fun downloadVersion(backupId: String, name: String): String = retrying {
+        if (!VERSION_NAME_PATTERN.matches(name)) {
+            throw CloudBackupException("Versão de backup inválida.", permanent = true)
+        }
+        val connection = open("GET", versionPath(backupId, name), null)
+        try {
+            val code = connection.responseCode
+            if (code !in 200..299) throw error(connection, code)
+            val bytes = readBody(connection, MAX_BYTES + 1)
+            if (bytes.size > MAX_BYTES) {
+                throw CloudBackupException("O backup da nuvem passou de 30 MB.", permanent = true)
+            }
+            bytes.toString(Charsets.UTF_8)
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    /** Repete falhas transitórias (rede e 5xx) com backoff; 4xx continua imediato. */
+    private fun <T> retrying(block: () -> T): T {
+        var lastError: Throwable? = null
+        repeat(MAX_ATTEMPTS) { attempt ->
+            try {
+                return block()
+            } catch (error: CloudBackupException) {
+                lastError = error
+                if (error.permanent || attempt == MAX_ATTEMPTS - 1) throw error
+            } catch (error: IOException) {
+                lastError = error
+                if (attempt == MAX_ATTEMPTS - 1) throw error
+            }
+            Thread.sleep(800L * (attempt + 1) * (attempt + 1))
+        }
+        throw lastError ?: CloudBackupException("Falha de rede inesperada.")
+    }
+
     private fun latestPath(backupId: String): String =
         "/v1/backups/${backupId.trim()}/latest"
+
+    private fun versionsPath(backupId: String): String =
+        "/v1/backups/${backupId.trim()}/versions"
+
+    private fun versionPath(backupId: String, name: String): String =
+        "/v1/backups/${backupId.trim()}/versions/$name"
 
     private fun open(method: String, path: String, bodySize: Int?): HttpURLConnection {
         val connection = URL(base + path).openConnection() as HttpURLConnection
@@ -340,6 +423,9 @@ class CloudBackupClient(
 
     private companion object {
         const val MAX_BYTES = 30_000_000
+        const val MAX_VERSIONS_BYTES = 256_000
+        const val MAX_ATTEMPTS = 3
+        val VERSION_NAME_PATTERN = Regex("[0-9]{13}-[a-z0-9]{1,16}\\.json")
     }
 }
 
@@ -396,6 +482,24 @@ object CloudBackupSync {
         )
         "Backup enviado (${export.setCount} séries)."
     }
+
+    suspend fun listVersions(context: Context): List<RemoteBackupVersion> =
+        withContext(Dispatchers.IO) {
+            val ui = CloudBackup.load(context)
+            CloudBackupRules.validate(ui.endpoint, ui.token, ui.backupId)?.let {
+                throw CloudBackupException(it, permanent = true)
+            }
+            CloudBackupClient(ui.endpoint, ui.token).listVersions(ui.backupId)
+        }
+
+    suspend fun restoreVersion(context: Context, name: String): String =
+        withContext(Dispatchers.IO) {
+            val ui = CloudBackup.load(context)
+            CloudBackupRules.validate(ui.endpoint, ui.token, ui.backupId)?.let {
+                throw CloudBackupException(it, permanent = true)
+            }
+            CloudBackupClient(ui.endpoint, ui.token).downloadVersion(ui.backupId, name)
+        }
 
     /** Baixa o JSON. Quem chama deve criar um backup local antes de importar. */
     suspend fun download(context: Context): String = withContext(Dispatchers.IO) {
