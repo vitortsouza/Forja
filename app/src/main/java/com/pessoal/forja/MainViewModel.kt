@@ -56,128 +56,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Locale
 
-data class SetEntry(
-    val number: Int,
-    val weight: String = "",
-    val reps: String = "",
-    val completed: Boolean = false,
-    val setType: String = "normal",
-    val rpe: String = "",
-    val notes: String = ""
-)
-
-data class ActiveExercise(
-    val planExerciseId: Long,
-    val exerciseId: Long,
-    val name: String,
-    val muscleGroup: String,
-    val equipment: String,
-    val sets: Int,
-    val reps: String,
-    val isCardio: Boolean,
-    val measureMode: String,
-    val restSeconds: Int,
-    val setsData: List<SetEntry> = emptyList(),
-    val progression: String? = null
-) {
-    val isComplete: Boolean get() = setsData.isNotEmpty() && setsData.all { it.completed }
-    val completedSets: Set<Int> get() = setsData.filter { it.completed }.map { it.number }.toSet()
-}
-
-data class WorkoutUi(
-    val sessionId: Long,
-    val dayId: Long,
-    val letter: String,
-    val title: String,
-    val tip: String,
-    val week: Int,
-    val cycle: Int,
-    val startedAt: Long,
-    val exercises: List<ActiveExercise>,
-    val closesCycle: Boolean = false
-) {
-    val totalSets: Int get() = exercises.sumOf { it.setsData.size }
-    val doneSets: Int get() = exercises.sumOf { it.setsData.count { set -> set.completed } }
-    val isComplete: Boolean get() = totalSets > 0 && doneSets >= totalSets
-}
-
-data class RestUi(
-    val visible: Boolean = false,
-    val remainingSeconds: Int = 60,
-    val totalSeconds: Int = 60,
-    val finished: Boolean = false
-)
-
-data class StretchSessionUi(
-    val sessionId: Long,
-    val routineTitle: String,
-    val stretches: List<StretchEntity>,
-    val holdSeconds: Int,
-    val durations: List<Int> = emptyList(),
-    val index: Int = 0,
-    val remainingSeconds: Int = 30,
-    val running: Boolean = true,
-    val completedCount: Int = 0,
-    val startedAt: Long = System.currentTimeMillis(),
-    val onBreak: Boolean = false,
-    val breakTotal: Int = 5,
-    val breakRemaining: Int = 0,
-    val endsAtElapsed: Long = 0L,
-    val breakEndsAtElapsed: Long = 0L
-) {
-    val current: StretchEntity? get() = stretches.getOrNull(index)
-    val currentSeconds: Int get() = durations.getOrElse(index) { holdSeconds }
-    val isLast: Boolean get() = index >= stretches.lastIndex
-}
-
-data class SessionSummaryUi(
-    val title: String,
-    val kind: String,
-    val durationSeconds: Int,
-    val setsDone: Int,
-    val setsTotal: Int,
-    val volumeKg: Double,
-    val exercises: Int
-)
-
-data class AppUiState(
-    val loading: Boolean = true,
-    val loadError: String? = null,
-    val week: Int = 1,
-    val cycle: Int = 1,
-    val days: List<DaySummary> = emptyList(),
-    val completedDays: Set<Int> = emptySet(),
-    val history: List<WorkoutSessionEntity> = emptyList(),
-    val workout: WorkoutUi? = null,
-    val rest: RestUi = RestUi(),
-    val saving: Boolean = false,
-    val message: String? = null,
-    val library: List<ExerciseEntity> = emptyList(),
-    val favorites: Set<Long> = emptySet(),
-    val progress: ProgressData = ProgressData(0, 0, 0.0, emptyList(), emptyList()),
-    val settings: SettingsData = SettingsData(60, "kg"),
-    val sessionDetail: SessionDetail? = null,
-    val mediaDownload: MediaDownloadProgress = MediaDownloadProgress(),
-    val profile: UserProfileEntity = UserProfileEntity(),
-    val onboardingDone: Boolean = true,
-    val planEditor: DaySummary? = null,
-    val exerciseHistory: List<SetRecordEntity> = emptyList(),
-    val statsOpen: Boolean = false,
-    val stretches: List<StretchEntity> = emptyList(),
-    val stretchRoutines: List<StretchRoutineEntity> = emptyList(),
-    val stretchSessions: List<StretchSessionEntity> = emptyList(),
-    val stretchStreak: Int = 0,
-    val stretchSession: StretchSessionUi? = null,
-    val cardio: List<CardioSessionEntity> = emptyList(),
-    val dataHealth: DataHealth? = null,
-    val cloudBackup: CloudBackupUi = CloudBackupUi(),
-    val autoFinishWorkout: Boolean = true,
-    val summary: SessionSummaryUi? = null
-) {
-    val nextDay: DaySummary? get() = days.firstOrNull { it.dayIndex !in completedDays }
-    val completedCount: Int get() = days.count { it.dayIndex in completedDays }
-}
-
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = GymRepository(application.applicationContext)
@@ -188,8 +66,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     )
     val uiState = _uiState.asStateFlow()
-    private var stretchJob: Job? = null
-    private var tone: ToneGenerator? = null
     private var appliedReminderKey: String? = null
 
     /**
@@ -207,24 +83,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun launchSafe(block: suspend CoroutineScope.() -> Unit): Job =
         viewModelScope.launch(actionErrorHandler, block = block)
 
-    private fun playStretchBeep() {
-        try {
-            tone?.release()
-            val generator = ToneGenerator(AudioManager.STREAM_MUSIC, 70)
-            tone = generator
-            generator.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
-            launchSafe {
-                delay(300)
-                generator.release()
-                if (tone === generator) tone = null
-            }
-        } catch (_: Throwable) {
-        }
-    }
+    private val stretchController = StretchSessionController(
+        app = getApplication(),
+        repository = repository,
+        state = _uiState,
+        scope = viewModelScope,
+        errorHandler = actionErrorHandler
+    )
 
     init {
         refresh()
-        restoreStretchSession()
+        stretchController.restore()
         observeRestTimer()
         observeMediaDownload()
         runCatching { AutoBackup.schedule(getApplication()) }
@@ -1067,9 +936,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun applyImportedBackup() {
         RestTimerService.dismiss(getApplication())
-        StretchTimerService.stop(getApplication())
-        StretchSessionStore.clear(getApplication())
-        stretchJob?.cancel()
+        stretchController.discard()
         val data = repository.loadDashboard()
         val library = repository.loadLibrary()
         val favorites = repository.favoriteIds()
@@ -1293,289 +1160,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         else -> "Erro inesperado ao processar o arquivo."
     }
 
-    fun startStretchSession(routine: StretchRoutineEntity) {
-        launchSafe {
-            val steps = repository.routineSteps(routine)
-            if (steps.isEmpty()) {
-                _uiState.update { it.copy(message = "Rotina sem exercícios.") }
-                return@launchSafe
-            }
-            val stretches = steps.map { it.stretch }
-            val durations = steps.map { it.seconds }
-            val sessionId = repository.startStretchSession(routine, stretches.size)
-            val firstSeconds = durations.firstOrNull() ?: routine.holdSeconds
-            _uiState.update {
-                it.copy(
-                    stretchSession = StretchSessionUi(
-                        sessionId = sessionId,
-                        routineTitle = routine.title,
-                        stretches = stretches,
-                        holdSeconds = routine.holdSeconds,
-                        durations = durations,
-                        remainingSeconds = firstSeconds,
-                        endsAtElapsed = SystemClock.elapsedRealtime() + firstSeconds * 1000L
-                    )
-                )
-            }
-            _uiState.value.stretchSession?.let(::persistStretch)
-            StretchTimerService.start(getApplication(), routine.title)
-            playStretchBeep()
-            runStretchTimer()
-        }
-    }
+    fun startStretchSession(routine: StretchRoutineEntity) = stretchController.start(routine)
 
-    private fun runStretchTimer() {
-        stretchJob?.cancel()
-        stretchJob = launchSafe {
-            while (isActive) {
-                val session = _uiState.value.stretchSession ?: break
-                if (!session.running) {
-                    delay(200)
-                    continue
-                }
-                val now = SystemClock.elapsedRealtime()
-                if (session.onBreak) {
-                    val remaining = secondsUntil(session.breakEndsAtElapsed, now)
-                    if (remaining > 0) {
-                        if (remaining != session.breakRemaining) {
-                            updateStretchSession { it.copy(breakRemaining = remaining) }
-                        }
-                        delay(200)
-                    } else {
-                        startNextStretch()
-                    }
-                } else {
-                    val remaining = secondsUntil(session.endsAtElapsed, now)
-                    if (remaining > 0) {
-                        if (remaining != session.remainingSeconds) {
-                            updateStretchSession { it.copy(remainingSeconds = remaining) }
-                        }
-                        delay(200)
-                    } else {
-                        advanceStretch()
-                    }
-                }
-            }
-        }
-    }
+    fun skipStretch() = stretchController.skip()
 
-    private fun secondsUntil(deadline: Long, now: Long): Int {
-        if (deadline <= 0L) return 0
-        return (((deadline - now) + 999L) / 1000L).toInt().coerceAtLeast(0)
-    }
+    fun skipStretchBreak() = stretchController.skipBreak()
 
-    /**
-     * Encerra a posição atual e entra na pausa de [BREAK_SECONDS] segundos,
-     * já exibindo o próximo alongamento. Pular não conta como concluído.
-     */
-    private fun advanceStretch(countAsCompleted: Boolean = true) {
-        val session = _uiState.value.stretchSession ?: return
-        val completed = session.completedCount + if (countAsCompleted) 1 else 0
-        if (session.isLast) {
-            finishStretchSession(completed)
-            return
-        }
-        val nextIndex = session.index + 1
-        val nextSeconds = session.durations.getOrElse(nextIndex) { session.holdSeconds }
-        val now = SystemClock.elapsedRealtime()
-        updateStretchSession {
-            it.copy(
-                index = nextIndex,
-                completedCount = completed,
-                onBreak = true,
-                breakRemaining = BREAK_SECONDS,
-                breakTotal = BREAK_SECONDS,
-                breakEndsAtElapsed = now + BREAK_SECONDS * 1000L,
-                remainingSeconds = nextSeconds,
-                running = true
-            )
-        }
-        _uiState.value.stretchSession?.let(::persistStretch)
-        playStretchBeep()
-    }
+    fun previousStretch() = stretchController.previous()
 
-    private fun startNextStretch() {
-        val session = _uiState.value.stretchSession ?: return
-        val seconds = session.currentSeconds
-        updateStretchSession {
-            it.copy(
-                onBreak = false,
-                breakRemaining = 0,
-                remainingSeconds = seconds,
-                endsAtElapsed = SystemClock.elapsedRealtime() + seconds * 1000L,
-                running = true
-            )
-        }
-        _uiState.value.stretchSession?.let(::persistStretch)
-        playStretchBeep()
-    }
+    fun toggleStretchPause() = stretchController.togglePause()
 
-    fun skipStretch() {
-        advanceStretch(countAsCompleted = false)
-    }
-
-    /** Encerra a pausa antes dos 5 segundos. */
-    fun skipStretchBreak() {
-        val session = _uiState.value.stretchSession ?: return
-        if (session.onBreak) startNextStretch()
-    }
-
-    fun previousStretch() {
-        val now = SystemClock.elapsedRealtime()
-        updateStretchSession { session ->
-            val newIndex = if (session.onBreak) {
-                session.index
-            } else {
-                (session.index - 1).coerceAtLeast(0)
-            }
-            val seconds = session.durations.getOrElse(newIndex) { session.holdSeconds }
-            session.copy(
-                index = newIndex,
-                remainingSeconds = seconds,
-                completedCount = (session.completedCount - 1).coerceAtLeast(0),
-                onBreak = false,
-                breakRemaining = 0,
-                running = true,
-                endsAtElapsed = now + seconds * 1000L
-            )
-        }
-        _uiState.value.stretchSession?.let(::persistStretch)
-    }
-
-    fun toggleStretchPause() {
-        val now = SystemClock.elapsedRealtime()
-        updateStretchSession { session ->
-            if (session.running) {
-                if (session.onBreak) {
-                    session.copy(
-                        running = false,
-                        breakRemaining = secondsUntil(session.breakEndsAtElapsed, now)
-                    )
-                } else {
-                    session.copy(
-                        running = false,
-                        remainingSeconds = secondsUntil(session.endsAtElapsed, now)
-                    )
-                }
-            } else {
-                if (session.onBreak) {
-                    session.copy(
-                        running = true,
-                        breakEndsAtElapsed = now + session.breakRemaining * 1000L
-                    )
-                } else {
-                    session.copy(
-                        running = true,
-                        endsAtElapsed = now + session.remainingSeconds * 1000L
-                    )
-                }
-            }
-        }
-        _uiState.value.stretchSession?.let(::persistStretch)
-    }
-
-    fun finishStretchSession(completed: Int? = null) {
-        val session = _uiState.value.stretchSession ?: return
-        stretchJob?.cancel()
-        StretchTimerService.stop(getApplication())
-        StretchSessionStore.clear(getApplication())
-        val done = (completed ?: session.completedCount).coerceAtMost(session.stretches.size)
-        val summary = SessionSummaryUi(
-            title = session.routineTitle,
-            kind = "stretch",
-            durationSeconds = ((System.currentTimeMillis() - session.startedAt) / 1000L)
-                .toInt().coerceAtLeast(0),
-            setsDone = done,
-            setsTotal = session.stretches.size,
-            volumeKg = 0.0,
-            exercises = session.stretches.size
-        )
-        launchSafe {
-            repository.finishStretchSession(
-                sessionId = session.sessionId,
-                completed = done,
-                total = session.stretches.size
-            )
-            val sessions = repository.stretchSessions()
-            val streak = repository.stretchStreak()
-            val progress = repository.loadProgress()
-            _uiState.update {
-                it.copy(
-                    stretchSession = null,
-                    stretchSessions = sessions,
-                    stretchStreak = streak,
-                    progress = progress,
-                    summary = summary,
-                    message = "Alongamento salvo."
-                )
-            }
-        }
-    }
-
-    /** Restaura o rascunho salvo se o Android encerrou o processo no meio da rotina. */
-    private fun restoreStretchSession() {
-        val saved = StretchSessionStore.load(getApplication()) ?: return
-        val age = System.currentTimeMillis() - saved.savedAt
-        if (age > MAX_SAVED_STRETCH_AGE_MILLIS || age < 0) {
-            StretchSessionStore.clear(getApplication())
-            return
-        }
-        launchSafe {
-            val all = repository.loadStretches()
-            val stretches = saved.stretchIds.mapNotNull { id -> all.firstOrNull { it.id == id } }
-            if (stretches.size != saved.stretchIds.size || stretches.isEmpty()) {
-                StretchSessionStore.clear(getApplication())
-                return@launchSafe
-            }
-            if (_uiState.value.stretchSession != null) return@launchSafe
-            _uiState.update {
-                it.copy(
-                    stretchSession = StretchSessionUi(
-                        sessionId = saved.sessionId,
-                        routineTitle = saved.routineTitle,
-                        stretches = stretches,
-                        holdSeconds = saved.holdSeconds,
-                        durations = saved.durations,
-                        index = saved.index.coerceAtMost(stretches.lastIndex),
-                        remainingSeconds = saved.remainingSeconds,
-                        running = false,
-                        completedCount = saved.completedCount,
-                        startedAt = saved.startedAt,
-                        onBreak = saved.onBreak,
-                        breakRemaining = saved.remainingSeconds,
-                        breakTotal = BREAK_SECONDS
-                    )
-                )
-            }
-            StretchTimerService.start(getApplication(), saved.routineTitle)
-            runStretchTimer()
-        }
-    }
-
-    private fun persistStretch(session: StretchSessionUi) {
-        StretchSessionStore.save(
-            context = getApplication(),
-            sessionId = session.sessionId,
-            routineTitle = session.routineTitle,
-            stretchIds = session.stretches.map { it.id },
-            durations = session.durations,
-            holdSeconds = session.holdSeconds,
-            index = session.index,
-            completedCount = session.completedCount,
-            remainingSeconds = if (session.onBreak) {
-                session.breakRemaining.coerceAtLeast(1)
-            } else {
-                session.remainingSeconds.coerceAtLeast(1)
-            },
-            onBreak = session.onBreak,
-            startedAt = session.startedAt
-        )
-    }
-
-    private companion object {
-        const val BREAK_SECONDS = 5
-        const val MAX_SAVED_STRETCH_AGE_MILLIS = 12L * 60L * 60L * 1000L
-    }
+    fun finishStretchSession(completed: Int? = null) = stretchController.finish(completed)
 
     fun createCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {
         launchSafe {
@@ -1592,13 +1187,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repository.deleteStretchRoutine(id)
             val routines = repository.loadStretchRoutines()
             _uiState.update { it.copy(stretchRoutines = routines) }
-        }
-    }
-
-    private fun updateStretchSession(transform: (StretchSessionUi) -> StretchSessionUi) {
-        _uiState.update { state ->
-            val session = state.stretchSession ?: return@update state
-            state.copy(stretchSession = transform(session))
         }
     }
 
@@ -1697,5 +1285,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         } else {
             String.format(Locale.US, "%.1f", value)
         }
+    }
+
+    override fun onCleared() {
+        stretchController.release()
+        super.onCleared()
     }
 }
