@@ -670,13 +670,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 notes = set.notes
             )
         }
-        startRest(
-            if (exercise.restSeconds == 60) {
-                _uiState.value.settings.defaultRestSeconds
-            } else {
-                exercise.restSeconds
-            }
-        )
+        // Descanso só faz sentido se ainda houver série ou exercício pendente.
+        val stillPending = _uiState.value.workout
+            ?.exercises
+            ?.any { !it.isComplete } == true
+        if (stillPending) {
+            startRest(
+                if (exercise.restSeconds == 60) {
+                    _uiState.value.settings.defaultRestSeconds
+                } else {
+                    exercise.restSeconds
+                }
+            )
+        } else {
+            RestTimerService.dismiss(getApplication())
+        }
     }
 
     fun skipRest() {
