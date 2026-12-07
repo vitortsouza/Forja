@@ -165,6 +165,22 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
         screen = AppScreen.STRETCH
     }
 
+    // A sessão de alongamento é criada de forma assíncrona: a tela só abre
+    // quando ela existe. Quando termina, volta para a lista de rotinas.
+    var stretchWasActive by remember { mutableStateOf(false) }
+    LaunchedEffect(ui.stretchSession, screen) {
+        val session = ui.stretchSession
+        if (session == null) {
+            if (stretchWasActive && screen == AppScreen.STRETCH_SESSION) {
+                stretchWasActive = false
+                screen = AppScreen.STRETCH
+            }
+        } else {
+            stretchWasActive = true
+            if (screen == AppScreen.STRETCH) screen = AppScreen.STRETCH_SESSION
+        }
+    }
+
     BackHandler(enabled = screen == AppScreen.CARDIO) {
         screen = AppScreen.HOME
     }
@@ -259,10 +275,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                     stretches = ui.stretches,
                     sessions = ui.stretchSessions,
                     streak = ui.stretchStreak,
-                    onStartRoutine = { routine ->
-                        vm.startStretchSession(routine)
-                        screen = AppScreen.STRETCH_SESSION
-                    },
+                    onStartRoutine = { routine -> vm.startStretchSession(routine) },
                     onCreateRoutine = vm::createCustomRoutine,
                     onDeleteRoutine = vm::deleteStretchRoutine
                 )
@@ -275,6 +288,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                             onSkip = vm::skipStretch,
                             onPrevious = vm::previousStretch,
                             onTogglePause = vm::toggleStretchPause,
+                            onSkipBreak = vm::skipStretchBreak,
                             onFinish = {
                                 vm.finishStretchSession()
                                 screen = AppScreen.STRETCH

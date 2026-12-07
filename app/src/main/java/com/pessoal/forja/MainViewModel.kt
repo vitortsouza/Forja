@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteException
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.net.Uri
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pessoal.forja.data.AutoBackup
@@ -112,7 +113,12 @@ data class StretchSessionUi(
     val index: Int = 0,
     val remainingSeconds: Int = 30,
     val running: Boolean = true,
-    val completedCount: Int = 0
+    val completedCount: Int = 0,
+    val onBreak: Boolean = false,
+    val breakTotal: Int = 5,
+    val breakRemaining: Int = 0,
+    val endsAtElapsed: Long = 0L,
+    val breakEndsAtElapsed: Long = 0L
 ) {
     val current: StretchEntity? get() = stretches.getOrNull(index)
     val currentSeconds: Int get() = durations.getOrElse(index) { holdSeconds }
@@ -1148,6 +1154,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val stretches = steps.map { it.stretch }
             val durations = steps.map { it.seconds }
             val sessionId = repository.startStretchSession(routine, stretches.size)
+            val firstSeconds = durations.firstOrNull() ?: routine.holdSeconds
             _uiState.update {
                 it.copy(
                     stretchSession = StretchSessionUi(
@@ -1156,7 +1163,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         stretches = stretches,
                         holdSeconds = routine.holdSeconds,
                         durations = durations,
-                        remainingSeconds = durations.firstOrNull() ?: routine.holdSeconds
+                        remainingSeconds = firstSeconds,
+                        endsAtElapsed = SystemClock.elapsedRealtime() + firstSeconds * 1000L
                     )
                 )
             }
@@ -1170,55 +1178,146 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         stretchJob?.cancel()
         stretchJob = viewModelScope.launch {
             while (isActive) {
-                delay(1000)
                 val session = _uiState.value.stretchSession ?: break
-                if (!session.running) continue
-                if (session.remainingSeconds > 1) {
-                    updateStretchSession { it.copy(remainingSeconds = it.remainingSeconds - 1) }
+                if (!session.running) {
+                    delay(200)
+                    continue
+                }
+                val now = SystemClock.elapsedRealtime()
+                if (session.onBreak) {
+                    val remaining = secondsUntil(session.breakEndsAtElapsed, now)
+                    if (remaining > 0) {
+                        if (remaining != session.breakRemaining) {
+                            updateStretchSession { it.copy(breakRemaining = remaining) }
+                        }
+                        delay(200)
+                    } else {
+                        startNextStretch()
+                    }
                 } else {
-                    advanceStretch()
+                    val remaining = secondsUntil(session.endsAtElapsed, now)
+                    if (remaining > 0) {
+                        if (remaining != session.remainingSeconds) {
+                            updateStretchSession { it.copy(remainingSeconds = remaining) }
+                        }
+                        delay(200)
+                    } else {
+                        advanceStretch()
+                    }
                 }
             }
         }
     }
 
-    private fun advanceStretch() {
+    private fun secondsUntil(deadline: Long, now: Long): Int {
+        if (deadline <= 0L) return 0
+        return (((deadline - now) + 999L) / 1000L).toInt().coerceAtLeast(0)
+    }
+
+    /**
+     * Encerra a posição atual e entra na pausa de [BREAK_SECONDS] segundos,
+     * já exibindo o próximo alongamento. Pular não conta como concluído.
+     */
+    private fun advanceStretch(countAsCompleted: Boolean = true) {
         val session = _uiState.value.stretchSession ?: return
-        val completed = session.completedCount + 1
+        val completed = session.completedCount + if (countAsCompleted) 1 else 0
         if (session.isLast) {
             finishStretchSession(completed)
-        } else {
-            updateStretchSession {
-                val nextIndex = it.index + 1
-                val defaultSeconds = it.holdSeconds
-                it.copy(
-                    index = nextIndex,
-                    remainingSeconds = it.durations.getOrElse(nextIndex) { defaultSeconds },
-                    completedCount = completed,
-                    running = true
-                )
-            }
-            playStretchBeep()
+            return
         }
+        val nextIndex = session.index + 1
+        val nextSeconds = session.durations.getOrElse(nextIndex) { session.holdSeconds }
+        val now = SystemClock.elapsedRealtime()
+        updateStretchSession {
+            it.copy(
+                index = nextIndex,
+                completedCount = completed,
+                onBreak = true,
+                breakRemaining = BREAK_SECONDS,
+                breakTotal = BREAK_SECONDS,
+                breakEndsAtElapsed = now + BREAK_SECONDS * 1000L,
+                remainingSeconds = nextSeconds,
+                running = true
+            )
+        }
+        playStretchBeep()
+    }
+
+    private fun startNextStretch() {
+        val session = _uiState.value.stretchSession ?: return
+        val seconds = session.currentSeconds
+        updateStretchSession {
+            it.copy(
+                onBreak = false,
+                breakRemaining = 0,
+                remainingSeconds = seconds,
+                endsAtElapsed = SystemClock.elapsedRealtime() + seconds * 1000L,
+                running = true
+            )
+        }
+        playStretchBeep()
     }
 
     fun skipStretch() {
-        advanceStretch()
+        advanceStretch(countAsCompleted = false)
+    }
+
+    /** Encerra a pausa antes dos 5 segundos. */
+    fun skipStretchBreak() {
+        val session = _uiState.value.stretchSession ?: return
+        if (session.onBreak) startNextStretch()
     }
 
     fun previousStretch() {
-        updateStretchSession {
-            val newIndex = (it.index - 1).coerceAtLeast(0)
-            val defaultSeconds = it.holdSeconds
-            it.copy(
+        val now = SystemClock.elapsedRealtime()
+        updateStretchSession { session ->
+            val newIndex = if (session.onBreak) {
+                session.index
+            } else {
+                (session.index - 1).coerceAtLeast(0)
+            }
+            val seconds = session.durations.getOrElse(newIndex) { session.holdSeconds }
+            session.copy(
                 index = newIndex,
-                remainingSeconds = it.durations.getOrElse(newIndex) { defaultSeconds }
+                remainingSeconds = seconds,
+                completedCount = (session.completedCount - 1).coerceAtLeast(0),
+                onBreak = false,
+                breakRemaining = 0,
+                running = true,
+                endsAtElapsed = now + seconds * 1000L
             )
         }
     }
 
     fun toggleStretchPause() {
-        updateStretchSession { it.copy(running = !it.running) }
+        val now = SystemClock.elapsedRealtime()
+        updateStretchSession { session ->
+            if (session.running) {
+                if (session.onBreak) {
+                    session.copy(
+                        running = false,
+                        breakRemaining = secondsUntil(session.breakEndsAtElapsed, now)
+                    )
+                } else {
+                    session.copy(
+                        running = false,
+                        remainingSeconds = secondsUntil(session.endsAtElapsed, now)
+                    )
+                }
+            } else {
+                if (session.onBreak) {
+                    session.copy(
+                        running = true,
+                        breakEndsAtElapsed = now + session.breakRemaining * 1000L
+                    )
+                } else {
+                    session.copy(
+                        running = true,
+                        endsAtElapsed = now + session.remainingSeconds * 1000L
+                    )
+                }
+            }
+        }
     }
 
     fun finishStretchSession(completed: Int? = null) {
@@ -1226,7 +1325,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         stretchJob?.cancel()
         StretchTimerService.stop(getApplication())
         viewModelScope.launch {
-            repository.finishStretchSession(session.sessionId, completed ?: session.completedCount)
+            val done = completed ?: session.completedCount
+            repository.finishStretchSession(
+                sessionId = session.sessionId,
+                completed = done,
+                total = session.stretches.size
+            )
             val sessions = repository.stretchSessions()
             val streak = repository.stretchStreak()
             val progress = repository.loadProgress()
@@ -1240,6 +1344,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    private companion object {
+        const val BREAK_SECONDS = 5
     }
 
     fun createCustomRoutine(title: String, stretchIds: List<Int>, holdSeconds: Int) {

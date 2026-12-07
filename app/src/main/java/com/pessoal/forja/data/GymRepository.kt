@@ -875,12 +875,14 @@ class GymRepository(context: Context) {
         )
     }
 
-    suspend fun finishStretchSession(sessionId: Long, completed: Int) {
+    suspend fun finishStretchSession(sessionId: Long, completed: Int, total: Int) {
+        // Só é concluída quando todos os passos foram feitos; pular não conta.
+        val status = if (total > 0 && completed >= total) "completed" else "partial"
         stretchDao.finishSession(
             id = sessionId,
-            status = if (completed > 0) "completed" else "partial",
+            status = status,
             completedAt = System.currentTimeMillis(),
-            completedStretches = completed
+            completedStretches = completed.coerceAtMost(total.coerceAtLeast(0))
         )
     }
 

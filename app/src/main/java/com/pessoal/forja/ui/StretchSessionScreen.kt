@@ -48,6 +48,7 @@ fun StretchSessionScreen(
     onSkip: () -> Unit,
     onPrevious: () -> Unit,
     onTogglePause: () -> Unit,
+    onSkipBreak: () -> Unit,
     onFinish: () -> Unit
 ) {
     BackHandler { onFinish() }
@@ -111,6 +112,14 @@ fun StretchSessionScreen(
                         .height(128.dp)
                 )
                 Spacer(Modifier.height(8.dp))
+                if (session.onBreak) {
+                    Text(
+                        text = "A SEGUIR",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(2.dp))
+                }
                 Text(
                     text = current.name,
                     style = MaterialTheme.typography.titleLarge,
@@ -169,24 +178,34 @@ fun StretchSessionScreen(
             Spacer(Modifier.height(8.dp))
             Box(contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(
-                    progress = session.remainingSeconds.toFloat() /
-                        session.currentSeconds.coerceAtLeast(1),
+                    progress = if (session.onBreak) {
+                        session.breakRemaining.toFloat() / session.breakTotal.coerceAtLeast(1)
+                    } else {
+                        session.remainingSeconds.toFloat() / session.currentSeconds.coerceAtLeast(1)
+                    },
                     modifier = Modifier.size(144.dp),
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeWidth = 8.dp
                 )
                 Text(
-                    text = formatSeconds(session.remainingSeconds),
+                    text = formatSeconds(
+                        if (session.onBreak) session.breakRemaining else session.remainingSeconds
+                    ),
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold
                 )
             }
             Spacer(Modifier.height(4.dp))
             Text(
-                text = if (session.running) "Segure a posição" else "Pausado",
+                text = when {
+                    !session.running -> "Pausado"
+                    session.onBreak -> "Prepare-se para a próxima posição"
+                    else -> "Segure a posição"
+                },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
         }
 
@@ -215,13 +234,23 @@ fun StretchSessionScreen(
         }
         Spacer(Modifier.height(8.dp))
         Button(
-            onClick = if (session.isLast) onFinish else onSkip,
+            onClick = when {
+                session.onBreak -> onSkipBreak
+                session.isLast -> onFinish
+                else -> onSkip
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text(if (session.isLast) "Concluir rotina" else "Pular exercício")
+            Text(
+                when {
+                    session.onBreak -> "Começar agora"
+                    session.isLast -> "Concluir rotina"
+                    else -> "Pular exercício"
+                }
+            )
         }
     }
 
