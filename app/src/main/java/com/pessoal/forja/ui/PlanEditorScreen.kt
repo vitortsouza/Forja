@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
@@ -75,6 +76,7 @@ fun PlanEditorScreen(
     var replaceRow by remember { mutableStateOf<PlanExerciseRow?>(null) }
     var moveRow by remember { mutableStateOf<PlanExerciseRow?>(null) }
     var movePosition by remember { mutableStateOf("1") }
+    var pendingRemove by remember { mutableStateOf<PlanExerciseRow?>(null) }
     var addMode by remember { mutableStateOf(false) }
 
     BackHandler { onBack() }
@@ -142,7 +144,7 @@ fun PlanEditorScreen(
                     total = day.exercises.size,
                     libraryExercise = library.firstOrNull { it.id == row.exerciseId },
                     onUpdate = onUpdate,
-                    onRemove = { onRemove(row.planExerciseId) },
+                    onRemove = { pendingRemove = row },
                     onSwap = { replaceRow = row },
                     onMove = { target -> onMove(row.planExerciseId, target) },
                     onAskPosition = {
@@ -175,6 +177,34 @@ fun PlanEditorScreen(
                 )
             }
         }
+    }
+
+    val removing = pendingRemove
+    if (removing != null) {
+        AlertDialog(
+            onDismissRequest = { pendingRemove = null },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Remover exercício?") },
+            text = {
+                Text(
+                    "\"${removing.exerciseName}\" sairá deste treino. As sessões já " +
+                        "registradas no histórico não serão alteradas."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingRemove = null
+                        onRemove(removing.planExerciseId)
+                    }
+                ) {
+                    Text("Remover", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingRemove = null }) { Text("Cancelar") }
+            }
+        )
     }
 
     val moving = moveRow
@@ -264,12 +294,15 @@ private fun PlanExerciseEditorCard(
 ) {
     var reps by remember(row.planExerciseId) { mutableStateOf(row.reps) }
     var moveMenuOpen by remember { mutableStateOf(false) }
+    var saving by remember(row.planExerciseId) { mutableStateOf(false) }
 
     // Salva depois de uma pausa na digitacao, em vez de a cada caractere.
     LaunchedEffect(reps) {
         if (reps != row.reps) {
+            saving = true
             delay(600)
             onUpdate(row.planExerciseId, row.sets, reps, row.restSeconds)
+            saving = false
         }
     }
 
@@ -371,7 +404,11 @@ private fun PlanExerciseEditorCard(
                     onClick = { onUpdate(row.planExerciseId, (row.sets - 1).coerceAtLeast(1), reps, row.restSeconds) },
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Text("−", style = MaterialTheme.typography.titleMedium)
+                    Icon(
+                        Icons.Filled.Remove,
+                        contentDescription = "Diminuir séries",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
                 }
                 Text(
                     text = "${row.sets}",
@@ -382,7 +419,11 @@ private fun PlanExerciseEditorCard(
                     onClick = { onUpdate(row.planExerciseId, (row.sets + 1).coerceAtMost(12), reps, row.restSeconds) },
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Text("+", style = MaterialTheme.typography.titleMedium)
+                    Icon(
+                        Icons.Filled.Add,
+                        contentDescription = "Aumentar séries",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
                 }
                 Spacer(Modifier.width(6.dp))
                 OutlinedTextField(
@@ -410,6 +451,16 @@ private fun PlanExerciseEditorCard(
                     )
                 }
             }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = if (saving) "Salvando…" else "Alterações salvas automaticamente",
+                style = MaterialTheme.typography.labelSmall,
+                color = if (saving) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.primary
+                }
+            )
         }
     }
 }
