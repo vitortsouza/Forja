@@ -44,8 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.pessoal.forja.BuildConfig
 import com.pessoal.forja.data.AutoBackup
-import com.pessoal.forja.data.CloudBackupUi
-import com.pessoal.forja.data.RemoteBackupVersion
 import com.pessoal.forja.data.SettingsData
 import com.pessoal.forja.data.UserProfileEntity
 import com.pessoal.forja.media.MediaDownloadProgress
@@ -60,7 +58,6 @@ fun SettingsScreen(
     exerciseCount: Int,
     sessionCount: Int,
     profile: UserProfileEntity,
-    cloudBackup: CloudBackupUi,
     autoFinishWorkout: Boolean,
     onDefaultRest: (Int) -> Unit,
     onAutoFinish: (Boolean) -> Unit,
@@ -72,22 +69,8 @@ fun SettingsScreen(
     onImportBackup: (Uri) -> Unit,
     onExportCsv: (Uri) -> Unit,
     onOpenDataHealth: () -> Unit,
-    onSaveCloud: (String, String, String, Boolean, Boolean) -> Unit,
-    onTestCloud: () -> Unit,
-    onUploadCloud: (Boolean) -> Unit,
-    onDownloadCloud: () -> Unit,
-    onLoadCloudVersions: () -> Unit,
-    onRestoreCloudVersion: (String) -> Unit
 ) {
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
-    var confirmCloudRestore by remember { mutableStateOf(false) }
-    var showVersions by remember { mutableStateOf(false) }
-    var pendingVersion by remember { mutableStateOf<RemoteBackupVersion?>(null) }
-    var cloudEndpoint by remember { mutableStateOf(cloudBackup.endpoint) }
-    var cloudToken by remember { mutableStateOf(cloudBackup.token) }
-    var cloudBackupId by remember { mutableStateOf(cloudBackup.backupId) }
-    var cloudEnabled by remember { mutableStateOf(cloudBackup.enabled) }
-    var cloudWifiOnly by remember { mutableStateOf(cloudBackup.wifiOnly) }
     var remindersEnabled by remember(settings) { mutableStateOf(settings.remindersEnabled) }
     var reminderHour by remember(settings) { mutableStateOf(settings.reminderHour) }
     var reminderDays by remember(settings) {
@@ -449,137 +432,6 @@ fun SettingsScreen(
         Spacer(Modifier.height(12.dp))
         SettingsCard {
             Text(
-                text = "BACKUP NA NUVEM",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Envio semanal automático para seu Worker + R2. A restauração é sempre manual.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(10.dp))
-            OutlinedTextField(
-                value = cloudEndpoint,
-                onValueChange = { cloudEndpoint = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("URL do Worker") },
-                placeholder = { Text("https://forja-backup.seu-usuario.workers.dev") },
-                singleLine = true
-            )
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = cloudToken,
-                onValueChange = { cloudToken = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Token (secret SYNC_TOKEN)") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation()
-            )
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = cloudBackupId,
-                onValueChange = { cloudBackupId = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Identificador do backup") },
-                supportingText = { Text("Use o mesmo em outro aparelho para restaurar.") },
-                singleLine = true
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = cloudEnabled,
-                    onClick = { cloudEnabled = !cloudEnabled },
-                    label = { Text(if (cloudEnabled) "Automático ativo" else "Ativar automático") }
-                )
-                FilterChip(
-                    selected = cloudWifiOnly,
-                    onClick = { cloudWifiOnly = !cloudWifiOnly },
-                    label = { Text("Só Wi-Fi") }
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = {
-                        onSaveCloud(
-                            cloudEndpoint,
-                            cloudToken,
-                            cloudBackupId,
-                            cloudEnabled,
-                            cloudWifiOnly
-                        )
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Salvar")
-                }
-                OutlinedButton(
-                    onClick = onTestCloud,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Testar")
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    onClick = { onUploadCloud(false) },
-                    enabled = cloudBackup.configured,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Enviar agora")
-                }
-                OutlinedButton(
-                    onClick = { confirmCloudRestore = true },
-                    enabled = cloudBackup.configured,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Restaurar")
-                }
-            }
-            if (cloudBackup.conflict) {
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = { onUploadCloud(true) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Enviar mesmo assim (sobrescreve a nuvem)")
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = {
-                    onLoadCloudVersions()
-                    showVersions = true
-                },
-                enabled = cloudBackup.configured,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Versões anteriores")
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = cloudBackup.status.ifBlank { cloudBackup.lastSyncLabel },
-                style = MaterialTheme.typography.bodySmall,
-                color = if (cloudBackup.conflict) {
-                    MaterialTheme.colorScheme.error
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                }
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "Worker: secret SYNC_TOKEN • binding BACKUPS • bucket forja-backups",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        Spacer(Modifier.height(12.dp))
-        SettingsCard {
-            Text(
                 text = "SINCRONIZAÇÃO ONLINE",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -675,112 +527,7 @@ fun SettingsScreen(
         )
     }
 
-    if (showVersions) {
-        AlertDialog(
-            onDismissRequest = { showVersions = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            title = { Text("Versões na nuvem") },
-            text = {
-                if (cloudBackup.versions.isEmpty()) {
-                    Text("Nenhuma versão disponível. Envie um backup primeiro.")
-                } else {
-                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                        cloudBackup.versions.forEach { version ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = versionLabel(version.uploadedAt),
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                    Text(
-                                        text = "${(version.size / 1024).coerceAtLeast(1)} KB",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                TextButton(
-                                    onClick = {
-                                        pendingVersion = version
-                                        showVersions = false
-                                    }
-                                ) {
-                                    Text("Restaurar")
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showVersions = false }) { Text("Fechar") }
-            }
-        )
-    }
-
-    val version = pendingVersion
-    if (version != null) {
-        AlertDialog(
-            onDismissRequest = { pendingVersion = null },
-            containerColor = MaterialTheme.colorScheme.surface,
-            title = { Text("Restaurar esta versão?") },
-            text = {
-                Text(
-                    "Isso substitui os dados atuais pelos de ${versionLabel(version.uploadedAt)}. " +
-                        "Uma cópia local de segurança é criada antes de importar."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        pendingVersion = null
-                        onRestoreCloudVersion(version.name)
-                    }
-                ) {
-                    Text("Restaurar", color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingVersion = null }) { Text("Cancelar") }
-            }
-        )
-    }
-
-    if (confirmCloudRestore) {
-        AlertDialog(
-            onDismissRequest = { confirmCloudRestore = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            title = { Text("Restaurar da nuvem?") },
-            text = {
-                Text(
-                    "Isso substitui todos os dados atuais pelos da nuvem. Uma cópia local de " +
-                        "segurança é criada antes de importar."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        confirmCloudRestore = false
-                        onDownloadCloud()
-                    }
-                ) {
-                    Text("Restaurar", color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmCloudRestore = false }) {
-                    Text("Cancelar")
-                }
-            }
-        )
-    }
 }
-
-private fun versionLabel(raw: String): String = runCatching {
-    val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.US)
-    parser.parse(raw)?.let { date ->
-        SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", Locale("pt", "BR")).format(date)
-    } ?: raw
-}.getOrDefault(raw)
 
 @Composable
 private fun SettingsCard(content: @Composable () -> Unit) {

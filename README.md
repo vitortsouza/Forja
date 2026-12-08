@@ -70,13 +70,13 @@ Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 
 ## Sincronização online
 
-A partir da 1.11.0, **Ajustes > Sincronização** permite registrar/login em um Worker Cloudflare (D1 + R2) e sincronizar offline-first. Rede opcional; o app continua funcionando offline.
+A partir da 1.11.0, **Ajustes > Sincronização** permite registrar/login em um Worker Cloudflare (D1 + R2) e sincronizar offline-first. A partir da 1.12.0 inclui backup automático semanal e detecção de conflito. Rede opcional; o app continua funcionando offline.
 
 ## Backup
 
 **Ajustes > Backup > Exportar** grava um JSON com exercícios, plano, sessões, séries, favoritos, perfil, cardio e configurações. **Importar** substitui os dados atuais.
 
-A partir da 1.9.0, **Ajustes > Backup na nuvem** envia esse mesmo JSON para um Worker próprio com bucket R2 privado. O envio automático é semanal; a restauração é manual e cria uma cópia local de segurança. Provisionado e testado na conta Cloudflare (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). O código do Worker e as instruções de provisionamento estão em `cloud/` e `docs/CLOUD_BACKUP.md`.
+A partir da 1.12.0, a sincronização online (Ajustes > Sincronização) também funciona como backup automático semanal: ative "Backup automático" e "Só Wi-Fi". O envio é automático em segundo plano; a restauração é manual e cria uma cópia local de segurança. O backup na nuvem antigo (Worker `forja-backup`) foi removido em favor do sync.
 
 ## Aviso
 

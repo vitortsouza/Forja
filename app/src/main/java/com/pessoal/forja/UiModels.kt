@@ -1,7 +1,6 @@
 package com.pessoal.forja
 
 import com.pessoal.forja.data.CardioSessionEntity
-import com.pessoal.forja.data.CloudBackupUi
 import com.pessoal.forja.data.DataHealth
 import com.pessoal.forja.data.DaySummary
 import com.pessoal.forja.data.ExerciseEntity
@@ -130,7 +129,6 @@ data class AppUiState(
     val stretchSession: StretchSessionUi? = null,
     val cardio: List<CardioSessionEntity> = emptyList(),
     val dataHealth: DataHealth? = null,
-    val cloudBackup: CloudBackupUi = CloudBackupUi(),
     val autoFinishWorkout: Boolean = true,
     val summary: SessionSummaryUi? = null
 ) {

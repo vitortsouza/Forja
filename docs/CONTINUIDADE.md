@@ -4,7 +4,10 @@
 
 - Backend: `sync-api/` (Cloudflare Worker + D1 + R2). URL: https://forja-sync.sky-rel-9ae.workers.dev
 - Cliente: `app/src/main/java/com/pessoal/forja/sync/SyncManager.kt` + `SyncActivity.kt`.
-- Prefs: `serverUrl`, `email`, `token`, `userId`, `lastSyncAt` (SharedPreferences "sync").
+- Prefs: `serverUrl`, `email`, `token`, `userId`, `lastSyncAt`, `autoSyncEnabled`, `wifiOnly`, `lastAutoSyncAt`, `conflict` (SharedPreferences "sync").
+- Backup automático: `sync/SyncBackupWorker.kt` (WorkManager, 7 dias). Ativado em SyncActivity ("BACKUP AUTOMÁTICO" + "Só Wi-Fi").
+- Conflito: push checa remoto antes de sobrescrever; UI oferece "Enviar mesmo assim (sobrescreve a nuvem)" ou "Restaurar da nuvem".
+- Backup na nuvem antigo (CloudBackup) removido; usar apenas sync.
 - Rede opcional: falhas não quebram o app offline.
 
 ## Reordenação manual

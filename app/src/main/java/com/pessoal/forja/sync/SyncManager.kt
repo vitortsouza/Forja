@@ -14,7 +14,11 @@ data class SyncPrefs(
     val email: String = "",
     val token: String = "",
     val userId: String = "",
-    val lastSyncAt: Long = 0L
+    val lastSyncAt: Long = 0L,
+    val autoSyncEnabled: Boolean = false,
+    val wifiOnly: Boolean = false,
+    val lastAutoSyncAt: Long = 0L,
+    val conflict: Boolean = false
 )
 
 class SyncManager(private val context: Context) {
@@ -26,7 +30,11 @@ class SyncManager(private val context: Context) {
         email = prefs.getString(KEY_EMAIL, "").orEmpty(),
         token = prefs.getString(KEY_TOKEN, "").orEmpty(),
         userId = prefs.getString(KEY_USER_ID, "").orEmpty(),
-        lastSyncAt = prefs.getLong(KEY_LAST_SYNC, 0L)
+        lastSyncAt = prefs.getLong(KEY_LAST_SYNC, 0L),
+        autoSyncEnabled = prefs.getBoolean(KEY_AUTO_SYNC, false),
+        wifiOnly = prefs.getBoolean(KEY_WIFI_ONLY, true),
+        lastAutoSyncAt = prefs.getLong(KEY_LAST_AUTO_SYNC, 0L),
+        conflict = prefs.getBoolean(KEY_CONFLICT, false)
     )
 
     fun save(p: SyncPrefs) {
@@ -36,6 +44,10 @@ class SyncManager(private val context: Context) {
             .putString(KEY_TOKEN, p.token.trim())
             .putString(KEY_USER_ID, p.userId.trim())
             .putLong(KEY_LAST_SYNC, p.lastSyncAt)
+            .putBoolean(KEY_AUTO_SYNC, p.autoSyncEnabled)
+            .putBoolean(KEY_WIFI_ONLY, p.wifiOnly)
+            .putLong(KEY_LAST_AUTO_SYNC, p.lastAutoSyncAt)
+            .putBoolean(KEY_CONFLICT, p.conflict)
             .apply()
     }
 
@@ -102,15 +114,24 @@ class SyncManager(private val context: Context) {
         }
     }
 
-    /** Envia o backup local como um item (id = "backup"). */
-    suspend fun push(): Result<String> = withContext(Dispatchers.IO) {
+    /** Envia o backup local como um item (id = "backup"). force=true sobrescreve conflito. */
+    suspend fun push(force: Boolean = false): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val p = load()
             if (p.serverUrl.isBlank() || p.token.isBlank()) error("Configure URL e faça login.")
+            // conflito: checa remoto antes de sobrescrever
+            if (!force) {
+                val remoteUpdated = remoteBackupUpdatedAt()
+                if (remoteUpdated > 0 && remoteUpdated > p.lastSyncAt) {
+                    save(p.copy(conflict = true))
+                    error("A nuvem tem uma versão mais recente. Restaure ou envie mesmo assim.")
+                }
+            }
             val export = BackupManager(context.applicationContext, AppDatabase.get(context)).exportJson()
+            val now = System.currentTimeMillis()
             val payload = JSONObject()
                 .put("data", JSONObject(export.json))
-                .put("updatedAt", System.currentTimeMillis().toString())
+                .put("updatedAt", now.toString())
                 .put("order", 0)
                 .toString().toByteArray(Charsets.UTF_8)
             val connection = open("PUT", "/items/backup", payload)
@@ -118,8 +139,28 @@ class SyncManager(private val context: Context) {
             val text = readBody(connection)
             connection.disconnect()
             if (code !in 200..299) error("Push falhou ($code): $text")
-            save(p.copy(lastSyncAt = System.currentTimeMillis()))
+            save(p.copy(lastSyncAt = now, conflict = false, lastAutoSyncAt = if (force) p.lastAutoSyncAt else p.lastAutoSyncAt))
             "Enviado (${export.setCount} séries)."
+        }
+    }
+
+    private fun remoteBackupUpdatedAt(): Long {
+        return try {
+            val connection = open("GET", "/items")
+            val code = connection.responseCode
+            val text = readBody(connection)
+            connection.disconnect()
+            if (code !in 200..299) return 0L
+            val root = JSONObject(text)
+            val arr = root.optJSONArray("items") ?: return 0L
+            for (i in 0 until arr.length()) {
+                val item = arr.optJSONObject(i) ?: continue
+                if (item.optString("id") != "backup") continue
+                return item.optString("updatedAt").toLongOrNull() ?: 0L
+            }
+            0L
+        } catch (_: Throwable) {
+            0L
         }
     }
 
@@ -154,7 +195,7 @@ class SyncManager(private val context: Context) {
                     imported = count
                 }
             }
-            save(p.copy(lastSyncAt = System.currentTimeMillis()))
+            save(p.copy(lastSyncAt = System.currentTimeMillis(), conflict = false))
             if (imported > 0) "Baixado e mesclado ($imported séries)." else "Nada novo para baixar."
         }
     }
@@ -174,5 +215,33 @@ class SyncManager(private val context: Context) {
         private const val KEY_TOKEN = "token"
         private const val KEY_USER_ID = "userId"
         private const val KEY_LAST_SYNC = "lastSyncAt"
+        private const val KEY_AUTO_SYNC = "autoSyncEnabled"
+        private const val KEY_WIFI_ONLY = "wifiOnly"
+        private const val KEY_LAST_AUTO_SYNC = "lastAutoSyncAt"
+        private const val KEY_CONFLICT = "conflict"
+
+        fun schedule(context: Context) {
+            val manager = androidx.work.WorkManager.getInstance(context.applicationContext)
+            val ui = SyncManager(context).load()
+            if (!ui.autoSyncEnabled) {
+                manager.cancelUniqueWork(WORK_NAME)
+                return
+            }
+            val network = if (ui.wifiOnly) androidx.work.NetworkType.UNMETERED else androidx.work.NetworkType.CONNECTED
+            val request = androidx.work.PeriodicWorkRequestBuilder<SyncBackupWorker>(7, java.util.concurrent.TimeUnit.DAYS)
+                .setConstraints(androidx.work.Constraints.Builder().setRequiredNetworkType(network).build())
+                .build()
+            manager.enqueueUniquePeriodicWork(
+                WORK_NAME,
+                androidx.work.ExistingPeriodicWorkPolicy.UPDATE,
+                request
+            )
+        }
+
+        fun cancel(context: Context) {
+            androidx.work.WorkManager.getInstance(context.applicationContext).cancelUniqueWork(WORK_NAME)
+        }
+
+        private const val WORK_NAME = "forja_sync_backup"
     }
 }
