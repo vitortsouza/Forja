@@ -1,0 +1,14 @@
+name = "forja-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "forja-sync-db"
+database_id = "4e5b6f16-5192-4e2d-a141-15eb065eb683"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "forja-sync-files"
+
+# Secret JWT_SECRET criado via: wrangler secret put JWT_SECRET
