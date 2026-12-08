@@ -20,6 +20,12 @@
         android:theme="@style/Theme.Forja">
 
         <activity
+            android:name=".sync.SyncActivity"
+            android:exported="false"
+            android:label="Sincronização"
+            android:theme="@style/Theme.Forja" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"

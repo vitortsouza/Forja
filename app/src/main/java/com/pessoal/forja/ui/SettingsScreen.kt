@@ -580,6 +580,32 @@ fun SettingsScreen(
         Spacer(Modifier.height(12.dp))
         SettingsCard {
             Text(
+                text = "SINCRONIZAÇÃO ONLINE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Offline-first com Cloudflare Workers + D1 + R2.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    context.startActivity(
+                        Intent(context, com.pessoal.forja.sync.SyncActivity::class.java)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Abrir sincronização")
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Text(
                 text = "DADOS",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
