@@ -354,7 +354,7 @@ private fun PlanExerciseEditorCard(
                         onDismissRequest = { moveMenuOpen = false }
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Mover para cima") },
+                            text = { Text("▲ Subir") },
                             enabled = index > 0,
                             onClick = {
                                 moveMenuOpen = false
@@ -362,11 +362,27 @@ private fun PlanExerciseEditorCard(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Mover para baixo") },
+                            text = { Text("▼ Descer") },
                             enabled = index < total - 1,
                             onClick = {
                                 moveMenuOpen = false
                                 onMove(index + 1)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("⤒ Topo") },
+                            enabled = index > 0,
+                            onClick = {
+                                moveMenuOpen = false
+                                onMove(0)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("⤓ Final") },
+                            enabled = index < total - 1,
+                            onClick = {
+                                moveMenuOpen = false
+                                onMove(total - 1)
                             }
                         )
                         DropdownMenuItem(

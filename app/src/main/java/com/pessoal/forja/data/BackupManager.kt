@@ -167,6 +167,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
                 put("planDayId", item.planDayId)
                 put("exerciseId", item.exerciseId)
                 put("position", item.position)
+                put("order", item.position.toLong())
                 put("sets", item.sets)
                 put("reps", item.reps)
                 put("restSeconds", item.restSeconds)
@@ -415,7 +416,7 @@ class BackupManager(private val context: Context, private val db: AppDatabase) {
                 id = item.optLong("id"),
                 planDayId = item.optLong("planDayId"),
                 exerciseId = item.optLong("exerciseId"),
-                position = item.optInt("position"),
+                position = item.optInt("position", item.optInt("order", 0)),
                 sets = item.optInt("sets"),
                 reps = item.optString("reps"),
                 restSeconds = item.optInt("restSeconds", 60),
