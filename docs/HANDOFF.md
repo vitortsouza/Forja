@@ -8,7 +8,7 @@ Banco Room na versão 7, com migrações encadeadas de v1 até v7. O catálogo d
 
 ## Pendências conhecidas (pós-1.8.0)
 
-1. Backup em nuvem: implementado no app 1.9.0 e provisionado/testado na conta Cloudflare (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). Envio e restauração verificados em aparelho; guia em `cloud/README.md`.
+1. Backup em nuvem legado removido: sync online (Worker `forja-sync`, D1+R2) agora é o único backup online e possui backup automático semanal. Guia em `sync-api/`.
 2. Extrações restantes: `WorkoutSessionManager` e `StretchSessionManager` seguem no `MainViewModel`; só `CatalogSync` e `DaySummary` foram extraídos.
 3. Timer de alongamento ainda vive no ViewModel; morte do processo encerra a sessão (o serviço só publica notificação). O treino já restaura.
 4. Estado do download de mídia é em memória; após reiniciar, a UI pode não refletir arquivos já baixados. Limpeza de `.part` existe no fluxo, mas não na abertura.

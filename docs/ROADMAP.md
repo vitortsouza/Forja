@@ -8,7 +8,7 @@ Revisão de 2026-12-03: `docs/ROADMAP_REVIEW.md` (critérios de aceite e riscos)
 
 ## Backup em nuvem — concluído
 
-Plano em `docs/CLOUD_BACKUP.md`: Worker próprio + bucket R2 privado, envio automático semanal com hash e restauração manual confirmada. Fases manual e automática concluídas e verificadas em aparelho (Worker `forja-backup`, bucket `forja-backups`, secret `SYNC_TOKEN`). Fases futuras: histórico e criptografia no cliente.
+Backup em nuvem legado removido em favor do sync online (`forja-sync`, D1+R2) com backup automático semanal e detecção de conflito.
 
 ## Hotfix 1.6.1 — concluído
 
