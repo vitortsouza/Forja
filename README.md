@@ -68,6 +68,10 @@ O manifesto `tools/stretch_media.sha256` é versionado e lista os 396 arquivos e
 
 Ilustrações locais: Everkinetic / Bryl Lim, CC BY-SA 4.0.
 
+## Sincronização online
+
+A partir da 1.11.0, **Ajustes > Sincronização** permite registrar/login em um Worker Cloudflare (D1 + R2) e sincronizar offline-first. Rede opcional; o app continua funcionando offline.
+
 ## Backup
 
 **Ajustes > Backup > Exportar** grava um JSON com exercícios, plano, sessões, séries, favoritos, perfil, cardio e configurações. **Importar** substitui os dados atuais.

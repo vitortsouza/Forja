@@ -21,3 +21,5 @@ cloud/.wrangler/
 secrets.properties
 .env
 .env.*
+.secrets/
+sync-api/.wrangler/
