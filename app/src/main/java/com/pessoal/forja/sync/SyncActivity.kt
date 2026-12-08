@@ -80,9 +80,10 @@ private fun SyncScreen() {
             onClick = {
                 busy = true
                 scope.launch {
-                    manager.save(prefs)
+                    manager.save(prefs.copy(token = manager.load().token, userId = manager.load().userId))
                     val r = manager.register(prefs.email, password)
                     status = r.getOrElse { it.message ?: "Erro" }
+                    prefs = manager.load()
                     busy = false
                 }
             },
@@ -94,9 +95,10 @@ private fun SyncScreen() {
             onClick = {
                 busy = true
                 scope.launch {
-                    manager.save(prefs)
+                    manager.save(prefs.copy(token = manager.load().token, userId = manager.load().userId))
                     val r = manager.login(prefs.email, password)
                     status = r.getOrElse { it.message ?: "Erro" }
+                    prefs = manager.load()
                     busy = false
                 }
             },
@@ -108,9 +110,11 @@ private fun SyncScreen() {
             onClick = {
                 busy = true
                 scope.launch {
-                    manager.save(prefs)
+                    val current = manager.load()
+                    manager.save(current.copy(serverUrl = prefs.serverUrl, email = prefs.email))
                     val r = manager.sync()
                     status = r.getOrElse { it.message ?: "Erro" }
+                    prefs = manager.load()
                     busy = false
                 }
             },
