@@ -1,5 +1,7 @@
 # Forja
 
+Demonstração interativa (GitHub Pages): https://vitortsouza.github.io/Forja/
+
 Aplicativo Android offline para treino em casa com halteres, banco e cardio. Para uso pessoal, sem login, anúncios ou assinatura.
 
 ## Recursos

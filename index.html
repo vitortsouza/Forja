@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forja - Demonstração</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--primary:#1f6feb;--primary-soft:#e8f0fe;--text:#1b1f24;--muted:#6b7280;--border:#e5e7eb;--success:#16a34a;--danger:#dc2626;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;color:var(--text);display:flex;justify-content:center;padding:24px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.topbar{background:var(--surface);padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.topbar h1{margin:0;font-size:20px}
+.topbar .sub{color:var(--muted);font-size:12px}
+.content{flex:1;overflow:auto;padding:16px}
+.bottomnav{background:var(--surface);border-top:1px solid var(--border);display:flex}
+.bottomnav button{flex:1;border:0;background:transparent;padding:10px 4px 12px;cursor:pointer;color:var(--muted);font-size:11px}
+.bottomnav button.active{color:var(--primary)}
+.bottomnav .icon{font-size:18px;display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-weight:700;font-size:15px}
+.muted{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{background:var(--primary-soft);color:var(--primary)}
+.btn.danger{background:#fee2e2;color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:12px}
+.chip{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);margin:4px 4px 0 0;cursor:pointer;font-size:12px}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px}
+.listitem{padding:12px;border-bottom:1px solid var(--border);cursor:pointer}
+.listitem:last-child{border-bottom:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:600}
+.setrow{display:grid;grid-template-columns:40px 1fr 1fr 1fr 40px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.setrow input{width:100%;padding:6px;border:1px solid var(--border);border-radius:8px;text-align:center}
+.modal-back{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal-back.show{display:flex}
+.modal{background:var(--surface);width:100%;max-height:85%;border-radius:20px 20px 0 0;padding:16px;overflow:auto}
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:20;font-size:13px}
+.toast.show{display:block}
+.toggle{width:42px;height:24px;border-radius:999px;background:#cbd5e1;position:relative;cursor:pointer}
+.toggle.on{background:var(--primary)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:21px}
+.hidden{display:none}
+.screen{display:none}
+.screen.active{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div><h1 id="title">Forja</h1><div class="sub" id="subtitle">Demonstração interativa</div></div>
+    <button class="btn ghost small" id="backBtn" style="display:none">Voltar</button>
+  </div>
+  <div class="content" id="content">
+    <!-- HOME -->
+    <section class="screen active" id="screen-home">
+      <div class="card">
+        <div class="row"><div class="title">Treino de hoje</div><span class="badge">Segunda</span></div>
+        <div class="muted" style="margin:6px 0 10px">Treino A - Peito e Tríceps</div>
+        <div class="muted">4 exercícios • 16 séries • ~45 min</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn primary" onclick="startWorkout()">Iniciar treino</button>
+          <button class="btn ghost" onclick="openPlanEditor()">Editar plano</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Atalhos</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" onclick="showScreen('quick')">Treino rápido</button>
+          <button class="btn ghost" onclick="showScreen('cardio')">Cardio</button>
+          <button class="btn ghost" onclick="showScreen('stretch')">Alongar</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Resumo</div>
+        <div class="row"><span>Treinos</span><b>24</b></div>
+        <div class="row"><span>Volume semanal</span><b>8.420 kg</b></div>
+        <div class="row"><span>Sequência</span><b>5 dias</b></div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="screen" id="screen-library">
+      <input class="input" id="search" placeholder="Buscar exercício..." oninput="renderLibrary()" />
+      <div style="margin:10px 0">
+        <span class="chip active" data-filter="all" onclick="setFilter('all',this)">Todos</span>
+        <span class="chip" data-filter="Peito" onclick="setFilter('Peito',this)">Peito</span>
+        <span class="chip" data-filter="Costas" onclick="setFilter('Costas',this)">Costas</span>
+        <span class="chip" data-filter="Pernas" onclick="setFilter('Pernas',this)">Pernas</span>
+      </div>
+      <div class="card" style="padding:0" id="libList"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="screen" id="screen-progress">
+      <div class="card">
+        <div class="row"><span>Total de treinos</span><b>24</b></div>
+        <div class="row"><span>Séries</span><b>312</b></div>
+        <div class="row"><span>Volume total</span><b>142.300 kg</b></div>
+        <div class="row"><span>PRs</span><b>7</b></div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Histórico recente</div>
+        <div class="listitem">Seg 08/12 - Treino A • 16 séries • 42 min</div>
+        <div class="listitem">Sáb 06/12 - Cardio • 30 min</div>
+        <div class="listitem">Sex 05/12 - Treino B • 18 séries • 51 min</div>
+      </div>
+      <button class="btn ghost" onclick="openManualWorkout()">Registrar treino manual</button>
+    </section>
+
+    <!-- STRETCH -->
+    <section class="screen" id="screen-stretch">
+      <div class="card">
+        <div class="title">Rotinas de alongamento</div>
+        <div class="muted">Escolha uma rotina para iniciar</div>
+      </div>
+      <div class="card">
+        <div class="row"><div><b>Manhã energizante</b><div class="muted">12 min • 8 posições</div></div><button class="btn primary small" onclick="startStretch()">Iniciar</button></div>
+      </div>
+      <div class="card">
+        <div class="row"><div><b>Costas e pescoço</b><div class="muted">15 min • 10 posições</div></div><button class="btn primary small" onclick="startStretch()">Iniciar</button></div>
+      </div>
+      <div class="card">
+        <div class="row"><div><b>Pós-treino</b><div class="muted">10 min • 6 posições</div></div><button class="btn primary small" onclick="startStretch()">Iniciar</button></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="screen-settings">
+      <div class="card">
+        <div class="title">Perfil</div>
+        <div class="muted">Objetivo: Hipertrofia • Nível: Intermediário</div>
+        <div style="margin-top:8px"><button class="btn ghost small" onclick="toast('Editar perfil (demo)')">Editar perfil</button></div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Preferências</div>
+        <div class="row" style="margin-bottom:8px"><span>Descanso padrão (s)</span>
+          <select class="input" style="width:90px"><option>60</option><option selected>90</option><option>120</option></select>
+        </div>
+        <div class="row" style="margin-bottom:8px"><span>Encerrar treino auto</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="row"><span>Lembretes</span><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Dados e sincronização</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" onclick="openSync()">Sincronização</button>
+          <button class="btn ghost" onclick="toast('Backup exportado (demo)')">Exportar backup</button>
+          <button class="btn ghost" onclick="toast('Importar backup (demo)')">Importar backup</button>
+          <button class="btn ghost" onclick="toast('Exportar CSV (demo)')">Exportar CSV</button>
+          <button class="btn ghost" onclick="openDataHealth()">Saúde dos dados</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Mídia</div>
+        <div class="muted">Baixar vídeos dos exercícios</div>
+        <div style="margin-top:8px"><button class="btn ghost small" onclick="toast('Download iniciado (demo)')">Baixar mídia</button></div>
+      </div>
+    </section>
+
+    <!-- QUICK WORKOUT -->
+    <section class="screen" id="screen-quick">
+      <div class="card"><div class="title">Treino rápido</div><div class="muted">Monte um treino avulso</div></div>
+      <div class="card"><div class="listitem">Supino reto com halteres</div><div class="listitem">Remada curvada</div><div class="listitem">Agachamento goblet</div></div>
+      <button class="btn primary" onclick="startWorkout()">Iniciar</button>
+      <button class="btn ghost" style="margin-left:8px" onclick="showScreen('home')">Voltar</button>
+    </section>
+
+    <!-- CARDIO -->
+    <section class="screen" id="screen-cardio">
+      <div class="card"><div class="title">Cardio</div><div class="muted">Registros recentes</div></div>
+      <div class="card">
+        <div class="row"><span>08/12</span><b>30 min • 4.2 km</b></div>
+        <div class="row"><span>05/12</span><b>25 min • 3.8 km</b></div>
+      </div>
+      <button class="btn primary" onclick="toast('Novo cardio (demo)')">Novo registro</button>
+      <button class="btn ghost" style="margin-left:8px" onclick="showScreen('home')">Voltar</button>
+    </section>
+
+    <!-- WORKOUT -->
+    <section class="screen" id="screen-workout">
+      <div class="card">
+        <div class="title">Treino A - Peito e Tríceps</div>
+        <div class="muted">Exercício 1 de 4</div>
+      </div>
+      <div class="card">
+        <div class="title" style="margin-bottom:8px">Supino reto com halteres</div>
+        <div class="setrow" style="font-weight:600;font-size:12px;color:var(--muted)"><div>#</div><div>Carga</div><div>Reps</div><div>Tipo</div><div></div></div>
+        <div id="sets"></div>
+        <button class="btn ghost small" style="margin-top:8px" onclick="addSet()">+ Série</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn primary" onclick="finishWorkout()">Finalizar treino</button>
+        <button class="btn danger" onclick="cancelWorkout()">Cancelar</button>
+      </div>
+    </section>
+
+    <!-- PLAN EDITOR -->
+    <section class="screen" id="screen-plan">
+      <div class="card"><div class="title">Editor de plano</div><div class="muted">Dia A • reordene os exercícios</div></div>
+      <div class="card" id="planList"></div>
+      <button class="btn ghost" onclick="showScreen('home')">Voltar</button>
+    </section>
+
+    <!-- DATA HEALTH -->
+    <section class="screen" id="screen-health">
+      <div class="card"><div class="title">Saúde dos dados</div><div class="muted">Banco OK • 295 exercícios • 100 rotinas</div></div>
+      <button class="btn ghost" onclick="showScreen('settings')">Voltar</button>
+    </section>
+  </div>
+
+  <nav class="bottomnav" id="bottomnav">
+    <button class="active" data-screen="home" onclick="showScreen('home')"><span class="icon">🏠</span>Início</button>
+    <button data-screen="library" onclick="showScreen('library')"><span class="icon">🏋️</span>Exercícios</button>
+    <button data-screen="progress" onclick="showScreen('progress')"><span class="icon">📊</span>Progresso</button>
+    <button data-screen="stretch" onclick="showScreen('stretch')"><span class="icon">🧘</span>Alongar</button>
+    <button data-screen="settings" onclick="showScreen('settings')"><span class="icon">⚙️</span>Ajustes</button>
+  </nav>
+
+  <div class="modal-back" id="detailModal">
+    <div class="modal">
+      <div class="row"><div class="title" id="detailName">Supino reto</div><button class="btn ghost small" onclick="closeModal('detailModal')">Fechar</button></div>
+      <div class="muted" id="detailMuscle" style="margin:6px 0">Peito • Halteres</div>
+      <div style="margin:10px 0"><b>Instruções</b><ol id="detailSteps"></ol></div>
+      <div><b>Dicas</b><ul id="detailTips"></ul></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="btn ghost small" onclick="toast('Favorito atualizado')">❤️ Favorito</button>
+        <button class="btn ghost small" onclick="toast('Adicionado ao plano (demo)')">Adicionar ao plano</button>
+        <button class="btn primary small" onclick="toast('Estatísticas (demo)')">Estatísticas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="syncModal">
+    <div class="modal">
+      <div class="row"><div class="title">Sincronização</div><button class="btn ghost small" onclick="closeModal('syncModal')">Fechar</button></div>
+      <div class="muted" style="margin:6px 0">Conta demo (sem dados pessoais)</div>
+      <input class="input" placeholder="E-mail" value="usuario@exemplo.com" style="margin-bottom:8px" />
+      <input class="input" type="password" placeholder="Senha" value="********" style="margin-bottom:8px" />
+      <div class="row" style="margin:8px 0"><span>Backup automático</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="row" style="margin:8px 0"><span>Só Wi-Fi</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="muted" style="margin:8px 0">Último sync: hoje 09:12</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary small" onclick="toast('Enviado para a nuvem (demo)')">Enviar (push)</button>
+        <button class="btn ghost small" onclick="toast('Baixado da nuvem (demo)')">Baixar (pull)</button>
+        <button class="btn ghost small" onclick="openConflict()">Simular conflito</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="conflictModal">
+    <div class="modal">
+      <div class="title">Conflito detectado</div>
+      <div class="muted" style="margin:8px 0">A nuvem tem dados mais recentes. O que deseja fazer?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary small" onclick="closeModal('conflictModal');toast('Mantido local (demo)')">Manter local</button>
+        <button class="btn ghost small" onclick="closeModal('conflictModal');toast('Restaurado da nuvem (demo)')">Restaurar da nuvem</button>
+        <button class="btn ghost small" onclick="closeModal('conflictModal');toast('Cópia local criada (demo)')">Criar cópia</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="summaryModal">
+    <div class="modal">
+      <div class="title">Treino concluído</div>
+      <div class="muted" style="margin:8px 0">Duração: 42 min • Séries: 14/16 • Volume: 2.840 kg</div>
+      <button class="btn primary" onclick="closeModal('summaryModal');showScreen('home')">Fechar</button>
+    </div>
+  </div>
+
+  <div class="modal-back" id="manualModal">
+    <div class="modal">
+      <div class="row"><div class="title">Treino manual</div><button class="btn ghost small" onclick="closeModal('manualModal')">Fechar</button></div>
+      <div class="muted" style="margin:8px 0">Demo: registro com data retroativa</div>
+      <button class="btn primary small" onclick="closeModal('manualModal');toast('Salvo (demo)')">Salvar</button>
+    </div>
+  </div>
+
+  <div class="modal-back" id="stretchModal">
+    <div class="modal">
+      <div class="title">Alongamento em andamento</div>
+      <div class="muted" style="margin:8px 0">Posição 3 de 8 • 00:18 restantes</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn ghost small" onclick="toast('Pausado')">Pausar</button>
+        <button class="btn ghost small" onclick="toast('Próxima')">Próxima</button>
+        <button class="btn primary small" onclick="closeModal('stretchModal');toast('Concluído')">Finalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const exercises = [
+ {id:1,name:'Supino reto com halteres',muscle:'Peito',equip:'Halteres',steps:['Deite no banco com halteres na linha do peito.','Empurre até estender os braços.','Desça controlando.'],tips:['Mantenha escápulas retraídas.','Não trave os cotovelos.'],fav:false},
+ {id:2,name:'Remada curvada',muscle:'Costas',equip:'Barra',steps:['Incline o tronco.','Puxe a barra ao abdômen.','Desça controlando.'],tips:['Coluna neutra.'],fav:true},
+ {id:3,name:'Agachamento goblet',muscle:'Pernas',equip:'Halter',steps:['Segure o halter no peito.','Agache mantendo calcanhares.','Suba empurrando o chão.'],tips:['Joelhos alinhados.'],fav:false},
+ {id:4,name:'Desenvolvimento de ombros',muscle:'Ombros',equip:'Halteres',steps:['Sentado, empurre os halteres acima.','Desça até 90°.'],tips:['Core firme.'],fav:false}
+];
+let currentFilter='all';
+let sets=[{w:18,r:10,t:'Aquecimento',done:false},{w:20,r:8,t:'Normal',done:false},{w:20,r:8,t:'Normal',done:false}];
+const planItems=['Supino reto com halteres','Remada curvada','Agachamento goblet','Desenvolvimento de ombros'];
+
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const map={home:'screen-home',library:'screen-library',progress:'screen-progress',stretch:'screen-stretch',settings:'screen-settings',quick:'screen-quick',cardio:'screen-cardio',workout:'screen-workout',plan:'screen-plan',health:'screen-health'};
+  const id=map[name]||'screen-home';
+  document.getElementById(id).classList.add('active');
+  const hideNav=['workout','plan','quick','cardio','health'];
+  document.getElementById('bottomnav').style.display=hideNav.includes(name)?'none':'flex';
+  document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));
+  const titles={home:'Forja',library:'Exercícios',progress:'Progresso',stretch:'Alongar',settings:'Ajustes',quick:'Treino rápido',cardio:'Cardio',workout:'Treino',plan:'Editor de plano',health:'Saúde dos dados'};
+  document.getElementById('title').textContent=titles[name]||'Forja';
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),1800);}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function openSync(){openModal('syncModal');}
+function openConflict(){openModal('conflictModal');}
+function openDataHealth(){showScreen('health');}
+function openPlanEditor(){renderPlan();showScreen('plan');}
+function openManualWorkout(){openModal('manualModal');}
+function startStretch(){openModal('stretchModal');}
+
+function setFilter(f,el){
+  currentFilter=f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderLibrary();
+}
+function renderLibrary(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const list=document.getElementById('libList');
+  list.innerHTML='';
+  exercises.filter(e=>(currentFilter==='all'||e.muscle===currentFilter)&&e.name.toLowerCase().includes(q)).forEach(e=>{
+    const d=document.createElement('div');
+    d.className='listitem';
+    d.innerHTML=`<div class="row"><b>${e.name}</b><span>${e.fav?'❤️':''}</span></div><div class="muted">${e.muscle} • ${e.equip}</div>`;
+    d.onclick=()=>openDetail(e);
+    list.appendChild(d);
+  });
+}
+function openDetail(e){
+  document.getElementById('detailName').textContent=e.name;
+  document.getElementById('detailMuscle').textContent=e.muscle+' • '+e.equip;
+  document.getElementById('detailSteps').innerHTML=e.steps.map(s=>'<li>'+s+'</li>').join('');
+  document.getElementById('detailTips').innerHTML=e.tips.map(s=>'<li>'+s+'</li>').join('');
+  openModal('detailModal');
+}
+
+function startWorkout(){renderSets();showScreen('workout');}
+function renderSets(){
+  const c=document.getElementById('sets');c.innerHTML='';
+  sets.forEach((s,i)=>{
+    const row=document.createElement('div');row.className='setrow';
+    row.innerHTML=`<div>${i+1}</div><input value="${s.w}" onchange="sets[${i}].w=this.value" /><input value="${s.r}" onchange="sets[${i}].r=this.value" /><select onchange="sets[${i}].t=this.value"><option ${s.t==='Normal'?'selected':''}>Normal</option><option ${s.t==='Aquecimento'?'selected':''}>Aquecimento</option><option ${s.t==='Drop'?'selected':''}>Drop</option><option ${s.t==='Falha'?'selected':''}>Falha</option></select><button onclick="sets[${i}].done=!sets[${i}].done;renderSets()" style="border:0;background:${s.done?'#16a34a':'#e5e7eb'};color:${s.done?'#fff':'#1b1f24'};border-radius:8px;padding:6px;cursor:pointer">✓</button>`;
+    c.appendChild(row);
+  });
+}
+function addSet(){sets.push({w:20,r:8,t:'Normal',done:false});renderSets();toast('+ Série adicionada');}
+function finishWorkout(){openModal('summaryModal');}
+function cancelWorkout(){sets=[{w:18,r:10,t:'Aquecimento',done:false},{w:20,r:8,t:'Normal',done:false},{w:20,r:8,t:'Normal',done:false}];showScreen('home');toast('Treino cancelado');}
+
+function renderPlan(){
+  const c=document.getElementById('planList');c.innerHTML='';
+  planItems.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='listitem';
+    d.innerHTML=`<div class="row"><b>${i+1}. ${p}</b><div style="display:flex;gap:4px">
+      <button class="btn ghost small" onclick="movePlan(${i},-1)">▲</button>
+      <button class="btn ghost small" onclick="movePlan(${i},1)">▼</button>
+      <button class="btn ghost small" onclick="movePlan(${i},'top')">⤒</button>
+      <button class="btn ghost small" onclick="movePlan(${i},'bottom')">⤓</button>
+    </div></div>`;
+    c.appendChild(d);
+  });
+}
+function movePlan(i,dir){
+  const item=planItems.splice(i,1)[0];
+  let ni=i;
+  if(dir==='top') ni=0;
+  else if(dir==='bottom') ni=planItems.length;
+  else ni=Math.max(0,Math.min(planItems.length,i+dir));
+  planItems.splice(ni,0,item);
+  renderPlan();
+}
+
+renderLibrary();renderSets();
+</script>
+</body>
+</html>
+HTML
