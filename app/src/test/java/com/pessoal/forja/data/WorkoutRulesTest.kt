@@ -29,4 +29,11 @@ class WorkoutRulesTest {
         assertTrue(WorkoutRules.shouldAdvanceWeek(completedDays = 3, daysInPlan = 3))
         assertFalse(WorkoutRules.shouldAdvanceWeek(completedDays = 0, daysInPlan = 0))
     }
+
+    @Test
+    fun canRestartWeekOnlyWhenThereIsProgress() {
+        assertFalse(WorkoutRules.canRestartWeek(completedDays = 0, daysInPlan = 3))
+        assertTrue(WorkoutRules.canRestartWeek(completedDays = 1, daysInPlan = 3))
+        assertFalse(WorkoutRules.canRestartWeek(completedDays = 2, daysInPlan = 0))
+    }
 }

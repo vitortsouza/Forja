@@ -173,6 +173,9 @@ interface SessionDao {
     )
     suspend fun completedDayIndexes(cycle: Int, week: Int): List<Int>
 
+    @Query("UPDATE workout_sessions SET status = 'partial' WHERE cycle = :cycle AND week = :week AND status = 'completed'")
+    suspend fun markCompletedAsPartial(cycle: Int, week: Int): Int
+
     @Query("SELECT * FROM workout_sessions WHERE status = 'in_progress'")
     suspend fun getInProgress(): List<WorkoutSessionEntity>
 

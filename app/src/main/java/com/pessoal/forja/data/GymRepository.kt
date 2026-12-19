@@ -415,7 +415,8 @@ class GymRepository(context: Context) {
         sessionId: Long,
         day: DaySummary,
         week: Int,
-        cycle: Int
+        cycle: Int,
+        allowEmpty: Boolean = false
     ): WorkoutResult {
         val session = sessionDao.getById(sessionId) ?: return WorkoutResult("Sessão não encontrada.", week, cycle)
         val now = System.currentTimeMillis()
@@ -424,7 +425,8 @@ class GymRepository(context: Context) {
         val duration = ((now - session.startedAt) / 1000L).toInt().coerceAtLeast(0)
         // Aquecimento aparece no histórico, mas não ajuda a fechar o treino.
         val workSetsDone = sessionDao.countWorkSets(sessionId)
-        val completed = WorkoutRules.isComplete(workSetsDone, day.workSets)
+        val completed = WorkoutRules.isComplete(workSetsDone, day.workSets) ||
+            (allowEmpty && setsDone == 0)
         val status = if (completed) "completed" else "partial"
 
         sessionDao.updateSession(
@@ -496,6 +498,16 @@ class GymRepository(context: Context) {
             "O plano foi alterado. Treino salvo no histórico como parcial, sem contar para a semana.",
             week,
             cycle
+        )
+    }
+
+    suspend fun restartCurrentWeek(): WorkoutResult {
+        val state = stateDao.get() ?: AppStateEntity().also { stateDao.upsert(it) }
+        sessionDao.markCompletedAsPartial(state.cycle, state.currentWeek)
+        return WorkoutResult(
+            message = "Semana reiniciada. Treinos podem ser refeitos.",
+            week = state.currentWeek,
+            cycle = state.cycle
         )
     }
 

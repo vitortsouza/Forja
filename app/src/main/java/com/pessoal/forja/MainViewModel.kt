@@ -640,7 +640,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun finishWorkout() {
+    fun finishWorkout(allowEmpty: Boolean = false) {
         val state = _uiState.value
         val workout = state.workout ?: return
         if (state.saving) return
@@ -714,7 +714,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 sessionId = workout.sessionId,
                 day = day,
                 week = workout.week,
-                cycle = workout.cycle
+                cycle = workout.cycle,
+                allowEmpty = allowEmpty
             )
             val data = repository.loadDashboard()
             val progress = repository.loadProgress()
@@ -722,6 +723,59 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(
                     saving = false,
                     workout = null,
+                    week = data.week,
+                    cycle = data.cycle,
+                    days = data.days,
+                    completedDays = data.completedDays,
+                    history = data.history,
+                    progress = progress,
+                    message = result.message
+                )
+            }
+            ForjaWidgetProvider.refresh(getApplication())
+        }
+    }
+
+    fun restartWeek() {
+        launchSafe {
+            _uiState.update { it.copy(saving = true) }
+            val result = repository.restartCurrentWeek()
+            val data = repository.loadDashboard()
+            val progress = repository.loadProgress()
+            _uiState.update {
+                it.copy(
+                    saving = false,
+                    week = data.week,
+                    cycle = data.cycle,
+                    days = data.days,
+                    completedDays = data.completedDays,
+                    history = data.history,
+                    progress = progress,
+                    message = result.message
+                )
+            }
+            ForjaWidgetProvider.refresh(getApplication())
+        }
+    }
+
+    fun finishDayWithoutWorkout() {
+        val state = _uiState.value
+        val day = state.nextDay ?: return
+        launchSafe {
+            _uiState.update { it.copy(saving = true) }
+            val sessionId = repository.startSession(day, state.week, state.cycle)
+            val result = repository.finishSession(
+                sessionId = sessionId,
+                day = day,
+                week = state.week,
+                cycle = state.cycle,
+                allowEmpty = true
+            )
+            val data = repository.loadDashboard()
+            val progress = repository.loadProgress()
+            _uiState.update {
+                it.copy(
+                    saving = false,
                     week = data.week,
                     cycle = data.cycle,
                     days = data.days,

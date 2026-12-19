@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -33,6 +34,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,10 +61,14 @@ fun DashboardScreen(
     onOpenCardio: () -> Unit,
     onOpenQuickWorkout: () -> Unit,
     onEditPlan: (Long) -> Unit,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    onRestartWeek: () -> Unit = {},
+    onFinishDayWithoutWorkout: () -> Unit = {}
 ) {
     val scroll = rememberScrollState()
     val day = ui.nextDay
+    var showRestartDialog by remember { mutableStateOf(false) }
+    var showSkipDayDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -70,7 +79,7 @@ fun DashboardScreen(
         Spacer(Modifier.height(18.dp))
         Header(onOpenHistory)
         Spacer(Modifier.height(22.dp))
-        WeekCard(ui)
+        WeekCard(ui, { showRestartDialog = true })
         Spacer(Modifier.height(26.dp))
 
         if (day != null) {
@@ -84,7 +93,9 @@ fun DashboardScreen(
                 day = day,
                 library = ui.library,
                 onStartWorkout = onStartWorkout,
-                onEditPlan = { onEditPlan(day.id) }
+                onEditPlan = { onEditPlan(day.id) },
+                showSkipDay = ui.completedCount == ui.days.size - 1 && ui.days.size > 1,
+                onRequestSkipDay = { showSkipDayDialog = true }
             )
         } else {
             EmptyPlanCard(onRefresh = onRefresh)
@@ -105,6 +116,58 @@ fun DashboardScreen(
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(22.dp))
+    }
+
+    if (showRestartDialog) {
+        AlertDialog(
+            onDismissRequest = { showRestartDialog = false },
+            title = { Text("Reiniciar semana?") },
+            text = {
+                Text("Os treinos concluídos da semana atual voltarão a ficar pendentes. " +
+                    "O histórico é mantido.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showRestartDialog = false
+                        onRestartWeek()
+                    }
+                ) {
+                    Text("Reiniciar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRestartDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
+    if (showSkipDayDialog) {
+        AlertDialog(
+            onDismissRequest = { showSkipDayDialog = false },
+            title = { Text("Concluir dia sem treinar?") },
+            text = {
+                Text("O dia atual será contado como concluído sem séries, " +
+                    "avançando a semana quando aplicável.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showSkipDayDialog = false
+                        onFinishDayWithoutWorkout()
+                    }
+                ) {
+                    Text("Concluir")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSkipDayDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 
@@ -144,7 +207,7 @@ private fun Header(onOpenHistory: () -> Unit) {
 }
 
 @Composable
-private fun WeekCard(ui: AppUiState) {
+private fun WeekCard(ui: AppUiState, onRequestRestartWeek: () -> Unit) {
     val totalDays = ui.days.size.coerceAtLeast(1)
     val completed = ui.completedCount
     val progress = (completed.toFloat() / totalDays.toFloat()).coerceIn(0f, 1f)
@@ -165,6 +228,17 @@ private fun WeekCard(ui: AppUiState) {
                     color = dark.copy(alpha = 0.8f)
                 )
                 Spacer(Modifier.weight(1f))
+                if (ui.completedCount > 0) {
+                    IconButton(onClick = onRequestRestartWeek, modifier = Modifier.size(32.dp)) {
+                        Icon(
+                            imageVector = Icons.Filled.Refresh,
+                            contentDescription = "Reiniciar semana",
+                            tint = dark.copy(alpha = 0.85f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(4.dp))
+                }
                 Surface(
                     shape = RoundedCornerShape(50),
                     color = Color(0x33FFFFFF)
@@ -243,7 +317,9 @@ private fun TodayWorkoutCard(
     day: DaySummary,
     library: List<com.pessoal.forja.data.ExerciseEntity>,
     onStartWorkout: () -> Unit,
-    onEditPlan: () -> Unit
+    onEditPlan: () -> Unit,
+    showSkipDay: Boolean = false,
+    onRequestSkipDay: () -> Unit = {}
 ) {
     Card(
         shape = MaterialTheme.shapes.extraLarge,
@@ -371,6 +447,15 @@ private fun TodayWorkoutCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Ver e editar plano completo")
+            }
+            if (showSkipDay) {
+                Spacer(Modifier.height(4.dp))
+                TextButton(
+                    onClick = onRequestSkipDay,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Concluir dia sem treinar (conta na semana)")
+                }
             }
         }
     }

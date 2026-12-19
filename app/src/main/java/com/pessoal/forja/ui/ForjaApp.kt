@@ -356,7 +356,9 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                         vm.openPlanEditor(dayId)
                         screen = AppScreen.PLAN_EDITOR
                     },
-                    onRefresh = vm::refresh
+                    onRefresh = vm::refresh,
+                    onRestartWeek = vm::restartWeek,
+                    onFinishDayWithoutWorkout = vm::finishDayWithoutWorkout
                 )
 
                 AppScreen.LIBRARY -> ExerciseLibraryScreen(
@@ -434,6 +436,7 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
                             onSkipRest = vm::skipRest,
                             onDismissRest = vm::dismissRest,
                             onFinish = vm::finishWorkout,
+                            onFinishEmpty = { vm.finishWorkout(allowEmpty = true) },
                             onExit = {
                                 vm.cancelWorkout()
                                 screen = AppScreen.HOME

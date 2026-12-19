@@ -14,4 +14,11 @@ internal object WorkoutRules {
 
     fun shouldAdvanceWeek(completedDays: Int, daysInPlan: Int): Boolean =
         daysInPlan > 0 && completedDays >= daysInPlan
+
+    /**
+     * A semana pode ser reiniciada quando há ao menos um treino concluído
+     * na semana atual (há progresso a desfazer). Não apaga histórico.
+     */
+    fun canRestartWeek(completedDays: Int, daysInPlan: Int): Boolean =
+        daysInPlan > 0 && completedDays > 0
 }

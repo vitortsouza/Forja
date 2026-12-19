@@ -78,6 +78,7 @@ fun WorkoutScreen(
     onSkipRest: () -> Unit,
     onDismissRest: () -> Unit,
     onFinish: () -> Unit,
+    onFinishEmpty: () -> Unit = {},
     onExit: () -> Unit
 ) {
     var showExitDialog by remember { mutableStateOf(false) }
@@ -365,13 +366,25 @@ fun WorkoutScreen(
                 )
             },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        showFinishDialog = false
-                        onFinish()
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (workout.doneSets == 0) {
+                        TextButton(
+                            onClick = {
+                                showFinishDialog = false
+                                onFinishEmpty()
+                            }
+                        ) {
+                            Text("Concluir sem séries")
+                        }
                     }
-                ) {
-                    Text("Finalizar")
+                    TextButton(
+                        onClick = {
+                            showFinishDialog = false
+                            onFinish()
+                        }
+                    ) {
+                        Text("Finalizar")
+                    }
                 }
             },
             dismissButton = {
