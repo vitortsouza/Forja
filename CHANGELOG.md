@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.14.0] - 2026-12-21
+
+### Adicionado
+
+- Tela permanece ligada durante treinos e alongamentos em execução.
+
+### Alterado
+
+- Versão 1.14.0 (versionCode 17).
+
+## [1.13.0] - 2026-12-19
+
+### Adicionado
+
+- Reinício da semana atual (marca sessões concluídas como parciais).
+- Conclusão de um dia sem treinar, com avanço de semana.
+- Demo interativa com tema escuro e deploy via GitHub Pages.
+
+### Alterado
+
+- Versão 1.13.0 (versionCode 16).
+
 ## [1.10.0] - 2026-12-07
 
 ### Adicionado

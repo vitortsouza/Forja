@@ -31,6 +31,8 @@ Aplicativo Android offline para treino em casa com halteres, banco e cardio. Par
 - Resumo ao concluir treino ou alongamento, com duração, séries, exercícios e volume.
 - Backup na nuvem versionado (8 versões por backup) com restauração de uma versão anterior.
 - Widget dinâmico com o título do próximo treino e atalho para iniciá-lo.
+- Reinício da semana atual e conclusão de um dia sem treinar, com avanço de semana.
+- Durante treinos e alongamentos em execução, a tela permanece ligada.
 - Mídia dos alongamentos embarcada no APK; download opcional da mídia da biblioteca de força para uso offline.
 
 ## Requisitos
