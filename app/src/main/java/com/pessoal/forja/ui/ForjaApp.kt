@@ -44,6 +44,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.app.Activity
+import android.view.WindowManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -76,6 +78,16 @@ fun ForjaApp(vm: MainViewModel = viewModel(), autoStartWorkout: Boolean = false)
     val ui by vm.uiState.collectAsState()
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
+
+    // Mantem a tela ligada durante treinos e alongamentos em execucao.
+    LaunchedEffect(screen) {
+        val activity = context as? Activity ?: return@LaunchedEffect
+        if (screen == AppScreen.WORKOUT || screen == AppScreen.STRETCH_SESSION) {
+            activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
     var editingProfile by rememberSaveable { mutableStateOf(false) }
     var selectedExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
     var planEditorDayId by rememberSaveable { mutableStateOf<Long?>(null) }
